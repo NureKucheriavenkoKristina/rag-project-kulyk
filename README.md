@@ -79,6 +79,23 @@
    python -m unittest discover -s tests -v
    ```
 
+## Векторні представлення та пошук у ChromaDB (Лабораторна робота № 3)
+
+1. Кодування всіх 7 035 чанків моделлю `all-MiniLM-L6-v2` та побудова персистентного HNSW-індексу ChromaDB (`data/chroma_db/`):
+   ```bash
+   python -m src.cli build-index
+   ```
+
+2. Семантичний пошук top-5 найближчих чанків за запитом із командного рядка:
+   ```bash
+   python -m src.cli search "How does low-rank adaptation reduce fine-tuning cost?" --top-k 5
+   ```
+
+3. Оцінювання `Recall@5`, `Recall@10`, `MRR@10` на наборі `tests/eval-set.jsonl`, проведення експериментів із параметрами HNSW та генерація графіків:
+   ```bash
+   python -m src.cli evaluate-index
+   ```
+
 ## Структура проєкту
 
 - `src/` — вихідний код пайплайнів прийому даних (`ingestion/`), індексування (`embeddings/`), пошуку (`retrieval/`) та CLI (`cli.py`).
