@@ -1,10 +1,11 @@
-"""Command-line interface for ArXiv-ML Research Assistant (Labs 2 & 3 CLI)."""
+"""Command-line interface for ArXiv-ML Research Assistant (Labs 2–4 end-to-end RAG CLI)."""
 
 from __future__ import annotations
 
 import argparse
 import json
 import sys
+from pathlib import Path
 
 from src.config import load_config, resolve_project_path
 
@@ -132,32 +133,34 @@ def _cmd_build_index(args: argparse.Namespace) -> int:
 
 
 def _cmd_search(args: argparse.Namespace) -> int:
-    from src.embeddings.index import DenseRetriever
+    from src.retrieval.hybrid import HybridRetriever
 
-    cfg = load_config(args.config)
-    emb_cfg = cfg["embeddings"]
-    vs_cfg = cfg["vector_store"]
-
-    retriever = DenseRetriever(
-        persist_directory=resolve_project_path(vs_cfg["persist_directory"]),
-        collection_name=vs_cfg["collection_name"],
-        model_name=emb_cfg["model_name"],
-        device=emb_cfg.get("device", "cpu"),
-        normalize_embeddings=bool(emb_cfg.get("normalize_embeddings", True)),
-    )
-    results = retriever.search(args.query, top_k=args.top_k)
+    retriever = HybridRetriever.from_config(args.config)
+    try:
+        results = retriever.search(args.query, top_k=args.top_k, mode=args.mode)
+    finally:
+        retriever.close()
 
     if args.json:
-        print(json.dumps({"query": args.query, "top_k": args.top_k, "results": results}, ensure_ascii=False, indent=2))
+        print(
+            json.dumps(
+                {"query": args.query, "mode": args.mode, "top_k": args.top_k, "results": results},
+                ensure_ascii=False,
+                indent=2,
+            )
+        )
         return 0
 
-    print(f"\nЗапит: {args.query}")
+    print(f"\nЗапит ({args.mode}): {args.query}")
     print("=" * 90)
     for hit in results:
         snippet = hit["text"][:220].replace("\n", " ") + ("..." if len(hit["text"]) > 220 else "")
+        extra = ""
+        if args.mode == "hybrid":
+            extra = f" | dense_rank={hit.get('dense_rank')} bm25_rank={hit.get('bm25_rank')}"
         print(
-            f"[{hit['rank']}] {hit['chunk_id']} | similarity={hit['similarity']:.4f} "
-            f"(dist={hit['distance']:.4f}) | {hit['year']} | {hit['primary_category']}"
+            f"[{hit['rank']}] {hit['chunk_id']} | score={hit['score']:.4f}{extra} "
+            f"| {hit['year']} | {hit['primary_category']}"
         )
         print(f"    Title: {hit['title']}")
         print(f"    Text:  {snippet}\n")
@@ -206,7 +209,13 @@ def _cmd_evaluate_index(args: argparse.Namespace) -> int:
     retriever.close()
 
     experiments: list[dict] = []
-    if not args.skip_experiments:
+    if args.skip_experiments and experiments_path.exists():
+        try:
+            prev = json.loads(experiments_path.read_text(encoding="utf-8"))
+            experiments = prev.get("hnsw_experiments", [])
+        except Exception:
+            experiments = []
+    elif not args.skip_experiments:
         chunks = load_chunks_jsonl(chunks_path)
         vectors, _ = encoder.encode_or_load_corpus(
             texts=[c["text"] for c in chunks],
@@ -245,10 +254,87 @@ def _cmd_evaluate_index(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_ask(args: argparse.Namespace) -> int:
+    from src.retrieval.rag_pipeline import RAGPipeline
+
+    pipeline = RAGPipeline.from_config(args.config)
+    try:
+        result = pipeline.answer(args.query, top_k=args.top_k, mode=args.mode)
+    finally:
+        pipeline.close()
+
+    if args.output:
+        out_path = Path(args.output)
+        out_path.parent.mkdir(parents=True, exist_ok=True)
+        out_path.write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
+
+    if args.json:
+        print(json.dumps(result, ensure_ascii=False, indent=2))
+        return 0
+
+    lat = result["latency_ms"]
+    print("\n" + "=" * 90)
+    print(f"ЗАПИТ:   {result['query']}")
+    print(
+        f"РЕЖИМ:   {result['mode']} | МОДЕЛЬ: {result['model']} | "
+        f"СТАТУС: {result['status']} | КОНТРАКТ: {'OK' if result['contract_valid'] else 'FAIL'} "
+        f"(спроб: {result['attempts']})"
+    )
+    print(
+        f"ЧАС:     пошук {lat['retrieval_ms']:.1f} мс | "
+        f"генерація {lat['generation_ms']:.1f} мс | усього {lat['total_ms']:.1f} мс"
+    )
+    print("-" * 90)
+    print("ВІДПОВІДЬ:")
+    print(result["answer"])
+    print("-" * 90)
+    if result["cited_sources"]:
+        print("ПРОЦИТОВАНІ ДЖЕРЕЛА:")
+        for src in result["cited_sources"]:
+            print(f"  [{src['source_number']}] {src['chunk_id']} — {src['title']} ({src['url']})")
+    else:
+        print("ПРОЦИТОВАНІ ДЖЕРЕЛА: немає")
+    print("=" * 90)
+    if args.output:
+        print(f"JSON-відповідь збережено у: {args.output}")
+    return 0
+
+
+def _cmd_eval_lab4(args: argparse.Namespace) -> int:
+    from src.retrieval.benchmark import compare_retrievers, generate_lab4_charts, run_end2end_demos
+    from src.retrieval.rag_pipeline import RAGPipeline
+
+    cfg = load_config(args.config)
+    eval_cfg = cfg["evaluation"]
+    eval_set_path = resolve_project_path(eval_cfg["eval_set_path"])
+    comp_path = resolve_project_path(eval_cfg["lab4_comparison_path"])
+    demo_path = resolve_project_path(eval_cfg["lab4_demo_path"])
+    figures_dir = resolve_project_path(eval_cfg["lab4_figures_dir"])
+
+    pipeline = RAGPipeline.from_config(args.config)
+    try:
+        comp_data = compare_retrievers(pipeline.retriever, eval_set_path=eval_set_path, top_k=5)
+        comp_path.parent.mkdir(parents=True, exist_ok=True)
+        comp_path.write_text(json.dumps(comp_data, ensure_ascii=False, indent=2), encoding="utf-8")
+
+        if not args.retrievers_only:
+            rag_data = run_end2end_demos(pipeline, top_k=int(cfg["generation"].get("top_k_context", 5)))
+            demo_path.write_text(json.dumps(rag_data, ensure_ascii=False, indent=2), encoding="utf-8")
+            if not args.skip_charts:
+                generate_lab4_charts(comp_data, rag_data, figures_dir)
+    finally:
+        pipeline.close()
+
+    print(f"\n[eval-lab4] Saved retriever comparison to {comp_path}")
+    if not args.retrievers_only:
+        print(f"[eval-lab4] Saved 7 end-to-end RAG runs to {demo_path}")
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="arxiv-rag",
-        description="ArXiv-ML Research Assistant CLI (Labs 2–3: Ingestion & Vector Search)",
+        description="ArXiv-ML Research Assistant CLI (End-to-End Hybrid RAG System)",
     )
     parser.add_argument(
         "--config",
@@ -279,9 +365,10 @@ def build_parser() -> argparse.ArgumentParser:
     p_build.add_argument("--ef-search", type=int, default=None, help="HNSW search_ef parameter")
     p_build.set_defaults(func=_cmd_build_index)
 
-    p_search = sub.add_parser("search", help="Search top-K nearest chunks in ChromaDB index (Lab 3)")
+    p_search = sub.add_parser("search", help="Search top-K chunks (dense, bm25, or hybrid RRF)")
     p_search.add_argument("query", type=str, help="Natural-language query string")
     p_search.add_argument("--top-k", type=int, default=5, help="Number of top chunks to return (default: 5)")
+    p_search.add_argument("--mode", choices=["dense", "bm25", "hybrid"], default="dense", help="Retriever mode")
     p_search.add_argument("--json", action="store_true", help="Output structured JSON")
     p_search.set_defaults(func=_cmd_search)
 
@@ -289,6 +376,20 @@ def build_parser() -> argparse.ArgumentParser:
     p_eval.add_argument("--skip-experiments", action="store_true", help="Only evaluate persisted index")
     p_eval.add_argument("--skip-charts", action="store_true", help="Skip generating Lab 3 charts")
     p_eval.set_defaults(func=_cmd_evaluate_index)
+
+    # Lab 4 commands
+    p_ask = sub.add_parser("ask", help="End-to-end RAG query: Hybrid RRF + Ollama + Citation Contract (Lab 4)")
+    p_ask.add_argument("query", type=str, help="User question in natural language")
+    p_ask.add_argument("--top-k", type=int, default=5, help="Number of context chunks (3-5, default: 5)")
+    p_ask.add_argument("--mode", choices=["hybrid", "dense", "bm25"], default="hybrid", help="Retrieval mode")
+    p_ask.add_argument("--json", action="store_true", help="Print structured JSON response to console")
+    p_ask.add_argument("--output", type=str, default=None, help="Optional path to write JSON response file")
+    p_ask.set_defaults(func=_cmd_ask)
+
+    p_eval4 = sub.add_parser("eval-lab4", help="Compare Dense/BM25/RRF and run 7 end-to-end RAG demos (Lab 4)")
+    p_eval4.add_argument("--retrievers-only", action="store_true", help="Only benchmark retrievers without Ollama")
+    p_eval4.add_argument("--skip-charts", action="store_true", help="Skip generating Lab 4 charts")
+    p_eval4.set_defaults(func=_cmd_eval_lab4)
 
     return parser
 

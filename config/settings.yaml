@@ -1,6 +1,6 @@
 project:
   name: "arxiv-ml-rag-assistant"
-  version: "0.3.0-lab3"
+  version: "0.4.0-lab4"
 
 dataset:
   name: "arXiv Abstracts Subset (cs.LG)"
@@ -51,14 +51,26 @@ vector_store:
   hnsw_search_ef: 100
   upsert_batch_size: 500
 
+retrieval:
+  default_mode: "hybrid"
+  rrf_k: 60
+  candidate_k: 25
+
 evaluation:
   eval_set_path: "tests/eval-set.jsonl"
   index_stats_path: "reports/lab-3/index_stats.json"
   experiments_path: "reports/lab-3/hnsw_experiments.json"
   demo_queries_path: "reports/lab-3/demo_queries.json"
   figures_dir: "reports/lab-3/figures"
+  lab4_comparison_path: "reports/lab-4/retriever_comparison.json"
+  lab4_demo_path: "reports/lab-4/rag_demo_results.json"
+  lab4_figures_dir: "reports/lab-4/figures"
 
 generation:
   provider: "ollama"
+  ollama_host: "http://127.0.0.1:11434"
   model_name: "llama3.2:3b"
   top_k_context: 5
+  temperature: 0.1
+  num_predict: 400
+  max_retries: 1

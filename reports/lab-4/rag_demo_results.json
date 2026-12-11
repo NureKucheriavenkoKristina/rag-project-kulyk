@@ -1,0 +1,802 @@
+{
+  "model": "llama3.2:3b",
+  "top_k": 5,
+  "num_queries": 7,
+  "contract_pass_rate": 0.8571,
+  "avg_retrieval_ms": 102.55,
+  "avg_generation_ms": 2351.77,
+  "avg_total_ms": 2454.31,
+  "runs": [
+    {
+      "query": "What inference perplexity improvement does DecDEC achieve for 3-bit Llama-3-8B quantization?",
+      "mode": "hybrid",
+      "model": "llama3.2:3b",
+      "status": "answered",
+      "contract_valid": true,
+      "attempts": 2,
+      "validation_reason": "Contract satisfied with 1 valid source citation(s).",
+      "answer": "DecDEC reduces the perplexity of a 3-bit Llama-3-8B-Instruct model from 10.15 to 9.12 -- outperforming its 3.5-bit counterpart -- as stated in [1].",
+      "cited_indices": [
+        1
+      ],
+      "cited_chunk_ids": [
+        "arXiv:2412.20185#chunk_1"
+      ],
+      "invalid_citations": [],
+      "cited_sources": [
+        {
+          "source_number": 1,
+          "chunk_id": "arXiv:2412.20185#chunk_1",
+          "doc_id": "arXiv:2412.20185",
+          "title": "DecDEC: A Systems Approach to Advancing Low-Bit LLM Quantization",
+          "url": "https://arxiv.org/abs/2412.20185"
+        }
+      ],
+      "attempt_history": [
+        {
+          "attempt": 1,
+          "is_valid": false,
+          "status": "invalid",
+          "reason": "Substantive answer contains no valid source citations.",
+          "cited_chunk_ids": [],
+          "invalid_citations": []
+        },
+        {
+          "attempt": 2,
+          "is_valid": true,
+          "status": "answered",
+          "reason": "Contract satisfied with 1 valid source citation(s).",
+          "cited_chunk_ids": [
+            "arXiv:2412.20185#chunk_1"
+          ],
+          "invalid_citations": []
+        }
+      ],
+      "latency_ms": {
+        "retrieval_ms": 92.96,
+        "generation_ms": 1765.89,
+        "total_ms": 1858.85
+      },
+      "retrieved_chunks": [
+        {
+          "source_number": 1,
+          "chunk_id": "arXiv:2412.20185#chunk_1",
+          "doc_id": "arXiv:2412.20185",
+          "title": "DecDEC: A Systems Approach to Advancing Low-Bit LLM Quantization",
+          "year": 2024,
+          "primary_category": "cs.LG",
+          "score": 0.032522,
+          "dense_rank": 1,
+          "bm25_rank": 2,
+          "text": "example, DecDEC reduces the perplexity of a 3-bit Llama-3-8B-Instruct model from 10.15 to 9.12 -- outperforming its 3.5-bit counterpart -- while adding less than 0.0003\\% to GPU memory usage and incurring only a 1.7\\% inference slowdown on NVIDIA RTX 4050 Mobile."
+        },
+        {
+          "source_number": 2,
+          "chunk_id": "arXiv:2412.20185#chunk_0",
+          "doc_id": "arXiv:2412.20185",
+          "title": "DecDEC: A Systems Approach to Advancing Low-Bit LLM Quantization",
+          "year": 2024,
+          "primary_category": "cs.LG",
+          "score": 0.032018,
+          "dense_rank": 4,
+          "bm25_rank": 1,
+          "text": "DecDEC: A Systems Approach to Advancing Low-Bit LLM Quantization. Quantization of Large Language Models (LLMs) has recently gained popularity, particularly for on-device settings with limited hardware resources. While efficient, quantization inevitably degrades model quality, especially in aggressive low-bit settings such as 3-bit and 4-bit precision. In this paper, we propose DecDEC, an inference scheme that improves the quality of low-bit LLMs while preserving the key benefits of quantization: GPU memory savings and latency reduction. DecDEC stores the residual matrix -- the difference between full-precision and quantized weights -- in CPU, and dynamically fetches the residuals for only a small portion of the weights. This portion corresponds to the salient channels, marked by activation outliers, with the fetched residuals helping to correct quantization errors in these channels. Salient channels are identified dynamically at each decoding step by analyzing the input activations -- this enables adaptation to the dynamic nature of activation distribution, thus maximizing the effectiveness of error compensation. We demonstrate the effectiveness of DecDEC by augmenting state-of-the-art quantization methods. For example, DecDEC reduces the perplexity of a 3-bit Llama-3-8B-Instruct model from 10.15 to 9.12 -- outperforming its 3.5-bit counterpart -- while adding less than 0.0003\\% to GPU memory usage and"
+        },
+        {
+          "source_number": 3,
+          "chunk_id": "arXiv:2512.17970#chunk_0",
+          "doc_id": "arXiv:2512.17970",
+          "title": "CodeGEMM: A Codebook-Centric Approach to Efficient GEMM in Quantized LLMs",
+          "year": 2025,
+          "primary_category": "cs.LG",
+          "score": 0.030769,
+          "dense_rank": 5,
+          "bm25_rank": 5,
+          "text": "CodeGEMM: A Codebook-Centric Approach to Efficient GEMM in Quantized LLMs. Weight-only quantization is widely used to mitigate the memory-bound nature of LLM inference. Codebook-based methods extend this trend by achieving strong accuracy in the extremely low-bit regime (e.g., 2-bit). However, current kernels rely on dequantization, which repeatedly fetches centroids and reconstructs weights, incurring substantial latency and cache pressure. We present CodeGEMM, a codebook-centric GEMM kernel that replaces dequantization with precomputed inner products between centroids and activations stored in a lightweight Psumbook. At inference, code indices directly gather these partial sums, eliminating per-element lookups and reducing the on-chip footprint. The kernel supports the systematic exploration of latency-memory-accuracy trade-offs under a unified implementation. On Llama-3 models, CodeGEMM delivers 1.83x (8B) and 8.93x (70B) speedups in the 2-bit configuration compared to state-of-the-art codebook-based quantization at comparable accuracy and further improves computing efficiency and memory subsystem utilization."
+        },
+        {
+          "source_number": 4,
+          "chunk_id": "arXiv:2412.14590#chunk_0",
+          "doc_id": "arXiv:2412.14590",
+          "title": "MixLLM: LLM Quantization with Global Mixed-precision between Output-features and Highly-efficient System Design",
+          "year": 2024,
+          "primary_category": "cs.LG",
+          "score": 0.029857,
+          "dense_rank": 6,
+          "bm25_rank": 8,
+          "text": "MixLLM: LLM Quantization with Global Mixed-precision between Output-features and Highly-efficient System Design. Quantization has become one of the most effective methodologies to compress LLMs into smaller size. However, the existing quantization solutions still show limitations of either non-negligible accuracy drop or low system efficiency. In this paper, we propose MixLLM that explores the optimization space of mixed-precision quantization between output features, based on the insight that different features matter differently in the model. MixLLM identifies the important output features in the global view rather than within each single layer, effectively assigning larger bit-width to output features that need it the most to achieve high accuracy and low memory usage. We present the sweet spot of quantization configuration of algorithm-system co-design with high accuracy and system efficiency. To address the system challenge, we design the two-step dequantization to make use of the Tensor Core easily and fast data type conversion to reduce dequantization overhead, and present the software pipeline to overlap the memory access, dequantization and the MatMul to the best. Extensive experiments show that with only 10\\% more bits, the perplexity increase can be reduced from about 0.5 in SOTA to within 0.2 for Llama 3.1 70B, while MMLU-Pro loss"
+        },
+        {
+          "source_number": 5,
+          "chunk_id": "arXiv:2512.24545#chunk_0",
+          "doc_id": "arXiv:2512.24545",
+          "title": "More Than Bits: Multi-Envelope Double Binary Factorization for Extreme Quantization",
+          "year": 2025,
+          "primary_category": "cs.LG",
+          "score": 0.029762,
+          "dense_rank": 12,
+          "bm25_rank": 3,
+          "text": "More Than Bits: Multi-Envelope Double Binary Factorization for Extreme Quantization. For extreme low-bit quantization of large language models (LLMs), Double Binary Factorization (DBF) is attractive as it enables efficient inference without sacrificing accuracy. However, the scaling parameters of DBF are too restrictive; after factoring out signs, all rank components share the same magnitude profile, resulting in performance saturation. We propose Multi-envelope DBF (MDBF), which retains a shared pair of 1-bit sign bases but replaces the single envelope with a rank-$l$ envelope. By sharing sign matrices among envelope components, MDBF effectively maintains a binary carrier and utilizes the limited memory budget for magnitude expressiveness. We also introduce a closed-form initialization and an alternating refinement method to optimize MDBF. Across the LLaMA and Qwen families, MDBF enhances perplexity and zero-shot accuracy over previous binary formats at matched bits per weight while preserving the same deployment-friendly inference primitive."
+        }
+      ],
+      "demo_id": "rag_1",
+      "category": "exact_term_metrics"
+    },
+    {
+      "query": "How can explainability metrics verify whether graph neural network unlearning actually erased targeted data under GDPR?",
+      "mode": "hybrid",
+      "model": "llama3.2:3b",
+      "status": "answered",
+      "contract_valid": true,
+      "attempts": 1,
+      "validation_reason": "Contract satisfied with 1 valid source citation(s).",
+      "answer": "To verify whether graph neural network unlearning has erased targeted data under GDPR, explainability metrics can be used to assess the effectiveness of the unlearning process. According to [1], the proposed explainability-driven verifier for GNN unlearning uses five explainability metrics: residual attribution, heatmap shift, explainability score deviation, graph edit distance, and a diagnostic graph rule shift. These metrics provide transparent evidence of forgetting, allowing for the verification of whether targeted data has been erased.\n\nFor instance, the graph edit distance metric [1] measures the structural changes that occur during unlearning, providing a quantitative measure of the distance between the original and unlearned models. This metric can be used to verify whether the targeted data has been effectively erased.\n\nAdditionally, the residual attribution metric [1] measures the residual signals that remain in the model after unlearning, providing insight into whether the targeted data has been completely erased. If the residual attribution metric indicates that the targeted data has been effectively erased, it can be concluded that the unlearning process has been successful.\n\nOverall, the use of explainability metrics provides a transparent and verifiable way to assess the effectiveness of GNN unlearning under GDPR.",
+      "cited_indices": [
+        1
+      ],
+      "cited_chunk_ids": [
+        "arXiv:2512.07450#chunk_0"
+      ],
+      "invalid_citations": [],
+      "cited_sources": [
+        {
+          "source_number": 1,
+          "chunk_id": "arXiv:2512.07450#chunk_0",
+          "doc_id": "arXiv:2512.07450",
+          "title": "Forget and Explain: Transparent Verification of GNN Unlearning",
+          "url": "https://arxiv.org/abs/2512.07450"
+        }
+      ],
+      "attempt_history": [
+        {
+          "attempt": 1,
+          "is_valid": true,
+          "status": "answered",
+          "reason": "Contract satisfied with 1 valid source citation(s).",
+          "cited_chunk_ids": [
+            "arXiv:2512.07450#chunk_0"
+          ],
+          "invalid_citations": []
+        }
+      ],
+      "latency_ms": {
+        "retrieval_ms": 108.96,
+        "generation_ms": 3984.81,
+        "total_ms": 4093.77
+      },
+      "retrieved_chunks": [
+        {
+          "source_number": 1,
+          "chunk_id": "arXiv:2512.07450#chunk_0",
+          "doc_id": "arXiv:2512.07450",
+          "title": "Forget and Explain: Transparent Verification of GNN Unlearning",
+          "year": 2025,
+          "primary_category": "cs.LG",
+          "score": 0.032787,
+          "dense_rank": 1,
+          "bm25_rank": 1,
+          "text": "Forget and Explain: Transparent Verification of GNN Unlearning. Graph neural networks (GNNs) are increasingly used to model complex patterns in graph-structured data. However, enabling them to \"forget\" designated information remains challenging, especially under privacy regulations such as the GDPR. Existing unlearning methods largely optimize for efficiency and scalability, yet they offer little transparency, and the black-box nature of GNNs makes it difficult to verify whether forgetting has truly occurred. We propose an explainability-driven verifier for GNN unlearning that snapshots the model before and after deletion, using attribution shifts and localized structural changes (for example, graph edit distance) as transparent evidence. The verifier uses five explainability metrics: residual attribution, heatmap shift, explainability score deviation, graph edit distance, and a diagnostic graph rule shift. We evaluate two backbones (GCN, GAT) and four unlearning strategies (Retrain, GraphEditor, GNNDelete, IDEA) across five benchmarks (Cora, Citeseer, Pubmed, Coauthor-CS, Coauthor-Physics). Results show that Retrain and GNNDelete achieve near-complete forgetting, GraphEditor provides partial erasure, and IDEA leaves residual signals. These explanation deltas provide the primary, human-readable evidence of forgetting; we also report membership-inference ROC-AUC as a complementary, graph-wide privacy signal."
+        },
+        {
+          "source_number": 2,
+          "chunk_id": "arXiv:2412.14738#chunk_0",
+          "doc_id": "arXiv:2412.14738",
+          "title": "Spectrally unstable nodes drive reliability failures in graph learning",
+          "year": 2024,
+          "primary_category": "cs.LG",
+          "score": 0.030303,
+          "dense_rank": 6,
+          "bm25_rank": 6,
+          "text": "Spectrally unstable nodes drive reliability failures in graph learning. Graph-learning algorithms can fail when graph structure is adversarially perturbed, intrinsically noisy or constructed from imperfect observations. Here we show that some nodes bear much greater responsibility than others for allowing adversarial perturbations and intrinsic noise to harm graph-learning algorithms. Building on graph-spectral distortion analysis, we identify these failure-driving nodes and introduce a reliability-aware intervention that isolates them from the main learning step. The target algorithm is applied to a stable induced subgraph, and predictions for isolated nodes are recovered through topology- or centroid-based propagation. Across graph neural networks under targeted and non-targeted structural attacks, spectral hypergraph clustering and multi-view spectral clustering, this principle improves reliability under both adversarial and intrinsic noise. These results suggest that node-level spectral instability provides a common mechanism for understanding and mitigating reliability failures in graph learning."
+        },
+        {
+          "source_number": 3,
+          "chunk_id": "arXiv:2412.06966#chunk_0",
+          "doc_id": "arXiv:2412.06966",
+          "title": "Machine Unlearning Doesn't Do What You Think: Lessons for Generative AI Policy and Research",
+          "year": 2024,
+          "primary_category": "cs.LG",
+          "score": 0.029958,
+          "dense_rank": 11,
+          "bm25_rank": 3,
+          "text": "Machine Unlearning Doesn't Do What You Think: Lessons for Generative AI Policy and Research. \"Machine unlearning\" is a popular proposed solution for mitigating the existence of content in an AI model that is problematic for legal or moral reasons, including privacy, copyright, safety, and more. For example, unlearning is often invoked as a solution for removing the effects of specific information from a generative-AI model's parameters, e.g., a particular individual's personal data or the inclusion of copyrighted content in the model's training data. Unlearning is also proposed as a way to prevent a model from generating targeted types of information in its outputs, e.g., generations that closely resemble a particular individual's data or reflect the concept of \"Spiderman.\" Both of these goals--the targeted removal of information from a model and the targeted suppression of information from a model's outputs--present various technical and substantive challenges. We provide a framework for ML researchers and policymakers to think rigorously about these challenges, identifying several mismatches between the goals of unlearning and feasible implementations. These mismatches explain why unlearning is not a general-purpose solution for circumscribing generative-AI model behavior in service of broader positive impact."
+        },
+        {
+          "source_number": 4,
+          "chunk_id": "arXiv:2512.08344#chunk_0",
+          "doc_id": "arXiv:2512.08344",
+          "title": "Enhancing Explainability of Graph Neural Networks Through Conceptual and Structural Analyses and Their Extensions",
+          "year": 2025,
+          "primary_category": "cs.AI",
+          "score": 0.029031,
+          "dense_rank": 3,
+          "bm25_rank": 16,
+          "text": "Enhancing Explainability of Graph Neural Networks Through Conceptual and Structural Analyses and Their Extensions. Graph Neural Networks (GNNs) have become a powerful tool for modeling and analyzing data with graph structures. The wide adoption in numerous applications underscores the value of these models. However, the complexity of these methods often impedes understanding their decision-making processes. Current Explainable AI (XAI) methods struggle to untangle the intricate relationships and interactions within graphs. Several methods have tried to bridge this gap via a post-hoc approach or self-interpretable design. Most of them focus on graph structure analysis to determine essential patterns that correlate with prediction outcomes. While post-hoc explanation methods are adaptable, they require extra computational resources and may be less reliable due to limited access to the model's internal workings. Conversely, Interpretable models can provide immediate explanations, but their generalizability to different scenarios remains a major concern. To address these shortcomings, this thesis seeks to develop a novel XAI framework tailored for graph-based machine learning. The proposed framework aims to offer adaptable, computationally efficient explanations for GNNs, moving beyond individual feature analysis to capture how graph structure influences predictions."
+        },
+        {
+          "source_number": 5,
+          "chunk_id": "arXiv:2512.17316#chunk_0",
+          "doc_id": "arXiv:2512.17316",
+          "title": "Explanation Beyond Intuition: A Testable Criterion for Inherent Explainability",
+          "year": 2025,
+          "primary_category": "cs.LG",
+          "score": 0.027673,
+          "dense_rank": 23,
+          "bm25_rank": 4,
+          "text": "Explanation Beyond Intuition: A Testable Criterion for Inherent Explainability. Inherent explainability is the gold standard in Explainable Artificial Intelligence (XAI). However, there is not a consistent definition or test to demonstrate inherent explainability. Work to date either characterises explainability through metrics, or appeals to intuition - \"we know it when we see it\". We propose a globally applicable criterion for inherent explainability. The criterion uses graph theory for representing and decomposing models for structure-local explanation, and recomposing them into global explanations. We form the structure-local explanations as annotations, a verifiable hypothesis-evidence structure that allows for a range of explanatory methods to be used. This criterion matches existing intuitions on inherent explainability, and provides justifications why a large regression model may not be explainable but a sparse neural network could be. We differentiate explainable -- a model that allows for explanation -- and \\textit{explained} -- one that has a verified explanation. Finally, we provide a full explanation of PREDICT -- a Cox proportional hazards model of cardiovascular disease risk, which is in active clinical use in New Zealand. It follows that PREDICT is inherently explainable. This work provides structure to formalise other work on explainability, and allows regulators a flexible but"
+        }
+      ],
+      "demo_id": "rag_2",
+      "category": "paraphrased_concept"
+    },
+    {
+      "query": "How does HGMEM hypergraph-based working memory improve multi-step RAG for long-context reasoning?",
+      "mode": "hybrid",
+      "model": "llama3.2:3b",
+      "status": "answered",
+      "contract_valid": true,
+      "attempts": 1,
+      "validation_reason": "Contract satisfied with 1 valid source citation(s).",
+      "answer": "HGMEM's hypergraph-based working memory improves multi-step RAG for long-context reasoning by representing memory as a dynamic, expressive structure that enables the progressive formation of high-order interactions within memory [1]. This mechanism connects facts and thoughts around the focal problem, evolving the memory into an integrated and situated knowledge structure that provides strong propositions for deeper reasoning. According to the abstract, extensive experiments and in-depth analyses demonstrate that HGMem consistently improves multi-step RAG and substantially outperforms strong baseline systems across diverse datasets [1].",
+      "cited_indices": [
+        1
+      ],
+      "cited_chunk_ids": [
+        "arXiv:2512.23959#chunk_0"
+      ],
+      "invalid_citations": [],
+      "cited_sources": [
+        {
+          "source_number": 1,
+          "chunk_id": "arXiv:2512.23959#chunk_0",
+          "doc_id": "arXiv:2512.23959",
+          "title": "HGMEM: Hypergraph-based Working Memory to Improve Multi-step RAG for Long-Context Complex Relational Modeling",
+          "url": "https://arxiv.org/abs/2512.23959"
+        }
+      ],
+      "attempt_history": [
+        {
+          "attempt": 1,
+          "is_valid": true,
+          "status": "answered",
+          "reason": "Contract satisfied with 1 valid source citation(s).",
+          "cited_chunk_ids": [
+            "arXiv:2512.23959#chunk_0"
+          ],
+          "invalid_citations": []
+        }
+      ],
+      "latency_ms": {
+        "retrieval_ms": 102.42,
+        "generation_ms": 1863.5,
+        "total_ms": 1965.92
+      },
+      "retrieved_chunks": [
+        {
+          "source_number": 1,
+          "chunk_id": "arXiv:2512.23959#chunk_0",
+          "doc_id": "arXiv:2512.23959",
+          "title": "HGMEM: Hypergraph-based Working Memory to Improve Multi-step RAG for Long-Context Complex Relational Modeling",
+          "year": 2025,
+          "primary_category": "cs.CL",
+          "score": 0.032787,
+          "dense_rank": 1,
+          "bm25_rank": 1,
+          "text": "HGMEM: Hypergraph-based Working Memory to Improve Multi-step RAG for Long-Context Complex Relational Modeling. Multi-step retrieval-augmented generation (RAG) has become a widely adopted strategy for enhancing large language models (LLMs) on tasks that demand global comprehension and intensive reasoning. Although many RAG systems incorporate a working memory to consolidate information, existing designs primarily function as a passive storage for isolated facts. This static nature overlooks crucial high-order correlations among primitive facts, thereby limiting models' capacity for multi-step reasoning and resulting in fragmented reasoning and weak global sense-making within extended contexts. We introduce HGMem, a hypergraph-based working memory system, extending the concept of memory beyond simple storage into a dynamic, expressive structure for complex reasoning and global understanding. In our approach, memory is represented as a hypergraph where hyperedges correspond to distinct memory units, enabling the progressive formation of high-order interactions within memory. This mechanism connects facts and thoughts around the focal problem, evolving the memory into an integrated and situated knowledge structure that provides strong propositions for deeper reasoning. We evaluate HGMem on several challenging global sense-making benchmarks. Extensive experiments and in-depth analyses demonstrate that our method consistently improves multi-step RAG and substantially outperforms strong baseline systems across diverse datasets."
+        },
+        {
+          "source_number": 2,
+          "chunk_id": "arXiv:2512.13898#chunk_0",
+          "doc_id": "arXiv:2512.13898",
+          "title": "Let's (not) just put things in Context: Test-Time Training for Long-Context LLMs",
+          "year": 2025,
+          "primary_category": "cs.LG",
+          "score": 0.032258,
+          "dense_rank": 2,
+          "bm25_rank": 2,
+          "text": "Let's (not) just put things in Context: Test-Time Training for Long-Context LLMs. Progress on training and architecture strategies has enabled LLMs with millions of tokens in context length. However, empirical evidence suggests that such long-context LLMs can consume far more text than they can reliably use. On the other hand, it has been shown that inference-time compute can be used to scale performance of LLMs, often by generating thinking tokens, on challenging tasks involving multi-step reasoning. Through controlled experiments on sandbox long-context tasks, we find that such inference-time strategies show rapidly diminishing returns and fail at long context. We attribute these failures to score dilution, a phenomenon inherent to static self-attention. Further, we show that current inference-time strategies cannot retrieve relevant long-context signals under certain conditions. We propose a simple method that, through targeted gradient updates on the given context, provably overcomes limitations of static self-attention. We find that this shift in how inference-time compute is spent leads to consistently large performance improvements across models and long-context benchmarks. Our method leads to large 12.6 and 14.1 percentage point improvements for Qwen3-4B on average across subsets of LongBench-v2 and ZeroScrolls benchmarks. The takeaway is practical: for long context, a small amount"
+        },
+        {
+          "source_number": 3,
+          "chunk_id": "arXiv:2412.06078#chunk_1",
+          "doc_id": "arXiv:2412.06078",
+          "title": "Mixture-of-PageRanks: Replacing Long-Context with Real-Time, Sparse GraphRAG",
+          "year": 2024,
+          "primary_category": "cs.IR",
+          "score": 0.029762,
+          "dense_rank": 3,
+          "bm25_rank": 12,
+          "text": "range of long-context benchmark tasks, outperforming both existing RAG methods, specialized retrieval architectures, and long-context LLMs despite being far more compute efficient. Due to using sparse embeddings, our retriever is extremely compute efficient, capable of embedding and retrieving millions of tokens within a few seconds and runs entirely on CPU."
+        },
+        {
+          "source_number": 4,
+          "chunk_id": "arXiv:2512.16391#chunk_0",
+          "doc_id": "arXiv:2512.16391",
+          "title": "Kascade: A Practical Sparse Attention Method for Long-Context LLM Inference",
+          "year": 2025,
+          "primary_category": "cs.LG",
+          "score": 0.028898,
+          "dense_rank": 5,
+          "bm25_rank": 14,
+          "text": "Kascade: A Practical Sparse Attention Method for Long-Context LLM Inference. Attention is the dominant source of latency during long-context LLM inference, an increasingly popular workload with reasoning models and RAG. We propose Kascade, a training-free sparse attention method that leverages known observations such as 1) post-softmax attention is intrinsically sparse, and 2) the identity of high-weight keys is stable across nearby layers. Kascade computes exact Top-k indices in a small set of anchor layers, then reuses those indices in intermediate reuse layers. The anchor layers are selected algorithmically, via a dynamic-programming objective that maximizes cross-layer similarity over a development set, allowing easy deployment across models. The method incorporates efficient implementation constraints (e.g. tile-level operations), across both prefill and decode attention. The Top-k selection and reuse in Kascade is head-aware and we show in our experiments that this is critical for high accuracy. Kascade achieves up to 4.1x speedup in decode attention and 2.2x speedup in prefill attention over FlashAttention-3 baseline on H100 GPUs while closely matching dense attention accuracy on long-context benchmarks such as LongBench and AIME-24."
+        },
+        {
+          "source_number": 5,
+          "chunk_id": "arXiv:2412.10319#chunk_1",
+          "doc_id": "arXiv:2412.10319",
+          "title": "SCBench: A KV Cache-Centric Analysis of Long-Context Methods",
+          "year": 2024,
+          "primary_category": "cs.CL",
+          "score": 0.028485,
+          "dense_rank": 6,
+          "bm25_rank": 15,
+          "text": "categories long-context solutions, including Gated Linear RNNs, Mamba-Attention hybrids, and efficient methods such as sparse attention, KV cache dropping, quantization, retrieval, loading, and prompt compression. The evaluation is conducted on 8 long-context LLMs. Our findings show that sub-O(n) memory methods suffer in multi-turn scenarios, while sparse encoding with O(n) memory and sub-O(n^2) pre-filling computation perform robustly. Dynamic sparsity yields more expressive KV caches than static patterns, and layer-level sparsity in hybrid architectures reduces memory usage with strong performance. Additionally, we identify attention distribution shift issues in long-generation scenarios. https://aka.ms/SCBench."
+        }
+      ],
+      "demo_id": "rag_3",
+      "category": "method_overview"
+    },
+    {
+      "query": "How does a hybrid physics and Gaussian process regression model quantify uncertainty for forward osmosis water flux?",
+      "mode": "hybrid",
+      "model": "llama3.2:3b",
+      "status": "answered",
+      "contract_valid": true,
+      "attempts": 1,
+      "validation_reason": "Contract satisfied with 1 valid source citation(s).",
+      "answer": "According to the provided excerpts, a hybrid physics and Gaussian process regression model for forward osmosis water flux quantifies uncertainty by decomposing the total predictive variance into model uncertainty (epistemic) and input uncertainty (aleatoric) [1]. Specifically, the model uses Gaussian Process Regression (GPR) to predict the water flux, and the epistemic uncertainty is quantified using the posterior variance of the GPR model, while the aleatoric uncertainty is analytically propagated via the Delta method for multi-variate correlated inputs [1].",
+      "cited_indices": [
+        1
+      ],
+      "cited_chunk_ids": [
+        "arXiv:2512.10457#chunk_0"
+      ],
+      "invalid_citations": [],
+      "cited_sources": [
+        {
+          "source_number": 1,
+          "chunk_id": "arXiv:2512.10457#chunk_0",
+          "doc_id": "arXiv:2512.10457",
+          "title": "Hybrid Physics-ML Model for Forward Osmosis Flux with Complete Uncertainty Quantification",
+          "url": "https://arxiv.org/abs/2512.10457"
+        }
+      ],
+      "attempt_history": [
+        {
+          "attempt": 1,
+          "is_valid": true,
+          "status": "answered",
+          "reason": "Contract satisfied with 1 valid source citation(s).",
+          "cited_chunk_ids": [
+            "arXiv:2512.10457#chunk_0"
+          ],
+          "invalid_citations": []
+        }
+      ],
+      "latency_ms": {
+        "retrieval_ms": 108.49,
+        "generation_ms": 1907.98,
+        "total_ms": 2016.47
+      },
+      "retrieved_chunks": [
+        {
+          "source_number": 1,
+          "chunk_id": "arXiv:2512.10457#chunk_0",
+          "doc_id": "arXiv:2512.10457",
+          "title": "Hybrid Physics-ML Model for Forward Osmosis Flux with Complete Uncertainty Quantification",
+          "year": 2025,
+          "primary_category": "cs.LG",
+          "score": 0.032787,
+          "dense_rank": 1,
+          "bm25_rank": 1,
+          "text": "Hybrid Physics-ML Model for Forward Osmosis Flux with Complete Uncertainty Quantification. Forward Osmosis (FO) is a promising low-energy membrane separation technology, but challenges in accurately modelling its water flux (Jw) persist due to complex internal mass transfer phenomena. Traditional mechanistic models struggle with empirical parameter variability, while purely data-driven models lack physical consistency and rigorous uncertainty quantification (UQ). This study introduces a novel Robust Hybrid Physics-ML framework employing Gaussian Process Regression (GPR) for highly accurate, uncertainty-aware Jw prediction. The core innovation lies in training the GPR on the residual error between the detailed, non-linear FO physical model prediction (Jw_physical) and the experimental water flux (Jw_actual). Crucially, we implement a full UQ methodology by decomposing the total predictive variance (sigma2_total) into model uncertainty (epistemic, from GPR's posterior variance) and input uncertainty (aleatoric, analytically propagated via the Delta method for multi-variate correlated inputs). Leveraging the inherent strength of GPR in low-data regimes, the model, trained on a meagre 120 data points, achieved a state-of-the-art Mean Absolute Percentage Error (MAPE) of 0.26% and an R2 of 0.999 on the independent test data, validating a truly robust and reliable surrogate model for advanced FO process optimization and digital twin development."
+        },
+        {
+          "source_number": 2,
+          "chunk_id": "arXiv:2412.11950#chunk_0",
+          "doc_id": "arXiv:2412.11950",
+          "title": "Asynchronous Distributed Gaussian Process Regression for Online Learning and Dynamical Systems: Complementary Document",
+          "year": 2024,
+          "primary_category": "cs.LG",
+          "score": 0.02885,
+          "dense_rank": 13,
+          "bm25_rank": 6,
+          "text": "Asynchronous Distributed Gaussian Process Regression for Online Learning and Dynamical Systems: Complementary Document. This is a complementary document for the paper titled \"Asynchronous Distributed Gaussian Process Regression for Online Learning and Dynamical Systems\"."
+        },
+        {
+          "source_number": 3,
+          "chunk_id": "arXiv:2412.08225#chunk_0",
+          "doc_id": "arXiv:2412.08225",
+          "title": "Improving Active Learning with a Bayesian Representation of Epistemic Uncertainty",
+          "year": 2024,
+          "primary_category": "stat.ME",
+          "score": 0.027273,
+          "dense_rank": 17,
+          "bm25_rank": 10,
+          "text": "Improving Active Learning with a Bayesian Representation of Epistemic Uncertainty. A popular strategy for active learning is to specifically target a reduction in epistemic uncertainty, since aleatoric uncertainty is often considered as being intrinsic to the system of interest and therefore not reducible. Yet, distinguishing these two types of uncertainty remains challenging and there is no single strategy that consistently outperforms the others. We propose to use a particular combination of probability and possibility theories, with the aim of using the latter to specifically represent epistemic uncertainty, and we show how this combination leads to new active learning strategies that have desirable properties. In order to demonstrate the efficiency of these strategies in non-trivial settings, we introduce the notion of a possibilistic Gaussian process (GP) and consider GP-based multiclass and binary classification problems, for which the proposed methods display a strong performance for both simulated and real datasets."
+        },
+        {
+          "source_number": 4,
+          "chunk_id": "arXiv:2412.06160#chunk_0",
+          "doc_id": "arXiv:2412.06160",
+          "title": "Obstacle-aware Gaussian Process Regression",
+          "year": 2024,
+          "primary_category": "cs.LG",
+          "score": 0.016129,
+          "dense_rank": null,
+          "bm25_rank": 2,
+          "text": "Obstacle-aware Gaussian Process Regression. Obstacle-aware trajectory navigation is crucial for many systems. For example, in real-world navigation tasks, an agent must avoid obstacles, such as furniture in a room, while planning a trajectory. Gaussian Process (GP) regression, in its current form, fits a curve to a set of data pairs, with each pair consisting of an input point 'x' and its corresponding target regression value 'y(x)' (a positive data pair). However, to account for obstacles, we need to constrain the GP to avoid a target regression value 'y(x-)' for an input point 'x-' (a negative data pair). Our proposed approach, 'GP-ND' (Gaussian Process with Negative Datapairs), fits the model to the positive data pairs while avoiding the negative ones. Specifically, we model the negative data pairs using small blobs of Gaussian distribution and maximize their KL divergence from the GP. Our framework jointly optimizes for both positive and negative data pairs. Our experiments show that GP-ND outperforms traditional GP learning. Additionally, our framework does not affect the scalability of Gaussian Process regression and helps the model converge faster as the data size increases."
+        },
+        {
+          "source_number": 5,
+          "chunk_id": "arXiv:2412.10570#chunk_1",
+          "doc_id": "arXiv:2412.10570",
+          "title": "Adaptive Sampling to Reduce Epistemic Uncertainty Using Prediction Interval-Generation Neural Networks",
+          "year": 2024,
+          "primary_category": "cs.LG",
+          "score": 0.016129,
+          "dense_rank": 2,
+          "bm25_rank": null,
+          "text": "unidimensional synthetic problems and a multi-dimensional dataset based on an agricultural field for selecting experimental fertilizer rates. The results demonstrate that our method consistently converges faster to minimum epistemic uncertainty levels compared to Normalizing Flows Ensembles, MC-Dropout, and simple GPs."
+        }
+      ],
+      "demo_id": "rag_4",
+      "category": "domain_application"
+    },
+    {
+      "query": "How does prompt repetition affect accuracy and latency in non-reasoning large language models?",
+      "mode": "hybrid",
+      "model": "llama3.2:3b",
+      "status": "answered",
+      "contract_valid": true,
+      "attempts": 1,
+      "validation_reason": "Contract satisfied with 1 valid source citation(s).",
+      "answer": "According to [1], prompt repetition improves performance for popular models (Gemini, GPT, Claude, and Deepseek) without increasing the number of generated tokens or latency. This suggests that prompt repetition can enhance accuracy without negatively impacting latency.\n\nHowever, the provided excerpts do not explicitly discuss the effect of prompt repetition on latency. Nevertheless, [1] states that prompt repetition improves performance without increasing latency, implying that the accuracy may be maintained or improved without a corresponding increase in latency.\n\nTherefore, based on the available information, prompt repetition appears to have a positive effect on accuracy, but the impact on latency is not explicitly stated.",
+      "cited_indices": [
+        1
+      ],
+      "cited_chunk_ids": [
+        "arXiv:2512.14982#chunk_0"
+      ],
+      "invalid_citations": [],
+      "cited_sources": [
+        {
+          "source_number": 1,
+          "chunk_id": "arXiv:2512.14982#chunk_0",
+          "doc_id": "arXiv:2512.14982",
+          "title": "Prompt Repetition Improves Non-Reasoning LLMs",
+          "url": "https://arxiv.org/abs/2512.14982"
+        }
+      ],
+      "attempt_history": [
+        {
+          "attempt": 1,
+          "is_valid": true,
+          "status": "answered",
+          "reason": "Contract satisfied with 1 valid source citation(s).",
+          "cited_chunk_ids": [
+            "arXiv:2512.14982#chunk_0"
+          ],
+          "invalid_citations": []
+        }
+      ],
+      "latency_ms": {
+        "retrieval_ms": 109.46,
+        "generation_ms": 2133.6,
+        "total_ms": 2243.06
+      },
+      "retrieved_chunks": [
+        {
+          "source_number": 1,
+          "chunk_id": "arXiv:2512.14982#chunk_0",
+          "doc_id": "arXiv:2512.14982",
+          "title": "Prompt Repetition Improves Non-Reasoning LLMs",
+          "year": 2025,
+          "primary_category": "cs.LG",
+          "score": 0.032787,
+          "dense_rank": 1,
+          "bm25_rank": 1,
+          "text": "Prompt Repetition Improves Non-Reasoning LLMs. When not using reasoning, repeating the input prompt improves performance for popular models (Gemini, GPT, Claude, and Deepseek) without increasing the number of generated tokens or latency."
+        },
+        {
+          "source_number": 2,
+          "chunk_id": "arXiv:2512.12688#chunk_0",
+          "doc_id": "arXiv:2512.12688",
+          "title": "How Prompts Move Language Model Behavior: Frames, Salience, and Construal as Semantic Control",
+          "year": 2025,
+          "primary_category": "cs.LG",
+          "score": 0.030018,
+          "dense_rank": 2,
+          "bm25_rank": 12,
+          "text": "How Prompts Move Language Model Behavior: Frames, Salience, and Construal as Semantic Control. Prompt engineering is widely used to shape large language model behavior, yet it is often treated as a practical heuristic rather than as a form of natural-language control. This paper develops a cognitive-semantic account in which prompts function as semantic conditions on how a fixed model interprets inputs, foregrounds information, and structures tasks. We formalize this account through three notions -- frame activation, salience control, and construal selection -- and study them in natural language inference, claim verification, and multi-hop question answering. Across these settings, prompts produce measurable changes in label judgments, evidence use, and answer-support organization, showing that prompt effects differ not only in magnitude but also in semantic direction. The paper therefore reframes prompting as the analysis of how instructions move model behavior, rather than only whether they improve performance."
+        },
+        {
+          "source_number": 3,
+          "chunk_id": "arXiv:2412.18582#chunk_0",
+          "doc_id": "arXiv:2412.18582",
+          "title": "Exploring Embedding Priors in Prompt-Tuning for Improved Interpretability and Control",
+          "year": 2024,
+          "primary_category": "cs.CL",
+          "score": 0.028624,
+          "dense_rank": 13,
+          "bm25_rank": 7,
+          "text": "Exploring Embedding Priors in Prompt-Tuning for Improved Interpretability and Control. Prompt-Tuning is an efficient method for adapting pre-trained language models to new tasks with minimal computational overhead by modifying prompt embeddings. In this work, we investigate how crucial the phenomenon of embedding collapse, frequently observed in Prompt-Tuning, is for the final performance of the model. To address this question, we designed embedding priors and compared them with posteriors of the converged Soft and Deep Prompt-Tuning methods. Our findings suggest that priors strongly affect the position of the tuned embeddings, and models can effectively work with embeddings from different parts of activation spaces, including completely new regions. As the final Prompt-Tuning capabilities are limited, we hypothesize that controllable Prompt-Tuning posteriors may serve as a good starting point for tasks such as chain-of-thought (COT) distillation. Our experiments also show that generated trajectories are not localized in the activation space of the models. However, there are distinct clusters of activations for distant tasks (e.g., NLP and arithmetic), while activations between NLP tasks (e.g., Question-Answering and MLM) lie in the same cluster. These observations raise questions about the importance of a single activation cluster for the generalization abilities of large language models."
+        },
+        {
+          "source_number": 4,
+          "chunk_id": "arXiv:2412.15296#chunk_0",
+          "doc_id": "arXiv:2412.15296",
+          "title": "Confidence in the Reasoning of Large Language Models",
+          "year": 2024,
+          "primary_category": "cs.CL",
+          "score": 0.028068,
+          "dense_rank": 3,
+          "bm25_rank": 22,
+          "text": "Confidence in the Reasoning of Large Language Models. There is a growing literature on reasoning by large language models (LLMs), but the discussion on the uncertainty in their responses is still lacking. Our aim is to assess the extent of confidence that LLMs have in their answers and how it correlates with accuracy. Confidence is measured (i) qualitatively in terms of persistence in keeping their answer when prompted to reconsider, and (ii) quantitatively in terms of self-reported confidence score. We investigate the performance of three LLMs -- GPT4o, GPT4-turbo and Mistral -- on two benchmark sets of questions on causal judgement and formal fallacies and a set of probability and statistical puzzles and paradoxes. Although the LLMs show significantly better performance than random guessing, there is a wide variability in their tendency to change their initial answers. There is a positive correlation between qualitative confidence and accuracy, but the overall accuracy for the second answer is often worse than for the first answer. There is a strong tendency to overstate the self-reported confidence score. Confidence is only partially explained by the underlying token-level probability. The material effects of prompting on qualitative confidence and the strong tendency for overconfidence indicate that"
+        },
+        {
+          "source_number": 5,
+          "chunk_id": "arXiv:2412.19707#chunk_0",
+          "doc_id": "arXiv:2412.19707",
+          "title": "Toward Adaptive Reasoning in Large Language Models with Thought Rollback",
+          "year": 2024,
+          "primary_category": "cs.AI",
+          "score": 0.027973,
+          "dense_rank": 12,
+          "bm25_rank": 11,
+          "text": "Toward Adaptive Reasoning in Large Language Models with Thought Rollback. Large language models (LLMs) have been routinely used to solve various tasks using step-by-step reasoning. However, the structure of intermediate reasoning steps, or thoughts, is rigid and unidirectional, such as chains, trees, or acyclic-directed graphs. Consequently, the resulting inflexible and forward-only reasoning may not address challenging tasks and fail when the LLM frequently gives false responses, i.e., ``hallucinations''. This paper proposes a new reasoning framework, called Thought Rollback (TR), allowing LLMs to adaptively build thought structure while maintaining effective reasoning toward problem-solving under ``hallucinations''. The core mechanism of TR is rolling back thoughts, which allows LLMs to perform error analysis on thoughts, and thus roll back to any previously mistaken thought for revision. Subsequently, by including such trial-and-error in the prompt to guide the LLM, each rollback leads to one more reliable reasoning path. Therefore, starting with a simple prompt without human annotations, LLM with TR adaptively and gradually explores thoughts for a correct solution. Comprehensive experiments on mathematical problems and multi-task reasoning demonstrate the state-of-the-art performance of TR in terms of problem-solving rate and interaction cost. For instance, the solving rate of GPT-4 with TR outperforms the current best"
+        }
+      ],
+      "demo_id": "rag_5",
+      "category": "concise_fact"
+    },
+    {
+      "query": "Which methods in the corpus address parameter-efficient fine-tuning or catastrophic forgetting in LoRA?",
+      "mode": "hybrid",
+      "model": "llama3.2:3b",
+      "status": "answered",
+      "contract_valid": true,
+      "attempts": 1,
+      "validation_reason": "Contract satisfied with 5 valid source citation(s).",
+      "answer": "The methods in the corpus that address parameter-efficient fine-tuning or catastrophic forgetting in LoRA are:\n\n* LaLoRA [1], which applies a Laplace approximation to Low-Rank Adaptation to constrain updates in high-curvature directions and preserve prior knowledge.\n* The Effectiveness of Approximate Regularized Replay for Efficient Supervised Fine-Tuning of Large Language Models [2], which demonstrates that small tweaks to the training procedure can virtually eliminate the problem of catastrophic forgetting in LoRA-based supervised fine-tuning.\n* How Much is Too Much? Exploring LoRA Rank Trade-offs for Retaining Knowledge and Domain Robustness [3], which explores the trade-off between SFT and PEFT methods, including LoRA, and demonstrates that LoRA achieves competitive and in some cases superior performance compared to SFT.\n* Merge before Forget: A Single LoRA Continual Learning via Continual Merging [4], which proposes a novel continual learning method that orthogonally initializes and sequentially merges LoRAs updates into a single unified LoRA to mitigate catastrophic forgetting.\n* MoSLD: An Extremely Parameter-Efficient Mixture-of-Shared LoRAs for Multi-Task Learning [5], which proposes a mixture-of-shared-LoRAs model with a dropout strategy to address parameter-efficient fine-tuning and catastrophic forgetting in LoRA.",
+      "cited_indices": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "cited_chunk_ids": [
+        "arXiv:2512.17720#chunk_0",
+        "arXiv:2512.22337#chunk_0",
+        "arXiv:2512.15634#chunk_0",
+        "arXiv:2512.23017#chunk_0",
+        "arXiv:2412.08946#chunk_0"
+      ],
+      "invalid_citations": [],
+      "cited_sources": [
+        {
+          "source_number": 1,
+          "chunk_id": "arXiv:2512.17720#chunk_0",
+          "doc_id": "arXiv:2512.17720",
+          "title": "Mitigating Forgetting in Low Rank Adaptation",
+          "url": "https://arxiv.org/abs/2512.17720"
+        },
+        {
+          "source_number": 2,
+          "chunk_id": "arXiv:2512.22337#chunk_0",
+          "doc_id": "arXiv:2512.22337",
+          "title": "The Effectiveness of Approximate Regularized Replay for Efficient Supervised Fine-Tuning of Large Language Models",
+          "url": "https://arxiv.org/abs/2512.22337"
+        },
+        {
+          "source_number": 3,
+          "chunk_id": "arXiv:2512.15634#chunk_0",
+          "doc_id": "arXiv:2512.15634",
+          "title": "How Much is Too Much? Exploring LoRA Rank Trade-offs for Retaining Knowledge and Domain Robustness",
+          "url": "https://arxiv.org/abs/2512.15634"
+        },
+        {
+          "source_number": 4,
+          "chunk_id": "arXiv:2512.23017#chunk_0",
+          "doc_id": "arXiv:2512.23017",
+          "title": "Merge before Forget: A Single LoRA Continual Learning via Continual Merging",
+          "url": "https://arxiv.org/abs/2512.23017"
+        },
+        {
+          "source_number": 5,
+          "chunk_id": "arXiv:2412.08946#chunk_0",
+          "doc_id": "arXiv:2412.08946",
+          "title": "MoSLD: An Extremely Parameter-Efficient Mixture-of-Shared LoRAs for Multi-Task Learning",
+          "url": "https://arxiv.org/abs/2412.08946"
+        }
+      ],
+      "attempt_history": [
+        {
+          "attempt": 1,
+          "is_valid": true,
+          "status": "answered",
+          "reason": "Contract satisfied with 5 valid source citation(s).",
+          "cited_chunk_ids": [
+            "arXiv:2512.17720#chunk_0",
+            "arXiv:2512.22337#chunk_0",
+            "arXiv:2512.15634#chunk_0",
+            "arXiv:2512.23017#chunk_0",
+            "arXiv:2412.08946#chunk_0"
+          ],
+          "invalid_citations": []
+        }
+      ],
+      "latency_ms": {
+        "retrieval_ms": 104.82,
+        "generation_ms": 4405.95,
+        "total_ms": 4510.76
+      },
+      "retrieved_chunks": [
+        {
+          "source_number": 1,
+          "chunk_id": "arXiv:2512.17720#chunk_0",
+          "doc_id": "arXiv:2512.17720",
+          "title": "Mitigating Forgetting in Low Rank Adaptation",
+          "year": 2025,
+          "primary_category": "cs.LG",
+          "score": 0.032266,
+          "dense_rank": 3,
+          "bm25_rank": 1,
+          "text": "Mitigating Forgetting in Low Rank Adaptation. Parameter-efficient fine-tuning methods, such as Low-Rank Adaptation (LoRA), enable fast specialization of large pre-trained models to different downstream applications. However, this process often leads to catastrophic forgetting of the model's prior domain knowledge. We address this issue with LaLoRA, a weight-space regularization technique that applies a Laplace approximation to Low-Rank Adaptation. Our approach estimates the model's confidence in each parameter and constrains updates in high-curvature directions, preserving prior knowledge while enabling efficient target-domain learning. By applying the Laplace approximation only to the LoRA weights, the method remains lightweight. We evaluate LaLoRA by fine-tuning a Llama model for mathematical reasoning and demonstrate an improved learning-forgetting trade-off, which can be directly controlled via the method's regularization strength. We further explore different loss landscape curvature approximations for estimating parameter confidence, analyze the effect of the data used for the Laplace approximation, and study robustness across hyperparameters."
+        },
+        {
+          "source_number": 2,
+          "chunk_id": "arXiv:2512.22337#chunk_0",
+          "doc_id": "arXiv:2512.22337",
+          "title": "The Effectiveness of Approximate Regularized Replay for Efficient Supervised Fine-Tuning of Large Language Models",
+          "year": 2025,
+          "primary_category": "cs.LG",
+          "score": 0.031754,
+          "dense_rank": 4,
+          "bm25_rank": 2,
+          "text": "The Effectiveness of Approximate Regularized Replay for Efficient Supervised Fine-Tuning of Large Language Models. Although parameter-efficient fine-tuning methods, such as LoRA, only modify a small subset of parameters, they can have a significant impact on the model. Our instruction-tuning experiments show that LoRA-based supervised fine-tuning can catastrophically degrade model capabilities, even when trained on very small datasets for relatively few steps. With that said, we demonstrate that while the most straightforward approach (that is likely the most used in practice) fails spectacularly, small tweaks to the training procedure with very little overhead can virtually eliminate the problem. Particularly, in this paper we consider a regularized approximate replay approach which penalizes KL divergence with respect to the initial model and interleaves in data for next token prediction from a different, yet similar, open access corpus to what was used in pre-training. When applied to Qwen instruction-tuned models, we find that this recipe preserves general knowledge in the model without hindering plasticity to new tasks by adding a modest amount of computational overhead."
+        },
+        {
+          "source_number": 3,
+          "chunk_id": "arXiv:2512.15634#chunk_0",
+          "doc_id": "arXiv:2512.15634",
+          "title": "How Much is Too Much? Exploring LoRA Rank Trade-offs for Retaining Knowledge and Domain Robustness",
+          "year": 2025,
+          "primary_category": "cs.CL",
+          "score": 0.029139,
+          "dense_rank": 14,
+          "bm25_rank": 4,
+          "text": "How Much is Too Much? Exploring LoRA Rank Trade-offs for Retaining Knowledge and Domain Robustness. Large language models are increasingly adapted to downstream tasks through fine-tuning. Full supervised fine-tuning (SFT) and parameter-efficient fine-tuning (PEFT) methods, such as Low-Rank Adaptation (LoRA), are two dominant approaches. While PEFT methods are widely used for their computational efficiency, the implications of their configurations (e.g., rank) remain under-explored in downstream Q&A tasks and generalisation. In this work, we perform a comprehensive evaluation across multiple reasoning and recall datasets, conducting a rank sweep to quantify the trade-off between SFT and PEFT. We also compare the accuracy of PEFT and SFT models across in-domain and out-of-domain adaptation, highlighting distinct generalisation behaviour and task-specific forgetting. We demonstrate that LoRA achieves competitive and in some cases superior performance compared to SFT, particularly on reasoning tasks at specific rank values. Additionally, we analyze the internal representations via spectral features and layer-wise attention structures, offering insights into representational drift and structural changes in attention patterns."
+        },
+        {
+          "source_number": 4,
+          "chunk_id": "arXiv:2512.23017#chunk_0",
+          "doc_id": "arXiv:2512.23017",
+          "title": "Merge before Forget: A Single LoRA Continual Learning via Continual Merging",
+          "year": 2025,
+          "primary_category": "cs.LG",
+          "score": 0.028589,
+          "dense_rank": 1,
+          "bm25_rank": 22,
+          "text": "Merge before Forget: A Single LoRA Continual Learning via Continual Merging. Parameter-efficient continual learning has emerged as a promising approach for large language models (LLMs) to mitigate catastrophic forgetting while enabling adaptation to new tasks. Current Low-Rank Adaptation (LoRA) continual learning techniques often retain and freeze previously learned LoRAs or generate data representations to overcome forgetting, typically utilizing these to support new LoRAs learn new tasks. However, these methods not only ignore growing computational memory with tasks and limited storage space but also suffer from potential task interference due to the lack of effective LoRA merging mechanisms. In this paper, we propose a novel continual learning method that orthogonally initializes and sequentially merges LoRAs updates into a single unified LoRA. Our method leverages orthogonal basis extraction from previously learned LoRA to initialize the learning of new tasks, further exploits the intrinsic asymmetry property of LoRA components by using a time-aware scaling mechanism to balance new and old knowledge during continual merging. Our approach maintains constant memory complexity with respect to the number of tasks, minimizes interference between past and new tasks via orthogonal basis initialization, and improves performance over asymmetric LoRA merging via adaptive scaling. We provide theoretical analysis to"
+        },
+        {
+          "source_number": 5,
+          "chunk_id": "arXiv:2412.08946#chunk_0",
+          "doc_id": "arXiv:2412.08946",
+          "title": "MoSLD: An Extremely Parameter-Efficient Mixture-of-Shared LoRAs for Multi-Task Learning",
+          "year": 2024,
+          "primary_category": "cs.LG",
+          "score": 0.028405,
+          "dense_rank": 13,
+          "bm25_rank": 8,
+          "text": "MoSLD: An Extremely Parameter-Efficient Mixture-of-Shared LoRAs for Multi-Task Learning. Recently, LoRA has emerged as a crucial technique for fine-tuning large pre-trained models, yet its performance in multi-task learning scenarios often falls short. In contrast, the MoE architecture presents a natural solution to this issue. However, it introduces challenges such as mutual interference of data across multiple domains and knowledge forgetting of various tasks. Additionally, MoE significantly increases the number of parameters, posing a computational cost challenge. Therefore, in this paper, we propose MoSLD, a mixture-of-shared-LoRAs model with a dropout strategy. MoSLD addresses these challenges by sharing the upper projection matrix in LoRA among different experts, encouraging the model to learn general knowledge across tasks, while still allowing the lower projection matrix to focus on the unique features of each task. The application of dropout alleviates the imbalanced update of parameter matrix and mitigates parameter overfitting in LoRA. Extensive experiments demonstrate that our model exhibits excellent performance in both single-task and multi-task scenarios, with robust out-of-domain generalization capabilities."
+        }
+      ],
+      "demo_id": "rag_6",
+      "category": "multi_paper_synthesis"
+    },
+    {
+      "query": "What is the official traditional recipe for making pistachio ice cream at home?",
+      "mode": "hybrid",
+      "model": "llama3.2:3b",
+      "status": "uncertain",
+      "contract_valid": false,
+      "attempts": 2,
+      "validation_reason": "Substantive answer contains no valid source citations.",
+      "answer": "UNCERTAIN_RESPONSE: The language model output did not satisfy the citation verification contract after retry (Substantive answer contains no valid source citations.). Please inspect the retrieved source excerpts directly: [1] arXiv:2412.06860#chunk_0, [2] arXiv:2412.17910#chunk_0, [3] arXiv:2412.16818#chunk_1, [4] arXiv:2512.17452#chunk_0, [5] arXiv:2412.17217#chunk_1.",
+      "cited_indices": [],
+      "cited_chunk_ids": [],
+      "invalid_citations": [],
+      "cited_sources": [],
+      "attempt_history": [
+        {
+          "attempt": 1,
+          "is_valid": false,
+          "status": "invalid",
+          "reason": "Substantive answer contains no valid source citations.",
+          "cited_chunk_ids": [],
+          "invalid_citations": []
+        },
+        {
+          "attempt": 2,
+          "is_valid": false,
+          "status": "invalid",
+          "reason": "Substantive answer contains no valid source citations.",
+          "cited_chunk_ids": [],
+          "invalid_citations": []
+        }
+      ],
+      "latency_ms": {
+        "retrieval_ms": 90.71,
+        "generation_ms": 400.65,
+        "total_ms": 491.36
+      },
+      "retrieved_chunks": [
+        {
+          "source_number": 1,
+          "chunk_id": "arXiv:2412.06860#chunk_0",
+          "doc_id": "arXiv:2412.06860",
+          "title": "Balancing Efficiency and Effectiveness: An LLM-Infused Approach for Optimized CTR Prediction",
+          "year": 2024,
+          "primary_category": "cs.LG",
+          "score": 0.016393,
+          "dense_rank": null,
+          "bm25_rank": 1,
+          "text": "Balancing Efficiency and Effectiveness: An LLM-Infused Approach for Optimized CTR Prediction. Click-Through Rate (CTR) prediction is essential in online advertising, where semantic information plays a pivotal role in shaping user decisions and enhancing CTR effectiveness. Capturing and modeling deep semantic information, such as a user's preference for \"Häagen-Dazs' HEAVEN strawberry light ice cream\" due to its health-conscious and premium attributes, is challenging. Traditional semantic modeling often overlooks these intricate details at the user and item levels. To bridge this gap, we introduce a novel approach that models deep semantic information end-to-end, leveraging the comprehensive world knowledge capabilities of Large Language Models (LLMs). Our proposed LLM-infused CTR prediction framework(Multi-level Deep Semantic Information Infused CTR model via Distillation, MSD) is designed to uncover deep semantic insights by utilizing LLMs to extract and distill critical information into a smaller, more efficient model, enabling seamless end-to-end training and inference. Importantly, our framework is carefully designed to balance efficiency and effectiveness, ensuring that the model not only achieves high performance but also operates with optimal resource utilization. Online A/B tests conducted on the Meituan sponsored-search system demonstrate that our method significantly outperforms baseline models in terms of Cost Per Mile (CPM) and CTR, validating its"
+        },
+        {
+          "source_number": 2,
+          "chunk_id": "arXiv:2412.17910#chunk_0",
+          "doc_id": "arXiv:2412.17910",
+          "title": "A Novel Approach to Balance Convenience and Nutrition in Meals With Long-Term Group Recommendations and Reasoning on Multimodal Recipes and its Implementation in BEACON",
+          "year": 2024,
+          "primary_category": "cs.LG",
+          "score": 0.016393,
+          "dense_rank": 1,
+          "bm25_rank": null,
+          "text": "A Novel Approach to Balance Convenience and Nutrition in Meals With Long-Term Group Recommendations and Reasoning on Multimodal Recipes and its Implementation in BEACON. A common decision made by people, whether healthy or with health conditions, is choosing meals like breakfast, lunch, and dinner, comprising combinations of foods for appetizer, main course, side dishes, desserts, and beverages. Often, this decision involves tradeoffs between nutritious choices (e.g., salt and sugar levels, nutrition content) and convenience (e.g., cost and accessibility, cuisine type, food source type). We present a data-driven solution for meal recommendations that considers customizable meal configurations and time horizons. This solution balances user preferences while accounting for food constituents and cooking processes. Our contributions include introducing goodness measures, a recipe conversion method from text to the recently introduced multimodal rich recipe representation (R3) format, learning methods using contextual bandits that show promising preliminary results, and the prototype, usage-inspired, BEACON system."
+        },
+        {
+          "source_number": 3,
+          "chunk_id": "arXiv:2412.16818#chunk_1",
+          "doc_id": "arXiv:2412.16818",
+          "title": "Unsupervised Discovery of Formulas for Mathematical Constants",
+          "year": 2024,
+          "primary_category": "cs.AI",
+          "score": 0.016129,
+          "dense_rank": 2,
+          "bm25_rank": null,
+          "text": "of 1,768,900 such formulas, identifying many known formulas for mathematical constants, and discover previously unknown formulas for $π$, $\\ln(2)$, Gauss', and Lemniscate's constants. The uncovered patterns enable a direct generalization of individual formulas to infinite families, unveiling rich mathematical structures. This success paves the way towards a generative model that creates formulas fulfilling specified mathematical properties, accelerating the rate of discovery of useful formulas."
+        },
+        {
+          "source_number": 4,
+          "chunk_id": "arXiv:2512.17452#chunk_0",
+          "doc_id": "arXiv:2512.17452",
+          "title": "KV Admission: Learning What to Write for Efficient Long-Context LLM Inference",
+          "year": 2025,
+          "primary_category": "cs.LG",
+          "score": 0.016129,
+          "dense_rank": null,
+          "bm25_rank": 2,
+          "text": "KV Admission: Learning What to Write for Efficient Long-Context LLM Inference. Long-context LLM inference is bottlenecked by the quadratic attention complexity and linear Key-Value (KV) cache growth. Prior approaches mitigate this via post-hoc selection or eviction but overlook the root inefficiency: indiscriminate token admission. In this paper, we formalize KV management as a causal system of three primitives: KV Admission, Selection, and Eviction. We instantiate KV Admission via Write-Gated KV (WG-KV), a lightweight mechanism that learns to predict token utility before cache entry. By filtering out redundant states early to maintain a compact global cache alongside a sliding local cache, WG-KV significantly reduces memory usage and accelerates both prefill and decode phases. Our results demonstrate that learning what to write is a principled and practical recipe for efficient long-context inference. Code is available at https://github.com/EMCLab-Sinica/WG-KV."
+        },
+        {
+          "source_number": 5,
+          "chunk_id": "arXiv:2412.17217#chunk_1",
+          "doc_id": "arXiv:2412.17217",
+          "title": "Machine learning and natural language processing models to predict the extent of food processing",
+          "year": 2024,
+          "primary_category": "q-bio.BM",
+          "score": 0.015873,
+          "dense_rank": 3,
+          "bm25_rank": null,
+          "text": "We also implemented NLP based models, which exhibited state-of-the-art performance. Besides distilling nutrients critical for model performance, we present a user-friendly web server for predicting processing level based on the nutrient panel of a food product: https://cosylab.iiitd.edu.in/food-processing/."
+        }
+      ],
+      "demo_id": "rag_7",
+      "category": "negative_out_of_domain"
+    }
+  ]
+}

@@ -96,6 +96,19 @@
    python -m src.cli evaluate-index
    ```
 
+## Гібридний пошук (BM25 + RRF) та генерація відповідей через Ollama (Лабораторна робота № 4)
+
+1. Наскрізний запит до RAG-системи (гібридний пошук RRF `k=60` + локальна LLM `llama3.2:3b` через Ollama + валідатор цитат):
+   ```bash
+   python -m src.cli ask "What inference perplexity improvement does DecDEC achieve for 3-bit Llama-3-8B quantization?"
+   ```
+   Додаткові прапорці: `--mode hybrid|dense|bm25`, `--top-k 5`, `--json`, `--output answer.json`.
+
+2. Порівняння ретриверів (Dense vs BM25 vs Hybrid RRF) та запуск наскрізної демонстрації на 7 запитах:
+   ```bash
+   python -m src.cli eval-lab4
+   ```
+
 ## Структура проєкту
 
 - `src/` — вихідний код пайплайнів прийому даних (`ingestion/`), індексування (`embeddings/`), пошуку (`retrieval/`) та CLI (`cli.py`).
