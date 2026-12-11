@@ -1,0 +1,362 @@
+[
+  {
+    "demo_no": 1,
+    "query": "How does low-rank adaptation reduce the computational cost of adapting billion-parameter foundation models?",
+    "latency_ms": 25.67,
+    "results": [
+      {
+        "rank": 1,
+        "chunk_id": "arXiv:2501.00365#chunk_0",
+        "doc_id": "arXiv:2501.00365",
+        "chunk_index": 0,
+        "year": 2024,
+        "primary_category": "cs.LG",
+        "title": "Low-Rank Adaptation for Foundation Models: A Comprehensive Review",
+        "url": "https://arxiv.org/abs/2501.00365",
+        "distance": 0.3638,
+        "similarity": 0.6362,
+        "text": "Low-Rank Adaptation for Foundation Models: A Comprehensive Review. The rapid advancement of foundation modelslarge-scale neural networks trained on diverse, extensive datasetshas revolutionized artificial intelligence, enabling unprecedented advancements across domains such as natural language processing, computer vision, and scientific discovery. However, the substantial parameter count of these models, often reaching billions or trillions, poses significant challenges in adapting them to specific downstream tasks. Low-Rank Adaptation (LoRA) has emerged as a highly promising approach for mitigating these challenges, offering a parameter-efficient mechanism to fine-tune foundation models with minimal computational overhead. This survey provides the first comprehensive review of LoRA techniques beyond large Language Models to general foundation models, including recent techniques foundations, emerging frontiers and applications of low-rank adaptation across multiple domains. Finally, this survey discusses key challenges and future research directions in theoretical understanding, scalability, and robustness. This survey serves as a valuable resource for researchers and practitioners working with efficient foundation model adaptation."
+      },
+      {
+        "rank": 2,
+        "chunk_id": "arXiv:2512.17771#chunk_1",
+        "doc_id": "arXiv:2512.17771",
+        "chunk_index": 1,
+        "year": 2025,
+        "primary_category": "cs.LG",
+        "title": "Easy Adaptation: An Efficient Task-Specific Knowledge Injection Method for Large Models in Resource-Constrained Environments",
+        "url": "https://arxiv.org/abs/2512.17771",
+        "distance": 0.483,
+        "similarity": 0.517,
+        "text": "superior results on particular distributions while requiring only minimal resources. Motivated by this insight, we propose Easy Adaptation (EA), which designs Specific Small Models (SSMs) to complement the underfitted data distribution for LMs. Extensive experiments show that EA matches the performance of PEFT on diverse tasks without accessing LM parameters, and requires only minimal resources."
+      },
+      {
+        "rank": 3,
+        "chunk_id": "arXiv:2412.06438#chunk_1",
+        "doc_id": "arXiv:2412.06438",
+        "chunk_index": 1,
+        "year": 2024,
+        "primary_category": "cs.LG",
+        "title": "Can foundation models actively gather information in interactive environments to test hypotheses?",
+        "url": "https://arxiv.org/abs/2412.06438",
+        "distance": 0.4863,
+        "similarity": 0.5137,
+        "text": "struggled. This underscores Alchemy's value as a benchmark. Our findings demonstrate that the biggest challenge for foundation models is not selecting informative actions in the moment, but integrating knowledge through adaptive strategies over time. Encouragingly, there appears to be no intrinsic barrier to future models mastering these abilities."
+      },
+      {
+        "rank": 4,
+        "chunk_id": "arXiv:2512.23485#chunk_0",
+        "doc_id": "arXiv:2512.23485",
+        "chunk_index": 0,
+        "year": 2025,
+        "primary_category": "cs.LG",
+        "title": "FRoD: Full-Rank Efficient Fine-Tuning with Rotational Degrees for Fast Convergence",
+        "url": "https://arxiv.org/abs/2512.23485",
+        "distance": 0.5088,
+        "similarity": 0.4912,
+        "text": "FRoD: Full-Rank Efficient Fine-Tuning with Rotational Degrees for Fast Convergence. Parameter-efficient fine-tuning (PEFT) methods have emerged as a practical solution for adapting large foundation models to downstream tasks, reducing computational and memory costs by updating only a small subset of parameters. Among them, approaches like LoRA aim to strike a balance between efficiency and expressiveness, but often suffer from slow convergence and limited adaptation capacity due to their inherent low-rank constraints. This trade-off hampers the ability of PEFT methods to capture complex patterns needed for diverse tasks. To address these challenges, we propose FRoD, a novel fine-tuning method that combines hierarchical joint decomposition with rotational degrees of freedom. By extracting a globally shared basis across layers and injecting sparse, learnable perturbations into scaling factors for flexible full-rank updates, FRoD enhances expressiveness and efficiency, leading to faster and more robust convergence. On 20 benchmarks spanning vision, reasoning, and language understanding, FRoD matches full model fine-tuning in accuracy, while using only 1.72% of trainable parameters under identical training budgets."
+      },
+      {
+        "rank": 5,
+        "chunk_id": "arXiv:2512.17720#chunk_0",
+        "doc_id": "arXiv:2512.17720",
+        "chunk_index": 0,
+        "year": 2025,
+        "primary_category": "cs.LG",
+        "title": "Mitigating Forgetting in Low Rank Adaptation",
+        "url": "https://arxiv.org/abs/2512.17720",
+        "distance": 0.5126,
+        "similarity": 0.4874,
+        "text": "Mitigating Forgetting in Low Rank Adaptation. Parameter-efficient fine-tuning methods, such as Low-Rank Adaptation (LoRA), enable fast specialization of large pre-trained models to different downstream applications. However, this process often leads to catastrophic forgetting of the model's prior domain knowledge. We address this issue with LaLoRA, a weight-space regularization technique that applies a Laplace approximation to Low-Rank Adaptation. Our approach estimates the model's confidence in each parameter and constrains updates in high-curvature directions, preserving prior knowledge while enabling efficient target-domain learning. By applying the Laplace approximation only to the LoRA weights, the method remains lightweight. We evaluate LaLoRA by fine-tuning a Llama model for mathematical reasoning and demonstrate an improved learning-forgetting trade-off, which can be directly controlled via the method's regularization strength. We further explore different loss landscape curvature approximations for estimating parameter confidence, analyze the effect of the data used for the Laplace approximation, and study robustness across hyperparameters."
+      }
+    ]
+  },
+  {
+    "demo_no": 2,
+    "query": "What inference perplexity improvement does DecDEC achieve for 3-bit Llama-3-8B quantization on mobile GPUs?",
+    "latency_ms": 34.68,
+    "results": [
+      {
+        "rank": 1,
+        "chunk_id": "arXiv:2412.20185#chunk_1",
+        "doc_id": "arXiv:2412.20185",
+        "chunk_index": 1,
+        "year": 2024,
+        "primary_category": "cs.LG",
+        "title": "DecDEC: A Systems Approach to Advancing Low-Bit LLM Quantization",
+        "url": "https://arxiv.org/abs/2412.20185",
+        "distance": 0.282,
+        "similarity": 0.718,
+        "text": "example, DecDEC reduces the perplexity of a 3-bit Llama-3-8B-Instruct model from 10.15 to 9.12 -- outperforming its 3.5-bit counterpart -- while adding less than 0.0003\\% to GPU memory usage and incurring only a 1.7\\% inference slowdown on NVIDIA RTX 4050 Mobile."
+      },
+      {
+        "rank": 2,
+        "chunk_id": "arXiv:2412.20185#chunk_0",
+        "doc_id": "arXiv:2412.20185",
+        "chunk_index": 0,
+        "year": 2024,
+        "primary_category": "cs.LG",
+        "title": "DecDEC: A Systems Approach to Advancing Low-Bit LLM Quantization",
+        "url": "https://arxiv.org/abs/2412.20185",
+        "distance": 0.396,
+        "similarity": 0.604,
+        "text": "DecDEC: A Systems Approach to Advancing Low-Bit LLM Quantization. Quantization of Large Language Models (LLMs) has recently gained popularity, particularly for on-device settings with limited hardware resources. While efficient, quantization inevitably degrades model quality, especially in aggressive low-bit settings such as 3-bit and 4-bit precision. In this paper, we propose DecDEC, an inference scheme that improves the quality of low-bit LLMs while preserving the key benefits of quantization: GPU memory savings and latency reduction. DecDEC stores the residual matrix -- the difference between full-precision and quantized weights -- in CPU, and dynamically fetches the residuals for only a small portion of the weights. This portion corresponds to the salient channels, marked by activation outliers, with the fetched residuals helping to correct quantization errors in these channels. Salient channels are identified dynamically at each decoding step by analyzing the input activations -- this enables adaptation to the dynamic nature of activation distribution, thus maximizing the effectiveness of error compensation. We demonstrate the effectiveness of DecDEC by augmenting state-of-the-art quantization methods. For example, DecDEC reduces the perplexity of a 3-bit Llama-3-8B-Instruct model from 10.15 to 9.12 -- outperforming its 3.5-bit counterpart -- while adding less than 0.0003\\% to GPU memory usage and"
+      },
+      {
+        "rank": 3,
+        "chunk_id": "arXiv:2501.00032#chunk_1",
+        "doc_id": "arXiv:2501.00032",
+        "chunk_index": 1,
+        "year": 2024,
+        "primary_category": "cs.LG",
+        "title": "Highly Optimized Kernels and Fine-Grained Codebooks for LLM Inference on Arm CPUs",
+        "url": "https://arxiv.org/abs/2501.00032",
+        "distance": 0.4296,
+        "similarity": 0.5704,
+        "text": "data layout for weights and decompression path optimizations to reduce unnecessary operations and dequantization overhead while maximizing the use of vector and matrix multiply operations, significantly improves the efficiency of MAC operations. Furthermore, we present a groupwise non-uniform codebook-based quantization method for ultra-low-precision quantization of LLMs to better match non-uniform patterns in their weight distributions, demonstrating better throughput during token generation while ensuring better quality than the state-of-the-art. Applying these improvements to 4-bit LLMs results in a 3-3.2x improvement in prompt processing and a 2x improvement in autoregressive decoding on Arm CPUs, compared to LLaMA.cpp-based solution. The optimized kernels are available at https://github.com/ggerganov/llama.cpp."
+      },
+      {
+        "rank": 4,
+        "chunk_id": "arXiv:2512.24713#chunk_1",
+        "doc_id": "arXiv:2512.24713",
+        "chunk_index": 1,
+        "year": 2025,
+        "primary_category": "cs.LG",
+        "title": "FPGA Co-Design for Efficient N:M Sparse and Quantized Model Inference",
+        "url": "https://arxiv.org/abs/2512.24713",
+        "distance": 0.434,
+        "similarity": 0.566,
+        "text": "to dense GPU baselines. Scaling analysis on the LLaMA-7B model further shows that structured sparsity enhances the throughput per token by $1.36\\times$. These results demonstrate the synergy of fine-grained N:M sparsity and quantization for enabling efficient and deployable LLM inference, while the proposed FPGA accelerator offers a flexible architectural path for supporting a broader class of sparsity patterns beyond the fixed 2:4 hardware constraints."
+      },
+      {
+        "rank": 5,
+        "chunk_id": "arXiv:2512.14090#chunk_0",
+        "doc_id": "arXiv:2512.14090",
+        "chunk_index": 0,
+        "year": 2025,
+        "primary_category": "cs.LG",
+        "title": "Arithmetic-Intensity-Aware Quantization",
+        "url": "https://arxiv.org/abs/2512.14090",
+        "distance": 0.456,
+        "similarity": 0.544,
+        "text": "Arithmetic-Intensity-Aware Quantization. As modern neural networks become increasingly memory-bound, inference throughput is limited by DRAM bandwidth rather than compute. We present Arithmetic-Intensity-Aware Quantization (AIQ), a mixed precision quantization framework that chooses per-layer bit-widths to maximize arithmetic intensity (AI) while minimizing accuracy loss. AIQ is a post-training quantization method that uses search algorithms over per-layer quantization schemes to minimize a weighted loss over AI and accuracy. On ResNet-20/CIFAR-10, AIQ increases AI by ~50% over an FP32 baseline while keeping test accuracy within ~1 percentage point, and outperforming global uniform quantization schemes. On a memory-bound MobileNetV2 architecture, AIQ configurations give a 1.66x higher throughput than the FP32 baseline while keeping test accuracy within 1 percentage point. We also find that AIQ naturally quantizes larger layers more aggressively."
+      }
+    ]
+  },
+  {
+    "demo_no": 3,
+    "query": "How can explainability metrics verify whether graph neural network unlearning actually erased targeted data under GDPR?",
+    "latency_ms": 26.24,
+    "results": [
+      {
+        "rank": 1,
+        "chunk_id": "arXiv:2512.07450#chunk_0",
+        "doc_id": "arXiv:2512.07450",
+        "chunk_index": 0,
+        "year": 2025,
+        "primary_category": "cs.LG",
+        "title": "Forget and Explain: Transparent Verification of GNN Unlearning",
+        "url": "https://arxiv.org/abs/2512.07450",
+        "distance": 0.2947,
+        "similarity": 0.7053,
+        "text": "Forget and Explain: Transparent Verification of GNN Unlearning. Graph neural networks (GNNs) are increasingly used to model complex patterns in graph-structured data. However, enabling them to \"forget\" designated information remains challenging, especially under privacy regulations such as the GDPR. Existing unlearning methods largely optimize for efficiency and scalability, yet they offer little transparency, and the black-box nature of GNNs makes it difficult to verify whether forgetting has truly occurred. We propose an explainability-driven verifier for GNN unlearning that snapshots the model before and after deletion, using attribution shifts and localized structural changes (for example, graph edit distance) as transparent evidence. The verifier uses five explainability metrics: residual attribution, heatmap shift, explainability score deviation, graph edit distance, and a diagnostic graph rule shift. We evaluate two backbones (GCN, GAT) and four unlearning strategies (Retrain, GraphEditor, GNNDelete, IDEA) across five benchmarks (Cora, Citeseer, Pubmed, Coauthor-CS, Coauthor-Physics). Results show that Retrain and GNNDelete achieve near-complete forgetting, GraphEditor provides partial erasure, and IDEA leaves residual signals. These explanation deltas provide the primary, human-readable evidence of forgetting; we also report membership-inference ROC-AUC as a complementary, graph-wide privacy signal."
+      },
+      {
+        "rank": 2,
+        "chunk_id": "arXiv:2412.11964#chunk_0",
+        "doc_id": "arXiv:2412.11964",
+        "chunk_index": 0,
+        "year": 2024,
+        "primary_category": "stat.ML",
+        "title": "BetaExplainer: A Probabilistic Method to Explain Graph Neural Networks",
+        "url": "https://arxiv.org/abs/2412.11964",
+        "distance": 0.4156,
+        "similarity": 0.5844,
+        "text": "BetaExplainer: A Probabilistic Method to Explain Graph Neural Networks. Graph neural networks (GNNs) are powerful tools for conducting inference on graph data but are often seen as \"black boxes\" due to difficulty in extracting meaningful subnetworks driving predictive performance. Many interpretable GNN methods exist, but they cannot quantify uncertainty in edge weights and suffer in predictive accuracy when applied to challenging graph structures. In this work, we proposed BetaExplainer which addresses these issues by using a sparsity-inducing prior to mask unimportant edges during model training. To evaluate our approach, we examine various simulated data sets with diverse real-world characteristics. Not only does this implementation provide a notion of edge importance uncertainty, it also improves upon evaluation metrics for challenging datasets compared to state-of-the art explainer methods."
+      },
+      {
+        "rank": 3,
+        "chunk_id": "arXiv:2512.08344#chunk_0",
+        "doc_id": "arXiv:2512.08344",
+        "chunk_index": 0,
+        "year": 2025,
+        "primary_category": "cs.AI",
+        "title": "Enhancing Explainability of Graph Neural Networks Through Conceptual and Structural Analyses and Their Extensions",
+        "url": "https://arxiv.org/abs/2512.08344",
+        "distance": 0.4659,
+        "similarity": 0.5341,
+        "text": "Enhancing Explainability of Graph Neural Networks Through Conceptual and Structural Analyses and Their Extensions. Graph Neural Networks (GNNs) have become a powerful tool for modeling and analyzing data with graph structures. The wide adoption in numerous applications underscores the value of these models. However, the complexity of these methods often impedes understanding their decision-making processes. Current Explainable AI (XAI) methods struggle to untangle the intricate relationships and interactions within graphs. Several methods have tried to bridge this gap via a post-hoc approach or self-interpretable design. Most of them focus on graph structure analysis to determine essential patterns that correlate with prediction outcomes. While post-hoc explanation methods are adaptable, they require extra computational resources and may be less reliable due to limited access to the model's internal workings. Conversely, Interpretable models can provide immediate explanations, but their generalizability to different scenarios remains a major concern. To address these shortcomings, this thesis seeks to develop a novel XAI framework tailored for graph-based machine learning. The proposed framework aims to offer adaptable, computationally efficient explanations for GNNs, moving beyond individual feature analysis to capture how graph structure influences predictions."
+      },
+      {
+        "rank": 4,
+        "chunk_id": "arXiv:2412.19419#chunk_0",
+        "doc_id": "arXiv:2412.19419",
+        "chunk_index": 0,
+        "year": 2024,
+        "primary_category": "cs.LG",
+        "title": "Introduction to Graph Neural Networks for Machine Learning Engineers",
+        "url": "https://arxiv.org/abs/2412.19419",
+        "distance": 0.483,
+        "similarity": 0.517,
+        "text": "Introduction to Graph Neural Networks for Machine Learning Engineers. Graph neural networks are deep neural networks designed for graphs with attributes attached to nodes or edges. The number of research papers in the literature concerning these models is growing rapidly due to their impressive performance on a broad range of tasks. This survey introduces graph neural networks through the encoder-decoder framework and provides examples of decoders for a range of graph analytic tasks. It uses theory and numerous experiments on homogeneous graphs to illustrate the behavior of graph neural networks under different training sizes and degrees of graph complexity, with an emphasis on oversmoothing and oversquashing."
+      },
+      {
+        "rank": 5,
+        "chunk_id": "arXiv:2512.24665#chunk_1",
+        "doc_id": "arXiv:2512.24665",
+        "chunk_index": 1,
+        "year": 2025,
+        "primary_category": "cs.LG",
+        "title": "HeteroHBA: A Generative Structure-Manipulating Backdoor Attack on Heterogeneous Graphs",
+        "url": "https://arxiv.org/abs/2512.24665",
+        "distance": 0.4885,
+        "similarity": 0.5115,
+        "text": "than prior backdoor baselines with comparable or smaller impact on clean accuracy; moreover, the attack remains effective under our heterogeneity-aware structural defense, CSD. These results highlight practical backdoor risks in heterogeneous graph learning and motivate the development of stronger defenses."
+      }
+    ]
+  },
+  {
+    "demo_no": 4,
+    "query": "How can Gaussian processes detect out-of-distribution inputs without OOD training samples?",
+    "latency_ms": 24.65,
+    "results": [
+      {
+        "rank": 1,
+        "chunk_id": "arXiv:2412.20918#chunk_0",
+        "doc_id": "arXiv:2412.20918",
+        "chunk_index": 0,
+        "year": 2024,
+        "primary_category": "stat.ML",
+        "title": "Uncertainty-Aware Out-of-Distribution Detection with Gaussian Processes",
+        "url": "https://arxiv.org/abs/2412.20918",
+        "distance": 0.3813,
+        "similarity": 0.6187,
+        "text": "Uncertainty-Aware Out-of-Distribution Detection with Gaussian Processes. Deep neural networks (DNNs) are often constructed under the closed-world assumption, which may fail to generalize to the out-of-distribution (OOD) data. This leads to DNNs producing overconfident wrong predictions and can result in disastrous consequences in safety-critical applications. Existing OOD detection methods mainly rely on curating a set of OOD data for model training or hyper-parameter tuning to distinguish OOD data from training data (also known as in-distribution data or InD data). However, OOD samples are not always available during the training phase in real-world applications, hindering the OOD detection accuracy. To overcome this limitation, we propose a Gaussian-process-based OOD detection method to establish a decision boundary based on InD data only. The basic idea is to perform uncertainty quantification of the unconstrained softmax scores of a DNN via a multi-class Gaussian process (GP), and then define a score function to separate InD and potential OOD data based on their fundamental differences in the posterior predictive distribution from the GP. Two case studies on conventional image classification datasets and real-world image datasets are conducted to demonstrate that the proposed method outperforms the state-of-the-art OOD detection methods when OOD samples are not observed in the"
+      },
+      {
+        "rank": 2,
+        "chunk_id": "arXiv:2412.20918#chunk_1",
+        "doc_id": "arXiv:2412.20918",
+        "chunk_index": 1,
+        "year": 2024,
+        "primary_category": "stat.ML",
+        "title": "Uncertainty-Aware Out-of-Distribution Detection with Gaussian Processes",
+        "url": "https://arxiv.org/abs/2412.20918",
+        "distance": 0.4604,
+        "similarity": 0.5396,
+        "text": "conventional image classification datasets and real-world image datasets are conducted to demonstrate that the proposed method outperforms the state-of-the-art OOD detection methods when OOD samples are not observed in the training phase."
+      },
+      {
+        "rank": 3,
+        "chunk_id": "arXiv:2512.09322#chunk_0",
+        "doc_id": "arXiv:2512.09322",
+        "chunk_index": 0,
+        "year": 2025,
+        "primary_category": "cs.LG",
+        "title": "Self-Supervised Learning with Gaussian Processes",
+        "url": "https://arxiv.org/abs/2512.09322",
+        "distance": 0.5004,
+        "similarity": 0.4996,
+        "text": "Self-Supervised Learning with Gaussian Processes. Self supervised learning (SSL) is a machine learning paradigm where models learn to understand the underlying structure of data without explicit supervision from labeled samples. The acquired representations from SSL have demonstrated useful for many downstream tasks including clustering, and linear classification, etc. To ensure smoothness of the representation space, most SSL methods rely on the ability to generate pairs of observations that are similar to a given instance. However, generating these pairs may be challenging for many types of data. Moreover, these methods lack consideration of uncertainty quantification and can perform poorly in out-of-sample prediction settings. To address these limitations, we propose Gaussian process self supervised learning (GPSSL), a novel approach that utilizes Gaussian processes (GP) models on representation learning. GP priors are imposed on the representations, and we obtain a generalized Bayesian posterior minimizing a loss function that encourages informative representations. The covariance function inherent in GPs naturally pulls representations of similar units together, serving as an alternative to using explicitly defined positive samples. We show that GPSSL is closely related to both kernel PCA and VICReg, a popular neural network-based SSL method, but unlike both allows for posterior uncertainties that can be"
+      },
+      {
+        "rank": 4,
+        "chunk_id": "arXiv:2412.07219#chunk_0",
+        "doc_id": "arXiv:2412.07219",
+        "chunk_index": 0,
+        "year": 2024,
+        "primary_category": "cs.CV",
+        "title": "Taylor Outlier Exposure",
+        "url": "https://arxiv.org/abs/2412.07219",
+        "distance": 0.5026,
+        "similarity": 0.4974,
+        "text": "Taylor Outlier Exposure. Out-of-distribution (OOD) detection is the task of identifying data sampled from distributions that were not used during training. This task is essential for reliable machine learning and a better understanding of their generalization capabilities. Among OOD detection methods, Outlier Exposure (OE) significantly enhances OOD detection performance and generalization ability by exposing auxiliary OOD data to the model. However, constructing clean auxiliary OOD datasets, uncontaminated by in-distribution (ID) samples, is essential for OE; generally, a noisy OOD dataset contaminated with ID samples negatively impacts OE training dynamics and final detection performance. Furthermore, as dataset scale increases, constructing clean OOD data becomes increasingly challenging and costly. To address these challenges, we propose Taylor Outlier Exposure (TaylorOE), an OE-based approach with regularization that allows training on noisy OOD datasets contaminated with ID samples. Specifically, we represent the OE regularization term as a polynomial function via a Taylor expansion, allowing us to control the regularization strength for ID data in the auxiliary OOD dataset by adjusting the order of Taylor expansion. In our experiments on the OOD detection task with clean and noisy OOD datasets, we demonstrate that the proposed method consistently outperforms conventional methods and analyze our regularization term to"
+      },
+      {
+        "rank": 5,
+        "chunk_id": "arXiv:2412.06168#chunk_0",
+        "doc_id": "arXiv:2412.06168",
+        "chunk_index": 0,
+        "year": 2024,
+        "primary_category": "cs.LG",
+        "title": "Out-of-Distribution Detection with Overlap Index",
+        "url": "https://arxiv.org/abs/2412.06168",
+        "distance": 0.5074,
+        "similarity": 0.4926,
+        "text": "Out-of-Distribution Detection with Overlap Index. Out-of-distribution (OOD) detection is crucial for the deployment of machine learning models in the open world. While existing OOD detectors are effective in identifying OOD samples that deviate significantly from in-distribution (ID) data, they often come with trade-offs. For instance, deep OOD detectors usually suffer from high computational costs, require tuning hyperparameters, and have limited interpretability, whereas traditional OOD detectors may have a low accuracy on large high-dimensional datasets. To address these limitations, we propose a novel effective OOD detection approach that employs an overlap index (OI)-based confidence score function to evaluate the likelihood of a given input belonging to the same distribution as the available ID samples. The proposed OI-based confidence score function is non-parametric, lightweight, and easy to interpret, hence providing strong flexibility and generality. Extensive empirical evaluations indicate that our OI-based OOD detector is competitive with state-of-the-art OOD detectors in terms of detection accuracy on a wide range of datasets while requiring less computation and memory costs. Lastly, we show that the proposed OI-based confidence score function inherits nice properties from OI (e.g., insensitivity to small distributional variations and robustness against Huber $ε$-contamination) and is a versatile tool for estimating OI and"
+      }
+    ]
+  },
+  {
+    "demo_no": 5,
+    "query": "How does hypergraph-based working memory enhance multi-step RAG for long-context relational reasoning?",
+    "latency_ms": 27.73,
+    "results": [
+      {
+        "rank": 1,
+        "chunk_id": "arXiv:2512.23959#chunk_0",
+        "doc_id": "arXiv:2512.23959",
+        "chunk_index": 0,
+        "year": 2025,
+        "primary_category": "cs.CL",
+        "title": "HGMEM: Hypergraph-based Working Memory to Improve Multi-step RAG for Long-Context Complex Relational Modeling",
+        "url": "https://arxiv.org/abs/2512.23959",
+        "distance": 0.1845,
+        "similarity": 0.8155,
+        "text": "HGMEM: Hypergraph-based Working Memory to Improve Multi-step RAG for Long-Context Complex Relational Modeling. Multi-step retrieval-augmented generation (RAG) has become a widely adopted strategy for enhancing large language models (LLMs) on tasks that demand global comprehension and intensive reasoning. Although many RAG systems incorporate a working memory to consolidate information, existing designs primarily function as a passive storage for isolated facts. This static nature overlooks crucial high-order correlations among primitive facts, thereby limiting models' capacity for multi-step reasoning and resulting in fragmented reasoning and weak global sense-making within extended contexts. We introduce HGMem, a hypergraph-based working memory system, extending the concept of memory beyond simple storage into a dynamic, expressive structure for complex reasoning and global understanding. In our approach, memory is represented as a hypergraph where hyperedges correspond to distinct memory units, enabling the progressive formation of high-order interactions within memory. This mechanism connects facts and thoughts around the focal problem, evolving the memory into an integrated and situated knowledge structure that provides strong propositions for deeper reasoning. We evaluate HGMem on several challenging global sense-making benchmarks. Extensive experiments and in-depth analyses demonstrate that our method consistently improves multi-step RAG and substantially outperforms strong baseline systems across diverse datasets."
+      },
+      {
+        "rank": 2,
+        "chunk_id": "arXiv:2601.09727#chunk_1",
+        "doc_id": "arXiv:2601.09727",
+        "chunk_index": 1,
+        "year": 2025,
+        "primary_category": "cs.CL",
+        "title": "SciNets: Graph-Constrained Multi-Hop Reasoning for Scientific Literature Synthesis",
+        "url": "https://arxiv.org/abs/2601.09727",
+        "distance": 0.4598,
+        "similarity": 0.5402,
+        "text": "trade-off: deeper and more diverse symbolic reasoning increases grounding instability, whereas shortest-path reasoning remains highly stable but structurally conservative. These findings provide a systematic behavioral characterization of the limits and capabilities of current graph-LLM integration for scientific synthesis."
+      },
+      {
+        "rank": 3,
+        "chunk_id": "arXiv:2601.08846#chunk_0",
+        "doc_id": "arXiv:2601.08846",
+        "chunk_index": 0,
+        "year": 2025,
+        "primary_category": "cs.CL",
+        "title": "Directional Attractors in LLM Reasoning: How Similarity Retrieval Steers Iterative Summarization Based Reasoning",
+        "url": "https://arxiv.org/abs/2601.08846",
+        "distance": 0.4676,
+        "similarity": 0.5324,
+        "text": "Directional Attractors in LLM Reasoning: How Similarity Retrieval Steers Iterative Summarization Based Reasoning. Iterative summarization based reasoning frameworks such as InftyThink enable long-horizon reasoning in large language models (LLMs) by controlling context growth, but they repeatedly regenerate similar reasoning strategies across tasks. We introduce InftyThink with Cross-Chain Memory, an extension that augments iterative reasoning with an embedding-based semantic cache of previously successful reasoning patterns. At each reasoning step, the model retrieves and conditions on the most semantically similar stored lemmas, guiding inference without expanding the context window indiscriminately. Experiments on MATH500, AIME2024, and GPQA-Diamond demonstrate that semantic lemma retrieval improves accuracy in structured domains while exposing failure modes in tests that include heterogeneous domains. Geometric analyses of reasoning trajectories reveal that cache retrieval induces directional biases in embedding space, leading to consistent fix (improve baseline accuracy) and break (degradation in baseline accuracy) attractors. Our results highlight both the benefits and limits of similarity-based memory for self-improving LLM reasoning."
+      },
+      {
+        "rank": 4,
+        "chunk_id": "arXiv:2412.12841#chunk_0",
+        "doc_id": "arXiv:2412.12841",
+        "chunk_index": 0,
+        "year": 2024,
+        "primary_category": "cs.CL",
+        "title": "Benchmarking and Understanding Compositional Relational Reasoning of LLMs",
+        "url": "https://arxiv.org/abs/2412.12841",
+        "distance": 0.4739,
+        "similarity": 0.5261,
+        "text": "Benchmarking and Understanding Compositional Relational Reasoning of LLMs. Compositional relational reasoning (CRR) is a hallmark of human intelligence, but we lack a clear understanding of whether and how existing transformer large language models (LLMs) can solve CRR tasks. To enable systematic exploration of the CRR capability of LLMs, we first propose a new synthetic benchmark called Generalized Associative Recall (GAR) by integrating and generalizing the essence of several tasks in mechanistic interpretability (MI) study in a unified framework. Evaluation shows that GAR is challenging enough for existing LLMs, revealing their fundamental deficiency in CRR. Meanwhile, it is easy enough for systematic MI study. Then, to understand how LLMs solve GAR tasks, we use attribution patching to discover the core circuits reused by Vicuna-33B across different tasks and a set of vital attention heads. Intervention experiments show that the correct functioning of these heads significantly impacts task performance. Especially, we identify two classes of heads whose activations represent the abstract notion of true and false in GAR tasks respectively. They play a fundamental role in CRR across various models and tasks. The dataset and code are available at https://github.com/Caiyun-AI/GAR."
+      },
+      {
+        "rank": 5,
+        "chunk_id": "arXiv:2412.12152#chunk_0",
+        "doc_id": "arXiv:2412.12152",
+        "chunk_index": 0,
+        "year": 2024,
+        "primary_category": "cs.LG",
+        "title": "GraphTool-Instruction: Revolutionizing Graph Reasoning in LLMs through Decomposed Subtask Instruction",
+        "url": "https://arxiv.org/abs/2412.12152",
+        "distance": 0.4797,
+        "similarity": 0.5203,
+        "text": "GraphTool-Instruction: Revolutionizing Graph Reasoning in LLMs through Decomposed Subtask Instruction. Large language models (LLMs) have been demonstrated to possess the capabilities to understand fundamental graph properties and address various graph reasoning tasks. Existing methods fine-tune LLMs to understand and execute graph reasoning tasks by specially designed task instructions. However, these Text-Instruction methods generally exhibit poor performance. Inspired by tool learning, researchers propose Tool-Instruction methods to solve various graph problems by special tool calling (e.g., function, API and model), achieving significant improvements in graph reasoning tasks. Nevertheless, current Tool-Instruction approaches focus on the tool information and ignore the graph structure information, which leads to significantly inferior performance on small-scale LLMs (less than 13B). To tackle this issue, we propose GraphTool-Instruction, an innovative Instruction-tuning approach that decomposes the graph reasoning task into three distinct subtasks (i.e., graph extraction, tool name identification and tool parameter extraction), and design specialized instructions for each subtask. Our GraphTool-Instruction can be used as a plug-and-play prompt for different LLMs without fine-tuning. Moreover, building on GraphTool-Instruction, we develop GTools, a dataset that includes twenty graph reasoning tasks, and create a graph reasoning LLM called GraphForge based on Llama3-8B. We conduct extensive experiments on twenty graph reasoning tasks with"
+      }
+    ]
+  }
+]

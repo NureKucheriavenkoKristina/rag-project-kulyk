@@ -10,6 +10,7 @@ venv/
 # Raw data and heavy local artifacts (over 100 MB or transient)
 data/raw/
 data/processed/cleaned_docs.jsonl
+data/processed/chunk_embeddings.npy
 data/chroma_db/
 *.tmp
 *.log

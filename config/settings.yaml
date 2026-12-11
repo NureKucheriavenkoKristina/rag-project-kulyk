@@ -1,6 +1,6 @@
 project:
   name: "arxiv-ml-rag-assistant"
-  version: "0.2.0-lab2"
+  version: "0.3.0-lab3"
 
 dataset:
   name: "arXiv Abstracts Subset (cs.LG)"
@@ -37,11 +37,26 @@ chunking:
 embeddings:
   model_name: "sentence-transformers/all-MiniLM-L6-v2"
   device: "cpu"
+  batch_size: 64
+  normalize_embeddings: true
+  cache_path: "data/processed/chunk_embeddings.npy"
 
 vector_store:
   provider: "chromadb"
   persist_directory: "data/chroma_db"
   collection_name: "arxiv_cs_lg"
+  space: "cosine"
+  hnsw_m: 16
+  hnsw_construction_ef: 200
+  hnsw_search_ef: 100
+  upsert_batch_size: 500
+
+evaluation:
+  eval_set_path: "tests/eval-set.jsonl"
+  index_stats_path: "reports/lab-3/index_stats.json"
+  experiments_path: "reports/lab-3/hnsw_experiments.json"
+  demo_queries_path: "reports/lab-3/demo_queries.json"
+  figures_dir: "reports/lab-3/figures"
 
 generation:
   provider: "ollama"
