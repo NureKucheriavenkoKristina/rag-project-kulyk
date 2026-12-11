@@ -1,0 +1,611 @@
+{
+  "eval_set_size": 20,
+  "rrf_k": 60,
+  "eval_metrics": {
+    "dense": {
+      "chunk_level": {
+        "recall_at_1": 0.95,
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr_at_10": 0.975
+      },
+      "doc_level": {
+        "recall_at_1": 1.0,
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr_at_10": 1.0
+      },
+      "avg_latency_ms": 38.67,
+      "median_latency_ms": 39.82
+    },
+    "bm25": {
+      "chunk_level": {
+        "recall_at_1": 1.0,
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr_at_10": 1.0
+      },
+      "doc_level": {
+        "recall_at_1": 1.0,
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr_at_10": 1.0
+      },
+      "avg_latency_ms": 68.52,
+      "median_latency_ms": 65.77
+    },
+    "hybrid": {
+      "chunk_level": {
+        "recall_at_1": 1.0,
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr_at_10": 1.0
+      },
+      "doc_level": {
+        "recall_at_1": 1.0,
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr_at_10": 1.0
+      },
+      "avg_latency_ms": 120.22,
+      "median_latency_ms": 124.32
+    }
+  },
+  "comparison_examples": [
+    {
+      "id": "c1",
+      "type": "exact_term",
+      "query": "DecDEC 3-bit Llama-3-8B-Instruct perplexity RTX 4050",
+      "dense_top5": [
+        {
+          "rank": 1,
+          "chunk_id": "arXiv:2412.20185#chunk_1",
+          "score": 0.5154,
+          "title": "DecDEC: A Systems Approach to Advancing Low-Bit LLM Quantization"
+        },
+        {
+          "rank": 2,
+          "chunk_id": "arXiv:2412.14590#chunk_1",
+          "score": 0.5127,
+          "title": "MixLLM: LLM Quantization with Global Mixed-precision between Output-features and Highly-efficient System Design"
+        },
+        {
+          "rank": 3,
+          "chunk_id": "arXiv:2512.11307#chunk_1",
+          "score": 0.384,
+          "title": "QGEC : Quantum Golay Code Error Correction"
+        },
+        {
+          "rank": 4,
+          "chunk_id": "arXiv:2501.00032#chunk_1",
+          "score": 0.3655,
+          "title": "Highly Optimized Kernels and Fine-Grained Codebooks for LLM Inference on Arm CPUs"
+        },
+        {
+          "rank": 5,
+          "chunk_id": "arXiv:2512.17970#chunk_0",
+          "score": 0.3558,
+          "title": "CodeGEMM: A Codebook-Centric Approach to Efficient GEMM in Quantized LLMs"
+        }
+      ],
+      "bm25_top5": [
+        {
+          "rank": 1,
+          "chunk_id": "arXiv:2412.20185#chunk_1",
+          "score": 94.7299,
+          "title": "DecDEC: A Systems Approach to Advancing Low-Bit LLM Quantization"
+        },
+        {
+          "rank": 2,
+          "chunk_id": "arXiv:2412.20185#chunk_0",
+          "score": 56.6533,
+          "title": "DecDEC: A Systems Approach to Advancing Low-Bit LLM Quantization"
+        },
+        {
+          "rank": 3,
+          "chunk_id": "arXiv:2412.13922#chunk_0",
+          "score": 20.4519,
+          "title": "Pipeline Analysis for Developing Instruct LLMs in Low-Resource Languages: A Case Study on Basque"
+        },
+        {
+          "rank": 4,
+          "chunk_id": "arXiv:2412.16378#chunk_0",
+          "score": 20.0666,
+          "title": "REFA: Reference Free Alignment for multi-preference optimization"
+        },
+        {
+          "rank": 5,
+          "chunk_id": "arXiv:2512.21852#chunk_1",
+          "score": 19.0047,
+          "title": "A Comedy of Estimators: On KL Regularization in RL Training of LLMs"
+        }
+      ],
+      "hybrid_top5": [
+        {
+          "rank": 1,
+          "chunk_id": "arXiv:2412.20185#chunk_1",
+          "rrf_score": 0.032787,
+          "dense_rank": 1,
+          "bm25_rank": 1,
+          "title": "DecDEC: A Systems Approach to Advancing Low-Bit LLM Quantization"
+        },
+        {
+          "rank": 2,
+          "chunk_id": "arXiv:2412.20185#chunk_0",
+          "rrf_score": 0.030415,
+          "dense_rank": 10,
+          "bm25_rank": 2,
+          "title": "DecDEC: A Systems Approach to Advancing Low-Bit LLM Quantization"
+        },
+        {
+          "rank": 3,
+          "chunk_id": "arXiv:2512.17970#chunk_0",
+          "rrf_score": 0.03009,
+          "dense_rank": 5,
+          "bm25_rank": 8,
+          "title": "CodeGEMM: A Codebook-Centric Approach to Efficient GEMM in Quantized LLMs"
+        },
+        {
+          "rank": 4,
+          "chunk_id": "arXiv:2412.14590#chunk_1",
+          "rrf_score": 0.029287,
+          "dense_rank": 2,
+          "bm25_rank": 16,
+          "title": "MixLLM: LLM Quantization with Global Mixed-precision between Output-features and Highly-efficient System Design"
+        },
+        {
+          "rank": 5,
+          "chunk_id": "arXiv:2412.14590#chunk_0",
+          "rrf_score": 0.026993,
+          "dense_rank": 9,
+          "bm25_rank": 20,
+          "title": "MixLLM: LLM Quantization with Global Mixed-precision between Output-features and Highly-efficient System Design"
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "type": "exact_term",
+      "query": "NetFlowGen DDoS attack detection NetFlow records",
+      "dense_top5": [
+        {
+          "rank": 1,
+          "chunk_id": "arXiv:2412.20635#chunk_0",
+          "score": 0.5946,
+          "title": "NetFlowGen: Leveraging Generative Pre-training for Network Traffic Dynamics"
+        },
+        {
+          "rank": 2,
+          "chunk_id": "arXiv:2412.20635#chunk_1",
+          "score": 0.593,
+          "title": "NetFlowGen: Leveraging Generative Pre-training for Network Traffic Dynamics"
+        },
+        {
+          "rank": 3,
+          "chunk_id": "arXiv:2412.15306#chunk_0",
+          "score": 0.5286,
+          "title": "MIETT: Multi-Instance Encrypted Traffic Transformer for Encrypted Traffic Classification"
+        },
+        {
+          "rank": 4,
+          "chunk_id": "arXiv:2412.18990#chunk_0",
+          "score": 0.5066,
+          "title": "Detection and classification of DDoS flooding attacks by machine learning method"
+        },
+        {
+          "rank": 5,
+          "chunk_id": "arXiv:2412.17452#chunk_0",
+          "score": 0.5009,
+          "title": "A Temporal Convolutional Network-based Approach for Network Intrusion Detection"
+        }
+      ],
+      "bm25_top5": [
+        {
+          "rank": 1,
+          "chunk_id": "arXiv:2412.20635#chunk_0",
+          "score": 35.2633,
+          "title": "NetFlowGen: Leveraging Generative Pre-training for Network Traffic Dynamics"
+        },
+        {
+          "rank": 2,
+          "chunk_id": "arXiv:2412.18990#chunk_0",
+          "score": 21.82,
+          "title": "Detection and classification of DDoS flooding attacks by machine learning method"
+        },
+        {
+          "rank": 3,
+          "chunk_id": "arXiv:2412.20635#chunk_1",
+          "score": 20.375,
+          "title": "NetFlowGen: Leveraging Generative Pre-training for Network Traffic Dynamics"
+        },
+        {
+          "rank": 4,
+          "chunk_id": "arXiv:2412.17452#chunk_0",
+          "score": 14.5539,
+          "title": "A Temporal Convolutional Network-based Approach for Network Intrusion Detection"
+        },
+        {
+          "rank": 5,
+          "chunk_id": "arXiv:2512.22488#chunk_0",
+          "score": 14.1933,
+          "title": "Toward Real-World IoT Security: Concept Drift-Resilient IoT Botnet Detection via Latent Space Representation Learning and Alignment"
+        }
+      ],
+      "hybrid_top5": [
+        {
+          "rank": 1,
+          "chunk_id": "arXiv:2412.20635#chunk_0",
+          "rrf_score": 0.032787,
+          "dense_rank": 1,
+          "bm25_rank": 1,
+          "title": "NetFlowGen: Leveraging Generative Pre-training for Network Traffic Dynamics"
+        },
+        {
+          "rank": 2,
+          "chunk_id": "arXiv:2412.20635#chunk_1",
+          "rrf_score": 0.032002,
+          "dense_rank": 2,
+          "bm25_rank": 3,
+          "title": "NetFlowGen: Leveraging Generative Pre-training for Network Traffic Dynamics"
+        },
+        {
+          "rank": 3,
+          "chunk_id": "arXiv:2412.18990#chunk_0",
+          "rrf_score": 0.031754,
+          "dense_rank": 4,
+          "bm25_rank": 2,
+          "title": "Detection and classification of DDoS flooding attacks by machine learning method"
+        },
+        {
+          "rank": 4,
+          "chunk_id": "arXiv:2412.17452#chunk_0",
+          "rrf_score": 0.03101,
+          "dense_rank": 5,
+          "bm25_rank": 4,
+          "title": "A Temporal Convolutional Network-based Approach for Network Intrusion Detection"
+        },
+        {
+          "rank": 5,
+          "chunk_id": "arXiv:2512.22488#chunk_0",
+          "rrf_score": 0.027433,
+          "dense_rank": 23,
+          "bm25_rank": 5,
+          "title": "Toward Real-World IoT Security: Concept Drift-Resilient IoT Botnet Detection via Latent Space Representation Learning and Alignment"
+        }
+      ]
+    },
+    {
+      "id": "c3",
+      "type": "exact_term",
+      "query": "SVH-PSL Stein Variational Gradient Descent Hypernetworks Pareto",
+      "dense_top5": [
+        {
+          "rank": 1,
+          "chunk_id": "arXiv:2412.17312#chunk_0",
+          "score": 0.6835,
+          "title": "Improving Pareto Set Learning for Expensive Multi-objective Optimization via Stein Variational Hypernetworks"
+        },
+        {
+          "rank": 2,
+          "chunk_id": "arXiv:2412.17040#chunk_0",
+          "score": 0.5443,
+          "title": "HyperNet Fields: Efficiently Training Hypernetworks without Ground Truth by Learning Weight Trajectories"
+        },
+        {
+          "rank": 3,
+          "chunk_id": "arXiv:2412.17312#chunk_1",
+          "score": 0.5067,
+          "title": "Improving Pareto Set Learning for Expensive Multi-objective Optimization via Stein Variational Hypernetworks"
+        },
+        {
+          "rank": 4,
+          "chunk_id": "arXiv:2412.20679#chunk_0",
+          "score": 0.4905,
+          "title": "Differentiable Convex Optimization Layers in Neural Architectures: Foundations and Perspectives"
+        },
+        {
+          "rank": 5,
+          "chunk_id": "arXiv:2412.09556#chunk_0",
+          "score": 0.4879,
+          "title": "Enhancing Convergence of Decentralized Gradient Tracking under the KL Property"
+        }
+      ],
+      "bm25_top5": [
+        {
+          "rank": 1,
+          "chunk_id": "arXiv:2412.17312#chunk_0",
+          "score": 55.5788,
+          "title": "Improving Pareto Set Learning for Expensive Multi-objective Optimization via Stein Variational Hypernetworks"
+        },
+        {
+          "rank": 2,
+          "chunk_id": "arXiv:2412.17312#chunk_1",
+          "score": 39.6496,
+          "title": "Improving Pareto Set Learning for Expensive Multi-objective Optimization via Stein Variational Hypernetworks"
+        },
+        {
+          "rank": 3,
+          "chunk_id": "arXiv:2412.16462#chunk_0",
+          "score": 31.5707,
+          "title": "Condensed Stein Variational Gradient Descent for Uncertainty Quantification of Neural Networks"
+        },
+        {
+          "rank": 4,
+          "chunk_id": "arXiv:2412.08147#chunk_0",
+          "score": 15.8819,
+          "title": "Variational Model Merging for Pareto Front Estimation in Multitask Finetuning"
+        },
+        {
+          "rank": 5,
+          "chunk_id": "arXiv:2412.17040#chunk_0",
+          "score": 14.8418,
+          "title": "HyperNet Fields: Efficiently Training Hypernetworks without Ground Truth by Learning Weight Trajectories"
+        }
+      ],
+      "hybrid_top5": [
+        {
+          "rank": 1,
+          "chunk_id": "arXiv:2412.17312#chunk_0",
+          "rrf_score": 0.032787,
+          "dense_rank": 1,
+          "bm25_rank": 1,
+          "title": "Improving Pareto Set Learning for Expensive Multi-objective Optimization via Stein Variational Hypernetworks"
+        },
+        {
+          "rank": 2,
+          "chunk_id": "arXiv:2412.17312#chunk_1",
+          "rrf_score": 0.032002,
+          "dense_rank": 3,
+          "bm25_rank": 2,
+          "title": "Improving Pareto Set Learning for Expensive Multi-objective Optimization via Stein Variational Hypernetworks"
+        },
+        {
+          "rank": 3,
+          "chunk_id": "arXiv:2412.17040#chunk_0",
+          "rrf_score": 0.031514,
+          "dense_rank": 2,
+          "bm25_rank": 5,
+          "title": "HyperNet Fields: Efficiently Training Hypernetworks without Ground Truth by Learning Weight Trajectories"
+        },
+        {
+          "rank": 4,
+          "chunk_id": "arXiv:2412.16462#chunk_0",
+          "rrf_score": 0.029958,
+          "dense_rank": 11,
+          "bm25_rank": 3,
+          "title": "Condensed Stein Variational Gradient Descent for Uncertainty Quantification of Neural Networks"
+        },
+        {
+          "rank": 5,
+          "chunk_id": "arXiv:2412.08147#chunk_0",
+          "rrf_score": 0.015625,
+          "dense_rank": null,
+          "bm25_rank": 4,
+          "title": "Variational Model Merging for Pareto Front Estimation in Multitask Finetuning"
+        }
+      ]
+    },
+    {
+      "id": "c4",
+      "type": "paraphrased",
+      "query": "How can small adapter weights lower GPU memory when specializing huge neural networks?",
+      "dense_top5": [
+        {
+          "rank": 1,
+          "chunk_id": "arXiv:2412.20796#chunk_1",
+          "score": 0.5284,
+          "title": "FastCHGNet: Training one Universal Interatomic Potential to 1.5 Hours with 32 GPUs"
+        },
+        {
+          "rank": 2,
+          "chunk_id": "arXiv:2512.12847#chunk_1",
+          "score": 0.4601,
+          "title": "HaShiFlex: A High-Throughput Hardened Shifter DNN Accelerator with Fine-Tuning Flexibility"
+        },
+        {
+          "rank": 3,
+          "chunk_id": "arXiv:2412.06566#chunk_0",
+          "score": 0.4537,
+          "title": "DEX: Data Channel Extension for Efficient CNN Inference on Tiny AI Accelerators"
+        },
+        {
+          "rank": 4,
+          "chunk_id": "arXiv:2512.15306#chunk_0",
+          "score": 0.4494,
+          "title": "LLMQ: Efficient Lower-Precision Pretraining for Consumer GPUs"
+        },
+        {
+          "rank": 5,
+          "chunk_id": "arXiv:2512.06727#chunk_1",
+          "score": 0.4427,
+          "title": "KV-CAR: KV Cache Compression using Autoencoders and KV Reuse in Large Language Models"
+        }
+      ],
+      "bm25_top5": [
+        {
+          "rank": 1,
+          "chunk_id": "arXiv:2512.15764#chunk_0",
+          "score": 16.3641,
+          "title": "AdaGradSelect: An adaptive gradient-guided layer selection method for efficient fine-tuning of SLMs"
+        },
+        {
+          "rank": 2,
+          "chunk_id": "arXiv:2412.10362#chunk_0",
+          "score": 15.7754,
+          "title": "OP-LoRA: The Blessing of Dimensionality"
+        },
+        {
+          "rank": 3,
+          "chunk_id": "arXiv:2512.16824#chunk_0",
+          "score": 15.3864,
+          "title": "Tiny Recursive Control: Iterative Reasoning for Efficient Optimal Control"
+        },
+        {
+          "rank": 4,
+          "chunk_id": "arXiv:2412.20185#chunk_0",
+          "score": 15.1834,
+          "title": "DecDEC: A Systems Approach to Advancing Low-Bit LLM Quantization"
+        },
+        {
+          "rank": 5,
+          "chunk_id": "arXiv:2512.19741#chunk_0",
+          "score": 15.1485,
+          "title": "EdgeFlex-Transformer: Transformer Inference for Edge Devices"
+        }
+      ],
+      "hybrid_top5": [
+        {
+          "rank": 1,
+          "chunk_id": "arXiv:2412.20796#chunk_1",
+          "rrf_score": 0.028158,
+          "dense_rank": 1,
+          "bm25_rank": 25,
+          "title": "FastCHGNet: Training one Universal Interatomic Potential to 1.5 Hours with 32 GPUs"
+        },
+        {
+          "rank": 2,
+          "chunk_id": "arXiv:2412.16719#chunk_0",
+          "rrf_score": 0.027151,
+          "dense_rank": 19,
+          "bm25_rank": 9,
+          "title": "Lillama: Large Language Models Compression via Low-Rank Feature Distillation"
+        },
+        {
+          "rank": 3,
+          "chunk_id": "arXiv:2512.15764#chunk_0",
+          "rrf_score": 0.016393,
+          "dense_rank": null,
+          "bm25_rank": 1,
+          "title": "AdaGradSelect: An adaptive gradient-guided layer selection method for efficient fine-tuning of SLMs"
+        },
+        {
+          "rank": 4,
+          "chunk_id": "arXiv:2412.10362#chunk_0",
+          "rrf_score": 0.016129,
+          "dense_rank": null,
+          "bm25_rank": 2,
+          "title": "OP-LoRA: The Blessing of Dimensionality"
+        },
+        {
+          "rank": 5,
+          "chunk_id": "arXiv:2512.12847#chunk_1",
+          "rrf_score": 0.016129,
+          "dense_rank": 2,
+          "bm25_rank": null,
+          "title": "HaShiFlex: A High-Throughput Hardened Shifter DNN Accelerator with Fine-Tuning Flexibility"
+        }
+      ]
+    },
+    {
+      "id": "c5",
+      "type": "paraphrased",
+      "query": "How can we prove that a graph model truly erased private user records after deletion?",
+      "dense_top5": [
+        {
+          "rank": 1,
+          "chunk_id": "arXiv:2512.07450#chunk_0",
+          "score": 0.469,
+          "title": "Forget and Explain: Transparent Verification of GNN Unlearning"
+        },
+        {
+          "rank": 2,
+          "chunk_id": "arXiv:2512.18295#chunk_0",
+          "score": 0.4249,
+          "title": "AL-GNN: Privacy-Preserving and Replay-Free Continual Graph Learning via Analytic Learning"
+        },
+        {
+          "rank": 3,
+          "chunk_id": "arXiv:2512.18035#chunk_1",
+          "score": 0.4106,
+          "title": "Towards Benchmarking Privacy Vulnerabilities in Selective Forgetting with Large Language Models"
+        },
+        {
+          "rank": 4,
+          "chunk_id": "arXiv:2412.10130#chunk_1",
+          "score": 0.4092,
+          "title": "Optimal Bounds for Private Minimum Spanning Trees via Input Perturbation"
+        },
+        {
+          "rank": 5,
+          "chunk_id": "arXiv:2412.10130#chunk_0",
+          "score": 0.4079,
+          "title": "Optimal Bounds for Private Minimum Spanning Trees via Input Perturbation"
+        }
+      ],
+      "bm25_top5": [
+        {
+          "rank": 1,
+          "chunk_id": "arXiv:2512.07450#chunk_0",
+          "score": 26.9508,
+          "title": "Forget and Explain: Transparent Verification of GNN Unlearning"
+        },
+        {
+          "rank": 2,
+          "chunk_id": "arXiv:2512.18060#chunk_0",
+          "score": 25.984,
+          "title": "Graph-based Nearest Neighbors with Dynamic Updates via Random Walks"
+        },
+        {
+          "rank": 3,
+          "chunk_id": "arXiv:2512.08211#chunk_1",
+          "score": 25.415,
+          "title": "MobileFineTuner: A Mobile-Native Framework for On-Device LLM Fine-Tuning in Real-World Embedded AI Applications"
+        },
+        {
+          "rank": 4,
+          "chunk_id": "arXiv:2512.15744#chunk_0",
+          "score": 24.4486,
+          "title": "How Do Graph Signals Affect Recommendation: Unveiling the Mystery of Low and High-Frequency Graph Signals"
+        },
+        {
+          "rank": 5,
+          "chunk_id": "arXiv:2412.12374#chunk_0",
+          "score": 22.5384,
+          "title": "Privacy in Metalearning and Multitask Learning: Modeling and Separations"
+        }
+      ],
+      "hybrid_top5": [
+        {
+          "rank": 1,
+          "chunk_id": "arXiv:2512.07450#chunk_0",
+          "rrf_score": 0.032787,
+          "dense_rank": 1,
+          "bm25_rank": 1,
+          "title": "Forget and Explain: Transparent Verification of GNN Unlearning"
+        },
+        {
+          "rank": 2,
+          "chunk_id": "arXiv:2412.10130#chunk_0",
+          "rrf_score": 0.02967,
+          "dense_rank": 5,
+          "bm25_rank": 10,
+          "title": "Optimal Bounds for Private Minimum Spanning Trees via Input Perturbation"
+        },
+        {
+          "rank": 3,
+          "chunk_id": "arXiv:2512.18060#chunk_0",
+          "rrf_score": 0.016129,
+          "dense_rank": null,
+          "bm25_rank": 2,
+          "title": "Graph-based Nearest Neighbors with Dynamic Updates via Random Walks"
+        },
+        {
+          "rank": 4,
+          "chunk_id": "arXiv:2512.18295#chunk_0",
+          "rrf_score": 0.016129,
+          "dense_rank": 2,
+          "bm25_rank": null,
+          "title": "AL-GNN: Privacy-Preserving and Replay-Free Continual Graph Learning via Analytic Learning"
+        },
+        {
+          "rank": 5,
+          "chunk_id": "arXiv:2512.08211#chunk_1",
+          "rrf_score": 0.015873,
+          "dense_rank": null,
+          "bm25_rank": 3,
+          "title": "MobileFineTuner: A Mobile-Native Framework for On-Device LLM Fine-Tuning in Real-World Embedded AI Applications"
+        }
+      ]
+    }
+  ]
+}
