@@ -1,0 +1,294 @@
+{
+  "cleaning": {
+    "raw_doc_count": 5000,
+    "duplicates_removed": 0,
+    "filtered_short_docs": 0,
+    "docs_with_utf8_normalized": 0,
+    "docs_with_html_cleaned": 1,
+    "docs_with_whitespace_cleaned": 293,
+    "cleaned_doc_count": 5000,
+    "raw_total_chars": 7069191,
+    "cleaned_total_chars": 7068109,
+    "raw_total_words": 946781,
+    "cleaned_total_words": 946779,
+    "min_chars_threshold": 100
+  },
+  "chunking": {
+    "input_docs": 5000,
+    "total_chunks": 7035,
+    "multi_chunk_docs": 2035,
+    "multi_chunk_ratio": 0.407,
+    "chunk_size_words": 200,
+    "overlap_ratio": 0.15,
+    "overlap_words": 30,
+    "step_words": 170,
+    "avg_chunk_words": 143.26,
+    "avg_chunk_chars": 1068.29,
+    "min_chunk_words": 27,
+    "max_chunk_words": 200,
+    "output_file_bytes": 10848757,
+    "output_file_mb": 10.35
+  },
+  "file_sizes_mb": {
+    "raw_jsonl": 8.71,
+    "cleaned_jsonl": 15.42,
+    "chunks_jsonl": 10.35
+  },
+  "doc_length_words": {
+    "raw_min": 27,
+    "raw_mean": 189.36,
+    "raw_median": 189.0,
+    "raw_max": 315,
+    "cleaned_min": 27,
+    "cleaned_mean": 189.36,
+    "cleaned_median": 189.0,
+    "cleaned_p95": 262.0,
+    "cleaned_max": 315
+  },
+  "doc_length_chars": {
+    "raw_mean": 1413.84,
+    "cleaned_min": 219,
+    "cleaned_mean": 1413.62,
+    "cleaned_median": 1419.0,
+    "cleaned_max": 2104
+  },
+  "chunk_length_words": {
+    "min": 27,
+    "mean": 143.26,
+    "median": 164,
+    "p95": 200.0,
+    "max": 200
+  },
+  "chunk_length_chars": {
+    "min": 196,
+    "mean": 1068.29,
+    "median": 1234,
+    "max": 1816
+  },
+  "chunks_per_doc_distribution": {
+    "1": 2965,
+    "2": 2035
+  },
+  "year_distribution": {
+    "2024": 2500,
+    "2025": 2500
+  },
+  "top_primary_categories": [
+    [
+      "cs.LG",
+      2648
+    ],
+    [
+      "cs.CV",
+      515
+    ],
+    [
+      "cs.CL",
+      253
+    ],
+    [
+      "stat.ML",
+      207
+    ],
+    [
+      "cs.AI",
+      171
+    ],
+    [
+      "cs.CR",
+      114
+    ],
+    [
+      "cs.RO",
+      107
+    ],
+    [
+      "eess.IV",
+      64
+    ],
+    [
+      "quant-ph",
+      52
+    ],
+    [
+      "cs.DC",
+      50
+    ]
+  ],
+  "vocabulary_size_content": 34102,
+  "vocabulary_size_all": 34640,
+  "top_20_content_words": [
+    [
+      "learning",
+      6182
+    ],
+    [
+      "models",
+      6017
+    ],
+    [
+      "model",
+      5607
+    ],
+    [
+      "data",
+      5502
+    ],
+    [
+      "performance",
+      3124
+    ],
+    [
+      "training",
+      2778
+    ],
+    [
+      "methods",
+      2764
+    ],
+    [
+      "framework",
+      2738
+    ],
+    [
+      "neural",
+      2097
+    ],
+    [
+      "approach",
+      2087
+    ],
+    [
+      "method",
+      2035
+    ],
+    [
+      "propose",
+      1993
+    ],
+    [
+      "results",
+      1939
+    ],
+    [
+      "tasks",
+      1774
+    ],
+    [
+      "demonstrate",
+      1765
+    ],
+    [
+      "datasets",
+      1714
+    ],
+    [
+      "accuracy",
+      1698
+    ],
+    [
+      "graph",
+      1639
+    ],
+    [
+      "language",
+      1631
+    ],
+    [
+      "networks",
+      1620
+    ]
+  ],
+  "top_20_all_words": [
+    [
+      "the",
+      36911
+    ],
+    [
+      "and",
+      29481
+    ],
+    [
+      "of",
+      21939
+    ],
+    [
+      "to",
+      21461
+    ],
+    [
+      "in",
+      15795
+    ],
+    [
+      "for",
+      13084
+    ],
+    [
+      "we",
+      11679
+    ],
+    [
+      "that",
+      9913
+    ],
+    [
+      "on",
+      8540
+    ],
+    [
+      "with",
+      8297
+    ],
+    [
+      "this",
+      7412
+    ],
+    [
+      "is",
+      6969
+    ],
+    [
+      "learning",
+      6182
+    ],
+    [
+      "models",
+      6017
+    ],
+    [
+      "model",
+      5607
+    ],
+    [
+      "data",
+      5502
+    ],
+    [
+      "by",
+      5326
+    ],
+    [
+      "as",
+      5209
+    ],
+    [
+      "our",
+      4417
+    ],
+    [
+      "from",
+      4272
+    ]
+  ],
+  "download": {
+    "cached": true,
+    "output_path": "C:\\Users\\Krist\\OneDrive\\Рабочий стол\\Технології розроблення програмного забезпечення\\rag-project-kulyk\\data\\raw\\arxiv_cs_lg_raw.jsonl",
+    "downloaded_docs": 5000,
+    "category": "cs.LG",
+    "year_range": [
+      2024,
+      2025
+    ]
+  }
+}

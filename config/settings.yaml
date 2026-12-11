@@ -1,0 +1,49 @@
+project:
+  name: "arxiv-ml-rag-assistant"
+  version: "0.2.0-lab2"
+
+dataset:
+  name: "arXiv Abstracts Subset (cs.LG)"
+  source: "arXiv API (https://export.arxiv.org/api/query)"
+  source_docs_url: "https://info.arxiv.org/help/api/index.html"
+  category: "cs.LG"
+  primary_category_only: false
+  license: "CC0-1.0"
+  year_range: [2024, 2025]
+  max_documents: 5000
+  batch_size: 500
+  request_delay_seconds: 3.1
+  raw_output_path: "data/raw/arxiv_cs_lg_raw.jsonl"
+  cleaned_output_path: "data/processed/cleaned_docs.jsonl"
+  chunks_output_path: "data/processed/chunks.jsonl"
+  stats_output_path: "reports/lab-2/pipeline_stats.json"
+  sample_output_path: "reports/lab-2/manual_check_sample.json"
+
+cleaning:
+  min_chars: 100
+  normalize_unicode: "NFC"
+  strip_html: true
+  normalize_whitespace: true
+  deduplicate_by_id: true
+  manual_sample_size: 10
+  manual_sample_seed: 42
+
+chunking:
+  unit: "words"
+  chunk_size: 200
+  chunk_overlap_ratio: 0.15
+  min_chunk_words: 20
+
+embeddings:
+  model_name: "sentence-transformers/all-MiniLM-L6-v2"
+  device: "cpu"
+
+vector_store:
+  provider: "chromadb"
+  persist_directory: "data/chroma_db"
+  collection_name: "arxiv_cs_lg"
+
+generation:
+  provider: "ollama"
+  model_name: "llama3.2:3b"
+  top_k_context: 5

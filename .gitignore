@@ -1,5 +1,22 @@
-.venv/
+# Python
 __pycache__/
-*.pyc
-data/
-.env
+*.py[cod]
+*$py.class
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+
+# Raw data and heavy local artifacts (over 100 MB or transient)
+data/raw/
+data/processed/cleaned_docs.jsonl
+data/chroma_db/
+*.tmp
+*.log
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+~$*.docx
