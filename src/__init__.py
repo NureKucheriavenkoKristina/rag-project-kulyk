@@ -1,1 +1,1 @@
-# RAG system source package
+"""ArXiv-ML Research Assistant RAG system package."""
