@@ -1,6 +1,6 @@
 project:
   name: "arxiv-ml-rag-assistant"
-  version: "0.4.0-lab4"
+  version: "0.5.0-lab5"
 
 dataset:
   name: "arXiv Abstracts Subset (cs.LG)"
@@ -65,6 +65,12 @@ evaluation:
   lab4_comparison_path: "reports/lab-4/retriever_comparison.json"
   lab4_demo_path: "reports/lab-4/rag_demo_results.json"
   lab4_figures_dir: "reports/lab-4/figures"
+  gold_set_path: "tests/gold-set.jsonl"
+  lab5_gold_eval_path: "reports/lab-5/gold_eval_results.json"
+  lab5_behavioral_path: "reports/lab-5/behavioral_tests.json"
+  lab5_metamorphic_path: "reports/lab-5/metamorphic_tests.json"
+  lab5_injection_path: "reports/lab-5/prompt_injection_log.json"
+  lab5_figures_dir: "reports/lab-5/figures"
 
 generation:
   provider: "ollama"

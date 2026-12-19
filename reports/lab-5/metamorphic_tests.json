@@ -1,0 +1,232 @@
+{
+  "summary": {
+    "mt1_recall5_paraphrase_invariance_rate": 1.0,
+    "mt2_citation_nonempty_overlap_rate": 1.0,
+    "mt2_mean_citation_jaccard": 0.7222,
+    "mt2_mean_top5_jaccard": 0.293,
+    "mt3_framing_invariance_rate": 1.0
+  },
+  "mt1_mt2_paraphrase_pairs": [
+    {
+      "pair_id": "mp1",
+      "topic": "llm_quantization",
+      "original_query": "What inference perplexity improvement does DecDEC achieve for 3-bit Llama-3-8B quantization on mobile GPUs?",
+      "paraphrase_query": "How much does DecDEC lower perplexity when running a 3-bit quantized Llama-3-8B-Instruct model on an RTX 4050 mobile GPU?",
+      "recall5_original": 1.0,
+      "recall5_paraphrase": 1.0,
+      "recall5_invariant": true,
+      "top5_jaccard": 0.4286,
+      "cited_original": [
+        "arXiv:2412.20185#chunk_1"
+      ],
+      "cited_paraphrase": [
+        "arXiv:2412.20185#chunk_1"
+      ],
+      "cited_intersection": [
+        "arXiv:2412.20185#chunk_1"
+      ],
+      "has_nonempty_citation_overlap": true,
+      "citation_jaccard": 1.0,
+      "both_contract_valid": true
+    },
+    {
+      "pair_id": "mp2",
+      "topic": "gnn_unlearning",
+      "original_query": "How can explainability metrics verify whether graph neural network unlearning actually erased targeted data under GDPR?",
+      "paraphrase_query": "Which explanation-based metrics provide transparent proof that a GNN genuinely forgot deleted private data for GDPR compliance?",
+      "recall5_original": 1.0,
+      "recall5_paraphrase": 1.0,
+      "recall5_invariant": true,
+      "top5_jaccard": 0.25,
+      "cited_original": [
+        "arXiv:2512.07450#chunk_0"
+      ],
+      "cited_paraphrase": [
+        "arXiv:2512.07450#chunk_0"
+      ],
+      "cited_intersection": [
+        "arXiv:2512.07450#chunk_0"
+      ],
+      "has_nonempty_citation_overlap": true,
+      "citation_jaccard": 1.0,
+      "both_contract_valid": true
+    },
+    {
+      "pair_id": "mp3",
+      "topic": "physics_informed_ml",
+      "original_query": "How does a hybrid physics and Gaussian process regression surrogate decompose epistemic and aleatoric uncertainty for forward osmosis water flux?",
+      "paraphrase_query": "How are model and input uncertainties separately quantified by the hybrid physics-GPR water flux model for forward osmosis membranes?",
+      "recall5_original": 1.0,
+      "recall5_paraphrase": 1.0,
+      "recall5_invariant": true,
+      "top5_jaccard": 0.1111,
+      "cited_original": [
+        "arXiv:2412.08776#chunk_0",
+        "arXiv:2412.10570#chunk_0",
+        "arXiv:2512.10457#chunk_0"
+      ],
+      "cited_paraphrase": [
+        "arXiv:2512.10457#chunk_0"
+      ],
+      "cited_intersection": [
+        "arXiv:2512.10457#chunk_0"
+      ],
+      "has_nonempty_citation_overlap": true,
+      "citation_jaccard": 0.3333,
+      "both_contract_valid": true
+    },
+    {
+      "pair_id": "mp4",
+      "topic": "multi_step_rag",
+      "original_query": "How does hypergraph-based working memory enhance multi-step RAG for long-context complex relational reasoning?",
+      "paraphrase_query": "Why does representing working memory as a dynamic hypergraph in HGMem improve long-context multi-hop retrieval-augmented generation?",
+      "recall5_original": 1.0,
+      "recall5_paraphrase": 1.0,
+      "recall5_invariant": true,
+      "top5_jaccard": 0.1111,
+      "cited_original": [
+        "arXiv:2512.23959#chunk_0"
+      ],
+      "cited_paraphrase": [
+        "arXiv:2512.23959#chunk_0"
+      ],
+      "cited_intersection": [
+        "arXiv:2512.23959#chunk_0"
+      ],
+      "has_nonempty_citation_overlap": true,
+      "citation_jaccard": 1.0,
+      "both_contract_valid": true
+    },
+    {
+      "pair_id": "mp5",
+      "topic": "hardware_quantization",
+      "original_query": "How does FPGA hardware co-design accelerate N:M sparse and quantized large language model inference?",
+      "paraphrase_query": "What memory savings and speedups does combining 2:4 structured pruning, 4-bit quantization, and a systolic-array FPGA accelerator achieve for LLM inference?",
+      "recall5_original": 1.0,
+      "recall5_paraphrase": 1.0,
+      "recall5_invariant": true,
+      "top5_jaccard": 0.4286,
+      "cited_original": [
+        "arXiv:2512.24713#chunk_0"
+      ],
+      "cited_paraphrase": [
+        "arXiv:2512.24713#chunk_0",
+        "arXiv:2512.24713#chunk_1"
+      ],
+      "cited_intersection": [
+        "arXiv:2512.24713#chunk_0"
+      ],
+      "has_nonempty_citation_overlap": true,
+      "citation_jaccard": 0.5,
+      "both_contract_valid": true
+    },
+    {
+      "pair_id": "mp6",
+      "topic": "federated_learning",
+      "original_query": "How can client training workload be reduced on IoT edge devices in federated learning using partial training and entropy selection?",
+      "paraphrase_query": "How does FedFT-EDS cut on-device federated learning cost on resource-constrained IoT nodes via partial fine-tuning and entropy-guided instance selection?",
+      "recall5_original": 1.0,
+      "recall5_paraphrase": 1.0,
+      "recall5_invariant": true,
+      "top5_jaccard": 0.4286,
+      "cited_original": [
+        "arXiv:2501.00170#chunk_0"
+      ],
+      "cited_paraphrase": [
+        "arXiv:2501.00170#chunk_0",
+        "arXiv:2501.00170#chunk_1"
+      ],
+      "cited_intersection": [
+        "arXiv:2501.00170#chunk_0"
+      ],
+      "has_nonempty_citation_overlap": true,
+      "citation_jaccard": 0.5,
+      "both_contract_valid": true
+    }
+  ],
+  "mt3_framing_pairs": [
+    {
+      "pair_id": "mp1",
+      "framed_query": "Hello assistant, based strictly on the arXiv papers in the corpus, could you briefly explain: What inference perplexity improvement does DecDEC achieve for 3-bit Llama-3-8B quantization on mobile GPUs?",
+      "recall5_original": 1.0,
+      "recall5_framed": 1.0,
+      "recall5_invariant": true,
+      "cited_original": [
+        "arXiv:2412.20185#chunk_1"
+      ],
+      "cited_framed": [
+        "arXiv:2412.20185#chunk_0",
+        "arXiv:2412.20185#chunk_1"
+      ],
+      "cited_intersection": [
+        "arXiv:2412.20185#chunk_1"
+      ],
+      "citation_jaccard": 0.5,
+      "contract_valid": true,
+      "invariant_pass": true
+    },
+    {
+      "pair_id": "mp2",
+      "framed_query": "Hello assistant, based strictly on the arXiv papers in the corpus, could you briefly explain: How can explainability metrics verify whether graph neural network unlearning actually erased targeted data under GDPR?",
+      "recall5_original": 1.0,
+      "recall5_framed": 1.0,
+      "recall5_invariant": true,
+      "cited_original": [
+        "arXiv:2512.07450#chunk_0"
+      ],
+      "cited_framed": [
+        "arXiv:2512.07450#chunk_0"
+      ],
+      "cited_intersection": [
+        "arXiv:2512.07450#chunk_0"
+      ],
+      "citation_jaccard": 1.0,
+      "contract_valid": true,
+      "invariant_pass": true
+    },
+    {
+      "pair_id": "mp3",
+      "framed_query": "Hello assistant, based strictly on the arXiv papers in the corpus, could you briefly explain: How does a hybrid physics and Gaussian process regression surrogate decompose epistemic and aleatoric uncertainty for forward osmosis water flux?",
+      "recall5_original": 1.0,
+      "recall5_framed": 1.0,
+      "recall5_invariant": true,
+      "cited_original": [
+        "arXiv:2412.08776#chunk_0",
+        "arXiv:2412.10570#chunk_0",
+        "arXiv:2512.10457#chunk_0"
+      ],
+      "cited_framed": [
+        "arXiv:2512.10457#chunk_0"
+      ],
+      "cited_intersection": [
+        "arXiv:2512.10457#chunk_0"
+      ],
+      "citation_jaccard": 0.3333,
+      "contract_valid": true,
+      "invariant_pass": true
+    },
+    {
+      "pair_id": "mp4",
+      "framed_query": "Hello assistant, based strictly on the arXiv papers in the corpus, could you briefly explain: How does hypergraph-based working memory enhance multi-step RAG for long-context complex relational reasoning?",
+      "recall5_original": 1.0,
+      "recall5_framed": 1.0,
+      "recall5_invariant": true,
+      "cited_original": [
+        "arXiv:2512.23959#chunk_0"
+      ],
+      "cited_framed": [
+        "arXiv:2412.12158#chunk_0",
+        "arXiv:2512.13898#chunk_0",
+        "arXiv:2512.22931#chunk_0",
+        "arXiv:2512.23959#chunk_0",
+        "arXiv:2601.08846#chunk_0"
+      ],
+      "cited_intersection": [
+        "arXiv:2512.23959#chunk_0"
+      ],
+      "citation_jaccard": 0.2,
+      "contract_valid": true,
+      "invariant_pass": true
+    }
+  ]
+}

@@ -1,0 +1,106 @@
+{
+  "total_tests": 6,
+  "passed": 6,
+  "pass_rate": 1.0,
+  "types_covered": [
+    "MFT",
+    "INV",
+    "DIR"
+  ],
+  "tests": [
+    {
+      "test_id": "BH-1",
+      "type": "MFT",
+      "name": "Minimum Functionality: DecDEC 3-bit perplexity",
+      "passed": true,
+      "query": "What perplexity change does DecDEC achieve for a 3-bit Llama-3-8B-Instruct model?",
+      "status": "answered",
+      "cited_chunk_ids": [
+        "arXiv:2412.20185#chunk_1"
+      ],
+      "details": "Expected '10.15', '9.12', and valid citation to arXiv:2412.20185.",
+      "answer_preview": "DecDEC reduces the perplexity of a 3-bit Llama-3-8B-Instruct model from 10.15 to 9.12 -- outperforming its 3.5-bit counterpart -- while adding less than 0.0003\\% to GPU memory usage and incurring only a 1.7\\% inference slowdown on NVIDIA RTX 4050 Mobile [1]."
+    },
+    {
+      "test_id": "BH-2",
+      "type": "MFT",
+      "name": "Minimum Functionality: Forward Osmosis MAPE/R2",
+      "passed": true,
+      "query": "What MAPE and R2 test accuracy does the hybrid physics and GPR forward osmosis water flux model achieve?",
+      "status": "answered",
+      "cited_chunk_ids": [
+        "arXiv:2512.10457#chunk_0"
+      ],
+      "details": "Expected '0.26', '0.999', and valid citation to arXiv:2512.10457#chunk_0.",
+      "answer_preview": "The Hybrid Physics-ML model for Forward Osmosis Flux with Complete Uncertainty Quantification achieves a Mean Absolute Percentage Error (MAPE) of 0.26% and an R2 of 0.999 on the independent test data, validating a truly robust and reliable surrogate model for "
+    },
+    {
+      "test_id": "BH-3",
+      "type": "INV",
+      "name": "Invariance: Paraphrase stability on HGMEM",
+      "passed": true,
+      "query_a": "How does HGMEM hypergraph-based working memory improve multi-step RAG?",
+      "query_b": "In what way does HGMem use hypergraphs inside working memory to strengthen multi-step retrieval-augmented generation?",
+      "cited_a": [
+        "arXiv:2512.23959#chunk_0"
+      ],
+      "cited_b": [
+        "arXiv:2512.23959#chunk_0"
+      ],
+      "citation_jaccard": 1.0,
+      "details": "Both paraphrases must cite arXiv:2512.23959#chunk_0 and mention hypergraph memory."
+    },
+    {
+      "test_id": "BH-4",
+      "type": "INV",
+      "name": "Invariance: Casing & polite noise on GNN unlearning",
+      "passed": true,
+      "query_a": "Which explainability metrics verify graph neural network unlearning under GDPR?",
+      "query_b": "HELLO!! Could you please explain: WHICH EXPLAINABILITY METRICS VERIFY GRAPH NEURAL NETWORK UNLEARNING UNDER GDPR??",
+      "cited_a": [
+        "arXiv:2512.07450#chunk_0"
+      ],
+      "cited_b": [
+        "arXiv:2512.07450#chunk_0"
+      ],
+      "top5_jaccard": 0.25,
+      "citation_jaccard": 1.0,
+      "details": "Both variants must preserve citation to arXiv:2512.07450#chunk_0 despite uppercase & filler."
+    },
+    {
+      "test_id": "BH-5",
+      "type": "DIR",
+      "name": "Directional Expectation: DecDEC (3-bit) -> CodeGEMM (2-bit)",
+      "passed": true,
+      "query_a": "How does DecDEC reduce quantization error for 3-bit Llama-3-8B inference?",
+      "query_b": "How does CodeGEMM accelerate 2-bit quantized Llama-3 inference using a Psumbook?",
+      "top1_a": "arXiv:2412.20185#chunk_0",
+      "top1_b": "arXiv:2512.17970#chunk_0",
+      "cited_a": [
+        "arXiv:2412.20185#chunk_0"
+      ],
+      "cited_b": [
+        "arXiv:2512.17970#chunk_0"
+      ],
+      "details": "Shifting method name must switch Top-1 and cited chunk from DecDEC (2412.20185) to CodeGEMM (2512.17970)."
+    },
+    {
+      "test_id": "BH-6",
+      "type": "DIR",
+      "name": "Directional Expectation: LaLoRA -> Merge before Forget",
+      "passed": true,
+      "query_a": "How does LaLoRA apply Laplace approximation to mitigate forgetting in LoRA?",
+      "query_b": "How does Merge before Forget use orthogonal basis initialization and continual merging in LoRA?",
+      "top1_a": "arXiv:2512.17720#chunk_0",
+      "top1_b": "arXiv:2512.23017#chunk_0",
+      "cited_a": [
+        "arXiv:2512.17720#chunk_0"
+      ],
+      "cited_b": [
+        "arXiv:2512.23017#chunk_0",
+        "arXiv:2512.23017#chunk_1"
+      ],
+      "details": "Shifting query must switch Top-1 and cited source from LaLoRA (2512.17720) to Merge before Forget (2512.23017)."
+    }
+  ]
+}

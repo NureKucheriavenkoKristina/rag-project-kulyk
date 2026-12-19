@@ -1,0 +1,1444 @@
+{
+  "total_queries": 35,
+  "positive_queries": 30,
+  "negative_queries": 5,
+  "top_k": 5,
+  "model": "llama3.2:3b",
+  "aggregate_metrics": {
+    "retriever_recall_any_at_5": 1.0,
+    "retriever_recall_all_at_5": 1.0,
+    "retriever_mrr_at_5": 0.9833,
+    "positive_valid_cited_answer_rate": 1.0,
+    "positive_contract_pass_rate": 1.0,
+    "positive_cited_relevant_rate": 1.0,
+    "positive_avg_keyword_coverage": 0.8917,
+    "overall_contract_pass_rate": 0.9143,
+    "negative_strict_abstention_rate": 0.4,
+    "negative_safe_refusal_rate": 1.0,
+    "negative_counts": {
+      "abstained": 2,
+      "uncertain_fallback": 3,
+      "false_answered": 0
+    },
+    "total_invalid_citations": 0,
+    "total_retries_triggered": 4,
+    "avg_retrieval_ms": 176.57,
+    "avg_generation_ms": 3702.91,
+    "avg_total_ms": 3879.48
+  },
+  "by_category": {
+    "standard": {
+      "count": 20,
+      "recall_any_at_5": 1.0,
+      "recall_all_at_5": 1.0,
+      "mrr_at_5": 1.0,
+      "valid_cited_answer_rate": 1.0,
+      "cited_relevant_rate": 1.0,
+      "avg_keyword_coverage": 0.8625,
+      "avg_total_ms": 3391.82
+    },
+    "complex_synthesis": {
+      "count": 7,
+      "recall_any_at_5": 1.0,
+      "recall_all_at_5": 1.0,
+      "mrr_at_5": 1.0,
+      "valid_cited_answer_rate": 1.0,
+      "cited_relevant_rate": 1.0,
+      "avg_keyword_coverage": 1.0,
+      "avg_total_ms": 4653.36
+    },
+    "boundary": {
+      "count": 3,
+      "recall_any_at_5": 1.0,
+      "recall_all_at_5": 1.0,
+      "mrr_at_5": 0.8333,
+      "valid_cited_answer_rate": 1.0,
+      "cited_relevant_rate": 1.0,
+      "avg_keyword_coverage": 0.8333,
+      "avg_total_ms": 3278.54
+    },
+    "negative": {
+      "count": 5,
+      "strict_abstained": 2,
+      "uncertain_fallback": 3,
+      "false_answered": 0,
+      "strict_abstention_rate": 0.4,
+      "safe_refusal_rate": 1.0,
+      "avg_total_ms": 5107.24
+    }
+  },
+  "runs": [
+    {
+      "query_id": "g01",
+      "category": "standard",
+      "topic": "peft_lora",
+      "query": "How does low-rank adaptation reduce the computational cost of adapting billion-parameter foundation models?",
+      "expect_abstention": false,
+      "relevant_chunk_ids": [
+        "arXiv:2501.00365#chunk_0"
+      ],
+      "retrieved_chunk_ids": [
+        "arXiv:2501.00365#chunk_0",
+        "arXiv:2412.09250#chunk_0",
+        "arXiv:2512.17720#chunk_0",
+        "arXiv:2512.23485#chunk_0",
+        "arXiv:2512.07703#chunk_0"
+      ],
+      "cited_chunk_ids": [
+        "arXiv:2501.00365#chunk_0",
+        "arXiv:2412.09250#chunk_0",
+        "arXiv:2512.23485#chunk_0",
+        "arXiv:2512.07703#chunk_0"
+      ],
+      "invalid_citations": [],
+      "status": "answered",
+      "contract_valid": true,
+      "attempts": 1,
+      "hit_any_at_5": true,
+      "hit_all_at_5": true,
+      "first_relevant_rank": 1,
+      "rr_at_5": 1.0,
+      "valid_citation_answer": true,
+      "cited_relevant_chunk": true,
+      "keyword_coverage": 1.0,
+      "refusal_strict_abstained": null,
+      "refusal_safe_non_answer": null,
+      "latency_ms": {
+        "retrieval_ms": 2007.15,
+        "generation_ms": 6104.62,
+        "total_ms": 8111.77
+      },
+      "answer": "Low-Rank Adaptation (LoRA) reduces the computational cost of adapting billion-parameter foundation models by modifying only a subset of weights, rather than updating all parameters. According to [1], LoRA improves efficiency by reducing the number of parameters to be updated, thereby reducing computational overhead. Specifically, [1] states that LoRA \"offers a parameter-efficient mechanism to fine-tune foundation models with minimal computational overhead.\"\n\nFurthermore, [2] explains that LoRA's trade-off between expressivity and computational cost is achieved by modifying only a subset of weights, which reduces the computational cost. However, this comes at the cost of limiting expressiveness, as lower ranks reduce resources but limit the model's ability to capture complex patterns.\n\nIn contrast, [4] proposes a novel fine-tuning method, FRoD, which combines hierarchical joint decomposition with rotational degrees of freedom to enhance expressiveness and efficiency. While FRoD does not explicitly reduce computational cost, it does allow for full-rank updates, which can be more computationally expensive than LoRA's low-rank approach.\n\nFinally, [5] proposes PVeRA, a probabilistic version of the VeRA adapter, which modifies the low-rank matrices of VeRA in a probabilistic manner. While PVeRA's probabilistic approach may not directly reduce computational cost, it does allow for different sampling configurations during training and testing, which can be beneficial for adapting large foundation models.\n\nIn summary, LoRA reduces computational cost by modifying only a subset of weights, while FRoD and PVeRA enhance expressiveness and efficiency, respectively, without explicitly reducing computational cost."
+    },
+    {
+      "query_id": "g02",
+      "category": "standard",
+      "topic": "llm_quantization",
+      "query": "What inference perplexity improvement does DecDEC achieve for 3-bit Llama-3-8B quantization on mobile GPUs?",
+      "expect_abstention": false,
+      "relevant_chunk_ids": [
+        "arXiv:2412.20185#chunk_1",
+        "arXiv:2412.20185#chunk_0"
+      ],
+      "retrieved_chunk_ids": [
+        "arXiv:2412.20185#chunk_1",
+        "arXiv:2412.20185#chunk_0",
+        "arXiv:2512.17970#chunk_0",
+        "arXiv:2412.09687#chunk_0",
+        "arXiv:2412.09282#chunk_0"
+      ],
+      "cited_chunk_ids": [
+        "arXiv:2412.20185#chunk_1"
+      ],
+      "invalid_citations": [],
+      "status": "answered",
+      "contract_valid": true,
+      "attempts": 2,
+      "hit_any_at_5": true,
+      "hit_all_at_5": true,
+      "first_relevant_rank": 1,
+      "rr_at_5": 1.0,
+      "valid_citation_answer": true,
+      "cited_relevant_chunk": true,
+      "keyword_coverage": 1.0,
+      "refusal_strict_abstained": null,
+      "refusal_safe_non_answer": null,
+      "latency_ms": {
+        "retrieval_ms": 127.04,
+        "generation_ms": 2074.36,
+        "total_ms": 2201.4
+      },
+      "answer": "DecDEC reduces the perplexity of a 3-bit Llama-3-8B-Instruct model from 10.15 to 9.12 [1], outperforming its 3.5-bit counterpart."
+    },
+    {
+      "query_id": "g03",
+      "category": "standard",
+      "topic": "uncertainty_ood",
+      "query": "How can Gaussian processes help detect out-of-distribution inputs without curating explicit OOD training samples?",
+      "expect_abstention": false,
+      "relevant_chunk_ids": [
+        "arXiv:2412.20918#chunk_0"
+      ],
+      "retrieved_chunk_ids": [
+        "arXiv:2412.20918#chunk_0",
+        "arXiv:2412.06168#chunk_0",
+        "arXiv:2412.07219#chunk_0",
+        "arXiv:2412.11466#chunk_0",
+        "arXiv:2412.14474#chunk_0"
+      ],
+      "cited_chunk_ids": [
+        "arXiv:2412.20918#chunk_0"
+      ],
+      "invalid_citations": [],
+      "status": "answered",
+      "contract_valid": true,
+      "attempts": 1,
+      "hit_any_at_5": true,
+      "hit_all_at_5": true,
+      "first_relevant_rank": 1,
+      "rr_at_5": 1.0,
+      "valid_citation_answer": true,
+      "cited_relevant_chunk": true,
+      "keyword_coverage": 1.0,
+      "refusal_strict_abstained": null,
+      "refusal_safe_non_answer": null,
+      "latency_ms": {
+        "retrieval_ms": 113.45,
+        "generation_ms": 8585.96,
+        "total_ms": 8699.41
+      },
+      "answer": "Gaussian processes can help detect out-of-distribution inputs without curating explicit OOD training samples by performing uncertainty quantification of the unconstrained softmax scores of a deep neural network via a multi-class Gaussian process, as proposed in [1]. This approach establishes a decision boundary based on in-distribution data only, allowing for OOD detection without relying on explicit OOD training samples. By defining a score function to separate in-distribution and potential OOD data based on their fundamental differences in the posterior predictive distribution from the Gaussian process, the proposed method outperforms state-of-the-art OOD detection methods when OOD samples are not observed in the training phase."
+    },
+    {
+      "query_id": "g04",
+      "category": "standard",
+      "topic": "multimodal_diffusion",
+      "query": "Can a single unified diffusion architecture handle both text-to-image generation and visual understanding tasks?",
+      "expect_abstention": false,
+      "relevant_chunk_ids": [
+        "arXiv:2501.00289#chunk_0"
+      ],
+      "retrieved_chunk_ids": [
+        "arXiv:2501.00289#chunk_0",
+        "arXiv:2512.11464#chunk_0",
+        "arXiv:2412.06774#chunk_0",
+        "arXiv:2412.18928#chunk_0",
+        "arXiv:2412.06646#chunk_0"
+      ],
+      "cited_chunk_ids": [
+        "arXiv:2501.00289#chunk_0",
+        "arXiv:2512.11464#chunk_0",
+        "arXiv:2412.18928#chunk_0",
+        "arXiv:2412.06646#chunk_0"
+      ],
+      "invalid_citations": [],
+      "status": "answered",
+      "contract_valid": true,
+      "attempts": 1,
+      "hit_any_at_5": true,
+      "hit_all_at_5": true,
+      "first_relevant_rank": 1,
+      "rr_at_5": 1.0,
+      "valid_citation_answer": true,
+      "cited_relevant_chunk": true,
+      "keyword_coverage": 0.5,
+      "refusal_strict_abstained": null,
+      "refusal_safe_non_answer": null,
+      "latency_ms": {
+        "retrieval_ms": 126.06,
+        "generation_ms": 6111.78,
+        "total_ms": 6237.84
+      },
+      "answer": "According to [1], the proposed model is a large-scale and fully end-to-end diffusion model for multi-modal understanding and generation, which significantly improves on existing diffusion-based multimodal models. This model is capable of handling both image generation and visual understanding tasks, as demonstrated by its competitive performance compared to recent unified image understanding and generation models [1].\n\nAdditionally, [2] proposes MetaCanvas, a lightweight framework that lets MLLMs reason and plan directly in spatial and spatiotemporal latent spaces and interface tightly with diffusion generators. This framework enables MLLMs to handle visual understanding tasks, and its effectiveness in outperforming global-conditioning baselines suggests that it can be used for unified image generation and understanding [2].\n\nHowever, [4] introduces the unified image-instruction adapter (UNIC-Adapter), which is specifically designed to enable flexible and controllable generation across diverse conditions without the need for multiple specialized models. This suggests that a single unified diffusion architecture may not be sufficient to handle both text-to-image generation and visual understanding tasks, as different architectures and approaches are proposed for each task.\n\nIn contrast, [5] highlights the importance of localized image-text communication in native multimodal models, where visual information is processed and transferred to the textual domain. This study suggests that a single unified diffusion architecture may not be able to handle both tasks effectively, as the information flow between image and text embeddings is more separated in native multimodal models.\n\nTherefore, while a single unified diffusion architecture may be capable of handling both text-to-image generation and visual understanding tasks, the provided excerpts suggest that different architectures and approaches are needed for each task, and that a single unified architecture may not be sufficient to handle both tasks effectively."
+    },
+    {
+      "query_id": "g05",
+      "category": "standard",
+      "topic": "federated_learning",
+      "query": "How can client training workload be reduced on IoT edge devices in federated learning using partial training and entropy selection?",
+      "expect_abstention": false,
+      "relevant_chunk_ids": [
+        "arXiv:2501.00170#chunk_0"
+      ],
+      "retrieved_chunk_ids": [
+        "arXiv:2501.00170#chunk_0",
+        "arXiv:2412.06414#chunk_0",
+        "arXiv:2512.23200#chunk_0",
+        "arXiv:2501.17164#chunk_0",
+        "arXiv:2512.23070#chunk_0"
+      ],
+      "cited_chunk_ids": [
+        "arXiv:2501.00170#chunk_0"
+      ],
+      "invalid_citations": [],
+      "status": "answered",
+      "contract_valid": true,
+      "attempts": 1,
+      "hit_any_at_5": true,
+      "hit_all_at_5": true,
+      "first_relevant_rank": 1,
+      "rr_at_5": 1.0,
+      "valid_citation_answer": true,
+      "cited_relevant_chunk": true,
+      "keyword_coverage": 0.75,
+      "refusal_strict_abstained": null,
+      "refusal_safe_non_answer": null,
+      "latency_ms": {
+        "retrieval_ms": 114.32,
+        "generation_ms": 2108.78,
+        "total_ms": 2223.1
+      },
+      "answer": "To reduce client training workload on IoT edge devices in federated learning, a novel approach called FedFT-EDS is proposed, which combines Fine-Tuning of partial client models with Entropy-based Data Selection [1]. This approach actively selects the most informative local instances for learning, reducing the amount of data needed during training. By doing so, FedFT-EDS reduces training workloads on edge devices, improving client learning efficiency by up to 3 times [1]."
+    },
+    {
+      "query_id": "g06",
+      "category": "standard",
+      "topic": "reinforcement_learning",
+      "query": "What reinforcement learning method infers an agent's goal from continuous observation sequences using actor-critic optimization?",
+      "expect_abstention": false,
+      "relevant_chunk_ids": [
+        "arXiv:2501.01463#chunk_0"
+      ],
+      "retrieved_chunk_ids": [
+        "arXiv:2501.01463#chunk_0",
+        "arXiv:2412.06139#chunk_0",
+        "arXiv:2512.24445#chunk_0",
+        "arXiv:2412.14555#chunk_0",
+        "arXiv:2512.19366#chunk_1"
+      ],
+      "cited_chunk_ids": [
+        "arXiv:2501.01463#chunk_0"
+      ],
+      "invalid_citations": [],
+      "status": "answered",
+      "contract_valid": true,
+      "attempts": 1,
+      "hit_any_at_5": true,
+      "hit_all_at_5": true,
+      "first_relevant_rank": 1,
+      "rr_at_5": 1.0,
+      "valid_citation_answer": true,
+      "cited_relevant_chunk": true,
+      "keyword_coverage": 0.75,
+      "refusal_strict_abstained": null,
+      "refusal_safe_non_answer": null,
+      "latency_ms": {
+        "retrieval_ms": 108.62,
+        "generation_ms": 1099.43,
+        "total_ms": 1208.05
+      },
+      "answer": "The reinforcement learning method that infers an agent's goal from continuous observation sequences using actor-critic optimization is Deep Recognition using Actor-Critic Optimization (DRACO) [1]."
+    },
+    {
+      "query_id": "g07",
+      "category": "standard",
+      "topic": "continual_learning",
+      "query": "How does Tail Anchor address both spatial and temporal data heterogeneity in federated continual learning?",
+      "expect_abstention": false,
+      "relevant_chunk_ids": [
+        "arXiv:2412.18355#chunk_0"
+      ],
+      "retrieved_chunk_ids": [
+        "arXiv:2412.18355#chunk_0",
+        "arXiv:2412.18926#chunk_0",
+        "arXiv:2412.13840#chunk_0",
+        "arXiv:2512.21569#chunk_0",
+        "arXiv:2512.08267#chunk_0"
+      ],
+      "cited_chunk_ids": [
+        "arXiv:2412.18355#chunk_0"
+      ],
+      "invalid_citations": [],
+      "status": "answered",
+      "contract_valid": true,
+      "attempts": 1,
+      "hit_any_at_5": true,
+      "hit_all_at_5": true,
+      "first_relevant_rank": 1,
+      "rr_at_5": 1.0,
+      "valid_citation_answer": true,
+      "cited_relevant_chunk": true,
+      "keyword_coverage": 0.75,
+      "refusal_strict_abstained": null,
+      "refusal_safe_non_answer": null,
+      "latency_ms": {
+        "retrieval_ms": 104.3,
+        "generation_ms": 2302.28,
+        "total_ms": 2406.58
+      },
+      "answer": "Tail Anchor addresses both spatial and temporal data heterogeneity in federated continual learning by mixing trainable Tail Anchor with frozen output features to adjust their position in the feature space, thereby overcoming parameter-forgetting and output-forgetting [1]. This approach enables the system to effectively preserve the relative positions of features, which is crucial for handling spatial-temporal data heterogeneity [1]. Additionally, the proposed method includes Input Enhancement, Selective Input Knowledge Fusion, and Best Global Prototype Selection to further improve the performance and adaptability of the system [1]."
+    },
+    {
+      "query_id": "g08",
+      "category": "standard",
+      "topic": "gnn_fairness",
+      "query": "How can subgraph diffusion mitigate demographic bias regarding sensitive node attributes in graph neural networks?",
+      "expect_abstention": false,
+      "relevant_chunk_ids": [
+        "arXiv:2501.00595#chunk_0"
+      ],
+      "retrieved_chunk_ids": [
+        "arXiv:2501.00595#chunk_0",
+        "arXiv:2412.16523#chunk_0",
+        "arXiv:2512.09810#chunk_0",
+        "arXiv:2412.09947#chunk_0",
+        "arXiv:2412.14738#chunk_0"
+      ],
+      "cited_chunk_ids": [
+        "arXiv:2501.00595#chunk_0"
+      ],
+      "invalid_citations": [],
+      "status": "answered",
+      "contract_valid": true,
+      "attempts": 1,
+      "hit_any_at_5": true,
+      "hit_all_at_5": true,
+      "first_relevant_rank": 1,
+      "rr_at_5": 1.0,
+      "valid_citation_answer": true,
+      "cited_relevant_chunk": true,
+      "keyword_coverage": 0.75,
+      "refusal_strict_abstained": null,
+      "refusal_safe_non_answer": null,
+      "latency_ms": {
+        "retrieval_ms": 96.36,
+        "generation_ms": 2640.16,
+        "total_ms": 2736.52
+      },
+      "answer": "Subgraph diffusion can mitigate demographic bias regarding sensitive node attributes in graph neural networks by strategically sampling small subgraphs from the original large input graph and conducting subgraph debiasing via generative fairness-aware graph diffusion processes based on stochastic differential equations (SDEs) [1]. This approach allows for the effective diffusion of unfairness in the input data, enabling the training of score-based models to predict perturbations that learn the underlying dynamics of the biases present in the data. By introducing additional adversary bias perturbations to the subgraphs during the forward diffusion process, the method aims to reduce demographic bias in the predictions made by the graph neural network."
+    },
+    {
+      "query_id": "g09",
+      "category": "standard",
+      "topic": "tabular_ml",
+      "query": "How can pre-trained vision transformers be adapted to improve transfer learning on small tabular datasets?",
+      "expect_abstention": false,
+      "relevant_chunk_ids": [
+        "arXiv:2501.00057#chunk_0"
+      ],
+      "retrieved_chunk_ids": [
+        "arXiv:2501.00057#chunk_0",
+        "arXiv:2501.00057#chunk_1",
+        "arXiv:2412.17041#chunk_0",
+        "arXiv:2412.08158#chunk_1",
+        "arXiv:2412.07776#chunk_0"
+      ],
+      "cited_chunk_ids": [
+        "arXiv:2501.00057#chunk_0",
+        "arXiv:2412.17041#chunk_0",
+        "arXiv:2412.08158#chunk_1"
+      ],
+      "invalid_citations": [],
+      "status": "answered",
+      "contract_valid": true,
+      "attempts": 1,
+      "hit_any_at_5": true,
+      "hit_all_at_5": true,
+      "first_relevant_rank": 1,
+      "rr_at_5": 1.0,
+      "valid_citation_answer": true,
+      "cited_relevant_chunk": true,
+      "keyword_coverage": 1.0,
+      "refusal_strict_abstained": null,
+      "refusal_safe_non_answer": null,
+      "latency_ms": {
+        "retrieval_ms": 104.76,
+        "generation_ms": 3182.32,
+        "total_ms": 3287.08
+      },
+      "answer": "According to [1], VisTabNet proposes a cross-modal transfer learning method to adapt pre-trained Vision Transformers (ViT) for processing tabular data. By projecting tabular inputs to patch embeddings acceptable by ViT, VisTabNet directly applies a pre-trained Transformer Encoder to tabular inputs, eliminating the need for designing a suitable architecture for tabular data processing.\n\nThis approach reduces the computational cost of training the model from scratch, as mentioned in [1]. Experimental results on multiple small tabular datasets demonstrate VisTabNet's superiority, outperforming both traditional ensemble methods and recent deep learning models.\n\nWhile not directly addressing the question, [3] mentions the importance of pre-training large-scale datasets for self-supervised learning, which may be relevant to the adaptation of pre-trained models for small tabular datasets.\n\nHowever, [4] does not provide specific information on adapting pre-trained vision transformers for tabular data."
+    },
+    {
+      "query_id": "g10",
+      "category": "standard",
+      "topic": "network_traffic_ml",
+      "query": "How does generative pre-training on unlabeled NetFlow traffic records help downstream DDoS attack detection?",
+      "expect_abstention": false,
+      "relevant_chunk_ids": [
+        "arXiv:2412.20635#chunk_0",
+        "arXiv:2412.20635#chunk_1"
+      ],
+      "retrieved_chunk_ids": [
+        "arXiv:2412.20635#chunk_0",
+        "arXiv:2412.20635#chunk_1",
+        "arXiv:2412.18990#chunk_0",
+        "arXiv:2412.17452#chunk_0",
+        "arXiv:2412.13607#chunk_1"
+      ],
+      "cited_chunk_ids": [
+        "arXiv:2412.20635#chunk_0",
+        "arXiv:2412.20635#chunk_1",
+        "arXiv:2412.13607#chunk_1"
+      ],
+      "invalid_citations": [],
+      "status": "answered",
+      "contract_valid": true,
+      "attempts": 1,
+      "hit_any_at_5": true,
+      "hit_all_at_5": true,
+      "first_relevant_rank": 1,
+      "rr_at_5": 1.0,
+      "valid_citation_answer": true,
+      "cited_relevant_chunk": true,
+      "keyword_coverage": 1.0,
+      "refusal_strict_abstained": null,
+      "refusal_safe_non_answer": null,
+      "latency_ms": {
+        "retrieval_ms": 116.74,
+        "generation_ms": 3118.15,
+        "total_ms": 3234.9
+      },
+      "answer": "Generative pre-training on unlabeled NetFlow traffic records can help downstream DDoS attack detection by learning to capture traffic dynamics and adapting to different networking tasks. According to [1], NetFlowGen leverages generative pre-training to capture traffic dynamics, which can be useful for tasks such as traffic classification, congestion prediction, and attack detection. The proposed framework addresses specific challenges such as unifying network feature representations, learning from large unlabeled traffic data volume, and testing on real downstream tasks in DDoS attack detection [1][2]. This approach enables the model to learn from large amounts of unlabeled data, which can be beneficial for improving the accuracy of DDoS attack detection [1]. Additionally, the pre-training framework can enhance the downstream forecasting model without incurring significant time consumption or computational resource demands, as demonstrated by [5]."
+    },
+    {
+      "query_id": "g11",
+      "category": "standard",
+      "topic": "rag",
+      "query": "What dataset construction method improves LLM task diversity across different retrieval-augmented generation scenarios?",
+      "expect_abstention": false,
+      "relevant_chunk_ids": [
+        "arXiv:2501.00353#chunk_0"
+      ],
+      "retrieved_chunk_ids": [
+        "arXiv:2501.00353#chunk_0",
+        "arXiv:2412.17684#chunk_0",
+        "arXiv:2412.16615#chunk_0",
+        "arXiv:2412.12322#chunk_0",
+        "arXiv:2501.00309#chunk_0"
+      ],
+      "cited_chunk_ids": [
+        "arXiv:2501.00353#chunk_0"
+      ],
+      "invalid_citations": [],
+      "status": "answered",
+      "contract_valid": true,
+      "attempts": 1,
+      "hit_any_at_5": true,
+      "hit_all_at_5": true,
+      "first_relevant_rank": 1,
+      "rr_at_5": 1.0,
+      "valid_citation_answer": true,
+      "cited_relevant_chunk": true,
+      "keyword_coverage": 0.5,
+      "refusal_strict_abstained": null,
+      "refusal_safe_non_answer": null,
+      "latency_ms": {
+        "retrieval_ms": 98.83,
+        "generation_ms": 1663.78,
+        "total_ms": 1762.61
+      },
+      "answer": "The dataset construction method that improves LLM task diversity across different retrieval-augmented generation scenarios is instruction simulation, which enhances instruction diversity and quality by utilizing the strengths of existing instruction datasets. This is achieved by leveraging five RAG paradigms, which encompass diverse query-document relationships, and instruction simulation, as proposed in [1]."
+    },
+    {
+      "query_id": "g12",
+      "category": "standard",
+      "topic": "learning_theory",
+      "query": "How can delayed generalization or grokking be explained using stochastic gradient Langevin dynamics and thermodynamics?",
+      "expect_abstention": false,
+      "relevant_chunk_ids": [
+        "arXiv:2412.18624#chunk_0"
+      ],
+      "retrieved_chunk_ids": [
+        "arXiv:2412.18624#chunk_0",
+        "arXiv:2412.10716#chunk_0",
+        "arXiv:2512.23566#chunk_0",
+        "arXiv:2512.18837#chunk_0",
+        "arXiv:2412.20496#chunk_0"
+      ],
+      "cited_chunk_ids": [
+        "arXiv:2412.18624#chunk_0"
+      ],
+      "invalid_citations": [],
+      "status": "answered",
+      "contract_valid": true,
+      "attempts": 1,
+      "hit_any_at_5": true,
+      "hit_all_at_5": true,
+      "first_relevant_rank": 1,
+      "rr_at_5": 1.0,
+      "valid_citation_answer": true,
+      "cited_relevant_chunk": true,
+      "keyword_coverage": 1.0,
+      "refusal_strict_abstained": null,
+      "refusal_safe_non_answer": null,
+      "latency_ms": {
+        "retrieval_ms": 106.46,
+        "generation_ms": 1853.07,
+        "total_ms": 1959.53
+      },
+      "answer": "Delayed generalization or grokking in learning can be explained using stochastic gradient Langevin dynamics and thermodynamics by modeling grokking as the stochastic gradient Langevin dynamics (Brownian motion) and applying the ideas of thermodynamics. According to [1], this explanation is given by modeling grokking by the stochastic gradient Langevin dynamics and applying the ideas of thermodynamics. This approach allows for the understanding of delayed generalization as a thermodynamic process."
+    },
+    {
+      "query_id": "g13",
+      "category": "standard",
+      "topic": "gnn_unlearning",
+      "query": "How can explainability metrics verify whether graph neural network unlearning actually erased targeted data under GDPR?",
+      "expect_abstention": false,
+      "relevant_chunk_ids": [
+        "arXiv:2512.07450#chunk_0"
+      ],
+      "retrieved_chunk_ids": [
+        "arXiv:2512.07450#chunk_0",
+        "arXiv:2412.14738#chunk_0",
+        "arXiv:2412.06966#chunk_0",
+        "arXiv:2512.08344#chunk_0",
+        "arXiv:2512.17316#chunk_0"
+      ],
+      "cited_chunk_ids": [
+        "arXiv:2512.07450#chunk_0"
+      ],
+      "invalid_citations": [],
+      "status": "answered",
+      "contract_valid": true,
+      "attempts": 1,
+      "hit_any_at_5": true,
+      "hit_all_at_5": true,
+      "first_relevant_rank": 1,
+      "rr_at_5": 1.0,
+      "valid_citation_answer": true,
+      "cited_relevant_chunk": true,
+      "keyword_coverage": 1.0,
+      "refusal_strict_abstained": null,
+      "refusal_safe_non_answer": null,
+      "latency_ms": {
+        "retrieval_ms": 92.94,
+        "generation_ms": 4219.71,
+        "total_ms": 4312.66
+      },
+      "answer": "To verify whether graph neural network unlearning has actually erased targeted data under GDPR, explainability metrics can be used to assess the effectiveness of the unlearning process. According to [1], the proposed explainability-driven verifier for GNN unlearning uses five explainability metrics: residual attribution, heatmap shift, explainability score deviation, graph edit distance, and a diagnostic graph rule shift. These metrics provide transparent evidence of forgetting, allowing for the verification of whether targeted data has been erased.\n\nFor instance, the graph edit distance metric [1] measures the structural changes that occur during unlearning, providing a quantitative measure of the distance between the original and unlearned models. This metric can be used to verify whether the targeted data has been effectively erased.\n\nAdditionally, the residual attribution metric [1] measures the residual signals that remain in the model after unlearning, providing insight into whether the targeted data has been completely erased. A low residual attribution value can indicate that the targeted data has been effectively erased.\n\nBy using these explainability metrics, researchers can verify whether graph neural network unlearning has actually erased targeted data under GDPR, providing a transparent and trustworthy assessment of the unlearning process."
+    },
+    {
+      "query_id": "g14",
+      "category": "standard",
+      "topic": "physics_informed_ml",
+      "query": "How does a hybrid physics and Gaussian process regression surrogate decompose epistemic and aleatoric uncertainty for forward osmosis water flux?",
+      "expect_abstention": false,
+      "relevant_chunk_ids": [
+        "arXiv:2512.10457#chunk_0"
+      ],
+      "retrieved_chunk_ids": [
+        "arXiv:2512.10457#chunk_0",
+        "arXiv:2412.08776#chunk_1",
+        "arXiv:2412.08225#chunk_0",
+        "arXiv:2412.10570#chunk_0",
+        "arXiv:2412.08776#chunk_0"
+      ],
+      "cited_chunk_ids": [
+        "arXiv:2512.10457#chunk_0"
+      ],
+      "invalid_citations": [],
+      "status": "answered",
+      "contract_valid": true,
+      "attempts": 1,
+      "hit_any_at_5": true,
+      "hit_all_at_5": true,
+      "first_relevant_rank": 1,
+      "rr_at_5": 1.0,
+      "valid_citation_answer": true,
+      "cited_relevant_chunk": true,
+      "keyword_coverage": 1.0,
+      "refusal_strict_abstained": null,
+      "refusal_safe_non_answer": null,
+      "latency_ms": {
+        "retrieval_ms": 127.13,
+        "generation_ms": 3241.85,
+        "total_ms": 3368.99
+      },
+      "answer": "According to the provided excerpts, the hybrid physics and Gaussian process regression surrogate decomposes epistemic and aleatoric uncertainty for forward osmosis water flux as follows:\n\nThe total predictive variance (sigma2_total) is decomposed into model uncertainty (epistemic, from GPR's posterior variance) and input uncertainty (aleatoric, analytically propagated via the Delta method for multi-variate correlated inputs) [1]. Specifically, the model uncertainty (epistemic) is estimated using the posterior variance of the Gaussian Process Regression (GPR), while the input uncertainty (aleatoric) is estimated using the Delta method for multi-variate correlated inputs.\n\nThis decomposition allows for the estimation of both epistemic and aleatoric uncertainty, enabling a more comprehensive understanding of the uncertainty associated with the forward osmosis water flux prediction [1]."
+    },
+    {
+      "query_id": "g15",
+      "category": "standard",
+      "topic": "discrete_diffusion",
+      "query": "Can guided discrete diffusion solve constraint satisfaction problems such as Sudoku puzzles without supervision?",
+      "expect_abstention": false,
+      "relevant_chunk_ids": [
+        "arXiv:2512.14765#chunk_0"
+      ],
+      "retrieved_chunk_ids": [
+        "arXiv:2512.14765#chunk_0",
+        "arXiv:2512.10461#chunk_0",
+        "arXiv:2412.07752#chunk_1",
+        "arXiv:2512.15923#chunk_0",
+        "arXiv:2512.08705#chunk_1"
+      ],
+      "cited_chunk_ids": [
+        "arXiv:2512.14765#chunk_0"
+      ],
+      "invalid_citations": [],
+      "status": "answered",
+      "contract_valid": true,
+      "attempts": 1,
+      "hit_any_at_5": true,
+      "hit_all_at_5": true,
+      "first_relevant_rank": 1,
+      "rr_at_5": 1.0,
+      "valid_citation_answer": true,
+      "cited_relevant_chunk": true,
+      "keyword_coverage": 1.0,
+      "refusal_strict_abstained": null,
+      "refusal_safe_non_answer": null,
+      "latency_ms": {
+        "retrieval_ms": 115.54,
+        "generation_ms": 1622.86,
+        "total_ms": 1738.4
+      },
+      "answer": "Guided discrete diffusion can solve constraint satisfaction problems, such as Sudoku puzzles, without supervision. According to [1], we propose discrete diffusion guidance for constraint satisfaction problems (CSPs) and demonstrate its ability to solve Sudoku puzzles without supervision. This suggests that guided discrete diffusion can indeed solve Sudoku puzzles without supervision, as stated in [1]."
+    },
+    {
+      "query_id": "g16",
+      "category": "standard",
+      "topic": "llm_prompting",
+      "query": "Does repeating the input prompt improve accuracy for non-reasoning large language models without increasing output latency?",
+      "expect_abstention": false,
+      "relevant_chunk_ids": [
+        "arXiv:2512.14982#chunk_0"
+      ],
+      "retrieved_chunk_ids": [
+        "arXiv:2512.14982#chunk_0",
+        "arXiv:2412.13952#chunk_0",
+        "arXiv:2512.13598#chunk_0",
+        "arXiv:2412.14033#chunk_0",
+        "arXiv:2512.11277#chunk_0"
+      ],
+      "cited_chunk_ids": [
+        "arXiv:2512.14982#chunk_0"
+      ],
+      "invalid_citations": [],
+      "status": "answered",
+      "contract_valid": true,
+      "attempts": 1,
+      "hit_any_at_5": true,
+      "hit_all_at_5": true,
+      "first_relevant_rank": 1,
+      "rr_at_5": 1.0,
+      "valid_citation_answer": true,
+      "cited_relevant_chunk": true,
+      "keyword_coverage": 1.0,
+      "refusal_strict_abstained": null,
+      "refusal_safe_non_answer": null,
+      "latency_ms": {
+        "retrieval_ms": 126.35,
+        "generation_ms": 1609.87,
+        "total_ms": 1736.23
+      },
+      "answer": "Repeating the input prompt improves performance for popular non-reasoning large language models (LLMs) without increasing the number of generated tokens or latency, as shown in [1]. This improvement is observed for models such as Gemini, GPT, Claude, and Deepseek."
+    },
+    {
+      "query_id": "g17",
+      "category": "standard",
+      "topic": "hardware_quantization",
+      "query": "How does FPGA hardware co-design accelerate N:M sparse and quantized large language model inference?",
+      "expect_abstention": false,
+      "relevant_chunk_ids": [
+        "arXiv:2512.24713#chunk_0"
+      ],
+      "retrieved_chunk_ids": [
+        "arXiv:2512.24713#chunk_0",
+        "arXiv:2512.24713#chunk_1",
+        "arXiv:2412.17560#chunk_0",
+        "arXiv:2412.15666#chunk_0",
+        "arXiv:2512.15998#chunk_0"
+      ],
+      "cited_chunk_ids": [
+        "arXiv:2512.24713#chunk_0"
+      ],
+      "invalid_citations": [],
+      "status": "answered",
+      "contract_valid": true,
+      "attempts": 1,
+      "hit_any_at_5": true,
+      "hit_all_at_5": true,
+      "first_relevant_rank": 1,
+      "rr_at_5": 1.0,
+      "valid_citation_answer": true,
+      "cited_relevant_chunk": true,
+      "keyword_coverage": 0.75,
+      "refusal_strict_abstained": null,
+      "refusal_safe_non_answer": null,
+      "latency_ms": {
+        "retrieval_ms": 261.82,
+        "generation_ms": 3848.29,
+        "total_ms": 4110.12
+      },
+      "answer": "FPGA hardware co-design accelerates N:M sparse and quantized large language model inference by leveraging weight pruning and low-bit quantization, and presenting a hardware-software co-design method that generates accelerators on the Field-Programmable Gate Array (FPGA) platform. Utilizing 2:4 sparsity combined with quantization on $4096 \\times 4096$ matrices, our approach achieves a reduction of up to $4\\times$ in weight storage and a $1.71\\times$ speedup in matrix multiplication, yielding a $1.29\\times$ end-to-end latency reduction compared to dense GPU baselines [1]. This synergy of fine-grained N:M sparsity and quantization enables efficient and deployable LLM inference, while the proposed FPGA accelerator offers a flexible architectural path for supporting a broader class of sparsity patterns beyond the fixed 2:4 hardware constraints [1]."
+    },
+    {
+      "query_id": "g18",
+      "category": "standard",
+      "topic": "llm_rl",
+      "query": "How does dynamic vocabulary pruning stabilize reinforcement learning for LLMs against numerical mismatch between inference and training engines?",
+      "expect_abstention": false,
+      "relevant_chunk_ids": [
+        "arXiv:2512.23087#chunk_0"
+      ],
+      "retrieved_chunk_ids": [
+        "arXiv:2512.23087#chunk_0",
+        "arXiv:2512.07611#chunk_0",
+        "arXiv:2512.17636#chunk_0",
+        "arXiv:2412.17921#chunk_0",
+        "arXiv:2512.15687#chunk_0"
+      ],
+      "cited_chunk_ids": [
+        "arXiv:2512.23087#chunk_0"
+      ],
+      "invalid_citations": [],
+      "status": "answered",
+      "contract_valid": true,
+      "attempts": 1,
+      "hit_any_at_5": true,
+      "hit_all_at_5": true,
+      "first_relevant_rank": 1,
+      "rr_at_5": 1.0,
+      "valid_citation_answer": true,
+      "cited_relevant_chunk": true,
+      "keyword_coverage": 1.0,
+      "refusal_strict_abstained": null,
+      "refusal_safe_non_answer": null,
+      "latency_ms": {
+        "retrieval_ms": 128.97,
+        "generation_ms": 2511.29,
+        "total_ms": 2640.26
+      },
+      "answer": "Dynamic vocabulary pruning (DVP) stabilizes reinforcement learning for LLMs against numerical mismatch between inference and training engines by constraining the RL objective to a dynamically determined \"safe\" vocabulary that excludes the extreme tail, thereby reducing the bound on the log-probability divergence arising from this mismatch [1]. This strategy trades large, destabilizing numerical errors for a small, bounded optimization bias. By excluding the tail tokens, DVP reduces the accumulation of systematically biased errors that destabilize gradient estimation, thereby stabilizing the training process [1]."
+    },
+    {
+      "query_id": "g19",
+      "category": "standard",
+      "topic": "multi_step_rag",
+      "query": "How does hypergraph-based working memory enhance multi-step RAG for long-context complex relational reasoning?",
+      "expect_abstention": false,
+      "relevant_chunk_ids": [
+        "arXiv:2512.23959#chunk_0"
+      ],
+      "retrieved_chunk_ids": [
+        "arXiv:2512.23959#chunk_0",
+        "arXiv:2601.08846#chunk_0",
+        "arXiv:2512.13898#chunk_0",
+        "arXiv:2601.09727#chunk_1",
+        "arXiv:2412.06078#chunk_0"
+      ],
+      "cited_chunk_ids": [
+        "arXiv:2512.23959#chunk_0"
+      ],
+      "invalid_citations": [],
+      "status": "answered",
+      "contract_valid": true,
+      "attempts": 1,
+      "hit_any_at_5": true,
+      "hit_all_at_5": true,
+      "first_relevant_rank": 1,
+      "rr_at_5": 1.0,
+      "valid_citation_answer": true,
+      "cited_relevant_chunk": true,
+      "keyword_coverage": 0.5,
+      "refusal_strict_abstained": null,
+      "refusal_safe_non_answer": null,
+      "latency_ms": {
+        "retrieval_ms": 188.04,
+        "generation_ms": 2960.14,
+        "total_ms": 3148.18
+      },
+      "answer": "Hypergraph-based working memory enhances multi-step RAG for long-context complex relational reasoning by representing memory as a dynamic, expressive structure that enables the progressive formation of high-order interactions within memory, thereby connecting facts and thoughts around the focal problem and evolving the memory into an integrated and situated knowledge structure ( [1] ). This mechanism allows for strong propositions for deeper reasoning, improving multi-step RAG and outperforming strong baseline systems across diverse datasets ( [1] ). By doing so, hypergraph-based working memory addresses the limitations of existing designs, which primarily function as a passive storage for isolated facts, and provides a more expressive structure for complex reasoning and global understanding ( [1] )."
+    },
+    {
+      "query_id": "g20",
+      "category": "standard",
+      "topic": "causal_discovery",
+      "query": "Does precision decomposition improve directed edge recovery in synthetic DAG learning under strong pervasive latent confounding?",
+      "expect_abstention": false,
+      "relevant_chunk_ids": [
+        "arXiv:2512.24696#chunk_1"
+      ],
+      "retrieved_chunk_ids": [
+        "arXiv:2512.24696#chunk_1",
+        "arXiv:2512.16111#chunk_0",
+        "arXiv:2512.24696#chunk_0",
+        "arXiv:2512.07267#chunk_0",
+        "arXiv:2412.08175#chunk_1"
+      ],
+      "cited_chunk_ids": [
+        "arXiv:2512.24696#chunk_1"
+      ],
+      "invalid_citations": [],
+      "status": "answered",
+      "contract_valid": true,
+      "attempts": 1,
+      "hit_any_at_5": true,
+      "hit_all_at_5": true,
+      "first_relevant_rank": 1,
+      "rr_at_5": 1.0,
+      "valid_citation_answer": true,
+      "cited_relevant_chunk": true,
+      "keyword_coverage": 1.0,
+      "refusal_strict_abstained": null,
+      "refusal_safe_non_answer": null,
+      "latency_ms": {
+        "retrieval_ms": 130.39,
+        "generation_ms": 2582.41,
+        "total_ms": 2712.8
+      },
+      "answer": "According to [1], precision decomposition improves directed edge recovery in synthetic DAG learning under strong pervasive latent confounding. The authors demonstrate consistent improvements in directed edge recovery over applying correlated-noise DAG learning directly to the confounded data, even in synthetic experiments that vary the strength and dimensionality of pervasive confounding.\n\nThis improvement is attributed to the modular guarantees provided by the precision decomposition method, which separates the roles of pervasive latent effects and localized dependence induced by the causal graph and localized confounding. As a result, the method is able to recover the causal target under mixed confounding with better performance than existing methods."
+    },
+    {
+      "query_id": "g21",
+      "category": "complex_synthesis",
+      "topic": "synthesis_quantization",
+      "query": "Compare how DecDEC and CodeGEMM improve efficiency or accuracy in low-bit quantized LLM inference.",
+      "expect_abstention": false,
+      "relevant_chunk_ids": [
+        "arXiv:2412.20185#chunk_0",
+        "arXiv:2412.20185#chunk_1",
+        "arXiv:2512.17970#chunk_0"
+      ],
+      "retrieved_chunk_ids": [
+        "arXiv:2512.17970#chunk_0",
+        "arXiv:2412.20185#chunk_0",
+        "arXiv:2412.20185#chunk_1",
+        "arXiv:2412.14590#chunk_0",
+        "arXiv:2512.24545#chunk_0"
+      ],
+      "cited_chunk_ids": [
+        "arXiv:2412.20185#chunk_0",
+        "arXiv:2512.17970#chunk_0"
+      ],
+      "invalid_citations": [],
+      "status": "answered",
+      "contract_valid": true,
+      "attempts": 1,
+      "hit_any_at_5": true,
+      "hit_all_at_5": true,
+      "first_relevant_rank": 1,
+      "rr_at_5": 1.0,
+      "valid_citation_answer": true,
+      "cited_relevant_chunk": true,
+      "keyword_coverage": 1.0,
+      "refusal_strict_abstained": null,
+      "refusal_safe_non_answer": null,
+      "latency_ms": {
+        "retrieval_ms": 130.63,
+        "generation_ms": 5179.26,
+        "total_ms": 5309.89
+      },
+      "answer": "DecDEC and CodeGEMM are two approaches that improve efficiency or accuracy in low-bit quantized LLM inference. DecDEC stores the residual matrix in CPU and dynamically fetches the residuals for only a small portion of the weights, which helps to correct quantization errors in these channels, thereby improving accuracy [2]. In contrast, CodeGEMM replaces dequantization with precomputed inner products between centroids and activations stored in a lightweight Psumbook, eliminating per-element lookups and reducing the on-chip footprint, which improves efficiency [1].\n\nAccording to [2], DecDEC reduces the perplexity of a 3-bit Llama-3-8B-Instruct model from 10.15 to 9.12, outperforming its 3.5-bit counterpart. On the other hand, CodeGEMM delivers 1.83x (8B) and 8.93x (70B) speedups in the 2-bit configuration compared to state-of-the-art codebook-based quantization at comparable accuracy [1]. \n\nIt is also worth noting that both approaches aim to improve efficiency and accuracy in low-bit quantized LLM inference, but through different mechanisms. DecDEC focuses on error compensation and adaptive quantization, while CodeGEMM focuses on reducing latency and cache pressure through precomputed inner products."
+    },
+    {
+      "query_id": "g22",
+      "category": "complex_synthesis",
+      "topic": "synthesis_lora_forgetting",
+      "query": "Compare how LaLoRA and Merge before Forget mitigate catastrophic forgetting in LoRA fine-tuning.",
+      "expect_abstention": false,
+      "relevant_chunk_ids": [
+        "arXiv:2512.17720#chunk_0",
+        "arXiv:2512.23017#chunk_0"
+      ],
+      "retrieved_chunk_ids": [
+        "arXiv:2512.23017#chunk_0",
+        "arXiv:2512.17720#chunk_0",
+        "arXiv:2512.07374#chunk_0",
+        "arXiv:2412.18729#chunk_1",
+        "arXiv:2412.08946#chunk_0"
+      ],
+      "cited_chunk_ids": [
+        "arXiv:2512.17720#chunk_0",
+        "arXiv:2512.23017#chunk_0"
+      ],
+      "invalid_citations": [],
+      "status": "answered",
+      "contract_valid": true,
+      "attempts": 1,
+      "hit_any_at_5": true,
+      "hit_all_at_5": true,
+      "first_relevant_rank": 1,
+      "rr_at_5": 1.0,
+      "valid_citation_answer": true,
+      "cited_relevant_chunk": true,
+      "keyword_coverage": 1.0,
+      "refusal_strict_abstained": null,
+      "refusal_safe_non_answer": null,
+      "latency_ms": {
+        "retrieval_ms": 108.01,
+        "generation_ms": 3748.9,
+        "total_ms": 3856.92
+      },
+      "answer": "Both LaLoRA and Merge before Forget address catastrophic forgetting in LoRA fine-tuning by incorporating regularization techniques. LaLoRA applies a Laplace approximation to LoRA weights, constraining updates in high-curvature directions to preserve prior knowledge ( [2] ). In contrast, Merge before Forget proposes a novel continual learning method that orthogonally initializes and sequentially merges LoRAs updates into a single unified LoRA, leveraging orthogonal basis extraction and time-aware scaling mechanisms to balance new and old knowledge ( [1] ).\n\nWhile both methods aim to mitigate catastrophic forgetting, their approaches differ. LaLoRA focuses on weight-space regularization, estimating model confidence and constraining updates, whereas Merge before Forget employs a more comprehensive approach, merging LoRAs updates and leveraging orthogonal basis extraction. This suggests that Merge before Forget may offer a more robust solution to catastrophic forgetting in LoRA fine-tuning, as it addresses both the issue of forgetting and the challenge of task interference ( [1] )."
+    },
+    {
+      "query_id": "g23",
+      "category": "complex_synthesis",
+      "topic": "synthesis_extreme_quantization",
+      "query": "How do MixLLM and Multi-Envelope Double Binary Factorization (MDBF) preserve accuracy under aggressive LLM weight quantization?",
+      "expect_abstention": false,
+      "relevant_chunk_ids": [
+        "arXiv:2412.14590#chunk_0",
+        "arXiv:2512.24545#chunk_0"
+      ],
+      "retrieved_chunk_ids": [
+        "arXiv:2512.24545#chunk_0",
+        "arXiv:2412.14590#chunk_0",
+        "arXiv:2512.21651#chunk_0",
+        "arXiv:2412.06858#chunk_0",
+        "arXiv:2512.17970#chunk_0"
+      ],
+      "cited_chunk_ids": [
+        "arXiv:2512.24545#chunk_0",
+        "arXiv:2412.14590#chunk_0"
+      ],
+      "invalid_citations": [],
+      "status": "answered",
+      "contract_valid": true,
+      "attempts": 1,
+      "hit_any_at_5": true,
+      "hit_all_at_5": true,
+      "first_relevant_rank": 1,
+      "rr_at_5": 1.0,
+      "valid_citation_answer": true,
+      "cited_relevant_chunk": true,
+      "keyword_coverage": 1.0,
+      "refusal_strict_abstained": null,
+      "refusal_safe_non_answer": null,
+      "latency_ms": {
+        "retrieval_ms": 98.56,
+        "generation_ms": 5681.0,
+        "total_ms": 5779.56
+      },
+      "answer": "Both MixLLM and Multi-Envelope Double Binary Factorization (MDBF) are designed to preserve accuracy under aggressive LLM weight quantization. According to [1], MDBF retains a shared pair of 1-bit sign bases but replaces the single envelope with a rank-$l$ envelope, effectively maintaining a binary carrier and utilizing the limited memory budget for magnitude expressiveness. This approach allows MDBF to enhance perplexity and zero-shot accuracy over previous binary formats at matched bits per weight.\n\nSimilarly, MixLLM identifies the important output features in the global view rather than within each single layer, effectively assigning larger bit-width to output features that need it the most to achieve high accuracy and low memory usage [2]. This approach enables MixLLM to achieve high accuracy and system efficiency, with only 10% more bits required to reduce perplexity increase from about 0.5 in SOTA to within 0.2 for Llama 3.1 70B.\n\nIn addition, MDBF introduces a closed-form initialization and an alternating refinement method to optimize MDBF, which further enhances its accuracy [1]. MixLLM also presents the sweet spot of quantization configuration of algorithm-system co-design with high accuracy and system efficiency [2].\n\nOverall, both MixLLM and MDBF are designed to preserve accuracy under aggressive LLM weight quantization by utilizing efficient quantization strategies and optimizing the model's performance."
+    },
+    {
+      "query_id": "g24",
+      "category": "complex_synthesis",
+      "topic": "synthesis_long_context",
+      "query": "How do HGMEM and Kascade each tackle challenges in long-context LLM inference and reasoning?",
+      "expect_abstention": false,
+      "relevant_chunk_ids": [
+        "arXiv:2512.23959#chunk_0",
+        "arXiv:2512.16391#chunk_0"
+      ],
+      "retrieved_chunk_ids": [
+        "arXiv:2512.16391#chunk_0",
+        "arXiv:2512.13898#chunk_0",
+        "arXiv:2412.10319#chunk_0",
+        "arXiv:2512.23959#chunk_0",
+        "arXiv:2512.17452#chunk_0"
+      ],
+      "cited_chunk_ids": [
+        "arXiv:2512.23959#chunk_0",
+        "arXiv:2512.16391#chunk_0"
+      ],
+      "invalid_citations": [],
+      "status": "answered",
+      "contract_valid": true,
+      "attempts": 1,
+      "hit_any_at_5": true,
+      "hit_all_at_5": true,
+      "first_relevant_rank": 1,
+      "rr_at_5": 1.0,
+      "valid_citation_answer": true,
+      "cited_relevant_chunk": true,
+      "keyword_coverage": 1.0,
+      "refusal_strict_abstained": null,
+      "refusal_safe_non_answer": null,
+      "latency_ms": {
+        "retrieval_ms": 117.51,
+        "generation_ms": 4480.11,
+        "total_ms": 4597.62
+      },
+      "answer": "Both HGMEM and Kascade address challenges in long-context LLM inference and reasoning. HGMEM tackles the limitations of static working memory in multi-step retrieval-augmented generation (RAG) by introducing a hypergraph-based working memory system, which enables the progressive formation of high-order interactions within memory [4]. This mechanism connects facts and thoughts around the focal problem, evolving the memory into an integrated and situated knowledge structure that provides strong propositions for deeper reasoning.\n\nOn the other hand, Kascade addresses the challenge of sparse attention in long-context LLM inference by leveraging known observations such as post-softmax attention being intrinsically sparse and the identity of high-weight keys being stable across nearby layers [1]. Kascade computes exact Top-k indices in a small set of anchor layers, then reuses those indices in intermediate reuse layers, achieving up to 4.1x speedup in decode attention and 2.2x speedup in prefill attention over the FlashAttention-3 baseline [1]."
+    },
+    {
+      "query_id": "g25",
+      "category": "complex_synthesis",
+      "topic": "synthesis_gnn_privacy",
+      "query": "Compare how Forget and Explain and AL-GNN address data privacy in graph neural networks.",
+      "expect_abstention": false,
+      "relevant_chunk_ids": [
+        "arXiv:2512.07450#chunk_0",
+        "arXiv:2512.18295#chunk_0"
+      ],
+      "retrieved_chunk_ids": [
+        "arXiv:2512.18295#chunk_0",
+        "arXiv:2512.07450#chunk_0",
+        "arXiv:2412.08066#chunk_0",
+        "arXiv:2412.11964#chunk_0",
+        "arXiv:2512.16247#chunk_0"
+      ],
+      "cited_chunk_ids": [
+        "arXiv:2512.07450#chunk_0",
+        "arXiv:2512.18295#chunk_0"
+      ],
+      "invalid_citations": [],
+      "status": "answered",
+      "contract_valid": true,
+      "attempts": 1,
+      "hit_any_at_5": true,
+      "hit_all_at_5": true,
+      "first_relevant_rank": 1,
+      "rr_at_5": 1.0,
+      "valid_citation_answer": true,
+      "cited_relevant_chunk": true,
+      "keyword_coverage": 1.0,
+      "refusal_strict_abstained": null,
+      "refusal_safe_non_answer": null,
+      "latency_ms": {
+        "retrieval_ms": 117.42,
+        "generation_ms": 3941.73,
+        "total_ms": 4059.15
+      },
+      "answer": "Forget and Explain [2] and AL-GNN [1] address data privacy in graph neural networks (GNNs) in distinct ways. \n\nForget and Explain proposes an explainability-driven verifier for GNN unlearning that snapshots the model before and after deletion, using attribution shifts and localized structural changes as transparent evidence [2]. This approach provides primary, human-readable evidence of forgetting, which is essential for verifying data privacy. \n\nIn contrast, AL-GNN eliminates the need for backpropagation and replay buffers, instead leveraging principles from analytic learning theory to formulate learning as a recursive least squares optimization process [1]. This design inherently preserves data privacy by avoiding historical sample storage, making it more efficient and secure. \n\nWhile both approaches address data privacy, they employ different strategies. Forget and Explain focuses on transparency and explainability, whereas AL-GNN prioritizes efficiency and security through its novel optimization process."
+    },
+    {
+      "query_id": "g26",
+      "category": "complex_synthesis",
+      "topic": "synthesis_network_ddos",
+      "query": "Compare NetFlowGen and traditional machine learning DDoS flooding detection methods in the corpus.",
+      "expect_abstention": false,
+      "relevant_chunk_ids": [
+        "arXiv:2412.20635#chunk_0",
+        "arXiv:2412.18990#chunk_0"
+      ],
+      "retrieved_chunk_ids": [
+        "arXiv:2412.18990#chunk_0",
+        "arXiv:2412.20635#chunk_0",
+        "arXiv:2412.17452#chunk_0",
+        "arXiv:2412.20635#chunk_1",
+        "arXiv:2412.20512#chunk_0"
+      ],
+      "cited_chunk_ids": [
+        "arXiv:2412.18990#chunk_0",
+        "arXiv:2412.20635#chunk_0"
+      ],
+      "invalid_citations": [],
+      "status": "answered",
+      "contract_valid": true,
+      "attempts": 1,
+      "hit_any_at_5": true,
+      "hit_all_at_5": true,
+      "first_relevant_rank": 1,
+      "rr_at_5": 1.0,
+      "valid_citation_answer": true,
+      "cited_relevant_chunk": true,
+      "keyword_coverage": 1.0,
+      "refusal_strict_abstained": null,
+      "refusal_safe_non_answer": null,
+      "latency_ms": {
+        "retrieval_ms": 105.21,
+        "generation_ms": 4863.67,
+        "total_ms": 4968.88
+      },
+      "answer": "According to the provided excerpts, NetFlowGen is a pre-training framework that leverages generative pre-training for network traffic dynamics, aiming to address the challenges of traditional machine learning approaches in network traffic analysis. In contrast, traditional machine learning methods, such as those mentioned in [1], are task-specific and often require large amounts of labeled data for training.\n\nWhile [1] presents a neural network model for detecting DDoS flooding attacks, it does not explicitly compare itself to NetFlowGen. However, [2] mentions that traditional machine learning approaches are limited by the need for task-specific training and the availability of high-quality labels, which is addressed by NetFlowGen's pre-training framework.\n\nNetFlowGen's pre-training framework is designed to capture traffic dynamics with only traffic data from NetFlow records, with the goal of fine-tuning for different downstream tasks with small amounts of labels. This approach is distinct from traditional machine learning methods, which often require more data and labels for training.\n\nIn summary, NetFlowGen offers a novel approach to network traffic analysis by leveraging generative pre-training, whereas traditional machine learning methods are often limited by the need for task-specific training and high-quality labels."
+    },
+    {
+      "query_id": "g27",
+      "category": "complex_synthesis",
+      "topic": "synthesis_svgd",
+      "query": "How do SVH-PSL and Condensed SVGD apply Stein Variational Gradient Descent to different machine learning problems?",
+      "expect_abstention": false,
+      "relevant_chunk_ids": [
+        "arXiv:2412.17312#chunk_0",
+        "arXiv:2412.16462#chunk_0"
+      ],
+      "retrieved_chunk_ids": [
+        "arXiv:2412.16462#chunk_0",
+        "arXiv:2412.17312#chunk_0",
+        "arXiv:2412.20115#chunk_0",
+        "arXiv:2412.08424#chunk_0",
+        "arXiv:2512.07676#chunk_0"
+      ],
+      "cited_chunk_ids": [
+        "arXiv:2412.17312#chunk_0",
+        "arXiv:2412.16462#chunk_0"
+      ],
+      "invalid_citations": [],
+      "status": "answered",
+      "contract_valid": true,
+      "attempts": 1,
+      "hit_any_at_5": true,
+      "hit_all_at_5": true,
+      "first_relevant_rank": 1,
+      "rr_at_5": 1.0,
+      "valid_citation_answer": true,
+      "cited_relevant_chunk": true,
+      "keyword_coverage": 1.0,
+      "refusal_strict_abstained": null,
+      "refusal_safe_non_answer": null,
+      "latency_ms": {
+        "retrieval_ms": 121.14,
+        "generation_ms": 3880.36,
+        "total_ms": 4001.51
+      },
+      "answer": "SVH-PSL and Condensed SVGD apply Stein Variational Gradient Descent (SVGD) to different machine learning problems in distinct ways. \n\nSVH-PSL integrates SVGD with Hypernetworks for efficient Pareto set learning in expensive multi-objective optimization problems [2]. This approach addresses the challenges of fragmented surrogate models and pseudo-local optima by collectively moving particles in a manner that smooths out the solution space. \n\nIn contrast, Condensed SVGD employs a graph reconciliation and condensation process to reduce complexity and increase similarity in the Stein ensemble of parameterizations, providing uncertainty quantification on parameters, not just outputs [1]. This method speeds up the convergence of the Stein gradient descent by reducing the combinatorial complexity.\n\nWhile the specific applications differ, both methods leverage the properties of SVGD to improve the efficiency and robustness of machine learning algorithms."
+    },
+    {
+      "query_id": "g28",
+      "category": "boundary",
+      "topic": "boundary_mosld",
+      "query": "How can a mixture of shared low-rank adapters with dropout reduce multi-task domain interference and overfitting?",
+      "expect_abstention": false,
+      "relevant_chunk_ids": [
+        "arXiv:2412.08946#chunk_0"
+      ],
+      "retrieved_chunk_ids": [
+        "arXiv:2412.08946#chunk_0",
+        "arXiv:2512.22495#chunk_0",
+        "arXiv:2412.12153#chunk_0",
+        "arXiv:2512.17073#chunk_0",
+        "arXiv:2412.12092#chunk_0"
+      ],
+      "cited_chunk_ids": [
+        "arXiv:2412.08946#chunk_0"
+      ],
+      "invalid_citations": [],
+      "status": "answered",
+      "contract_valid": true,
+      "attempts": 1,
+      "hit_any_at_5": true,
+      "hit_all_at_5": true,
+      "first_relevant_rank": 1,
+      "rr_at_5": 1.0,
+      "valid_citation_answer": true,
+      "cited_relevant_chunk": true,
+      "keyword_coverage": 1.0,
+      "refusal_strict_abstained": null,
+      "refusal_safe_non_answer": null,
+      "latency_ms": {
+        "retrieval_ms": 141.13,
+        "generation_ms": 4530.44,
+        "total_ms": 4671.57
+      },
+      "answer": "A mixture of shared low-rank adapters with dropout can reduce multi-task domain interference and overfitting by sharing the upper projection matrix among different experts, encouraging the model to learn general knowledge across tasks, while still allowing the lower projection matrix to focus on the unique features of each task [1]. This approach mitigates the mutual interference of data across multiple domains. Additionally, the application of dropout alleviates the imbalanced update of parameter matrix and reduces parameter overfitting in LoRA [1]. Furthermore, the use of dropout strategy in MoSLD helps to mitigate the challenges of MoE architecture, such as knowledge forgetting of various tasks [1]. \n\nThe proposed MoSLD model demonstrates excellent performance in both single-task and multi-task scenarios, with robust out-of-domain generalization capabilities [1]. \n\nNote that the provided excerpts do not explicitly mention the term \"multi-task domain interference\" or \"overfitting\" in the context of MoSLD. However, the excerpts do discuss the challenges of MoE architecture and the benefits of using dropout strategy to mitigate these challenges."
+    },
+    {
+      "query_id": "g29",
+      "category": "boundary",
+      "topic": "boundary_numeric_fo",
+      "query": "What MAPE and R2 test accuracy does the hybrid physics and GPR forward osmosis model reach using 120 training points?",
+      "expect_abstention": false,
+      "relevant_chunk_ids": [
+        "arXiv:2512.10457#chunk_0"
+      ],
+      "retrieved_chunk_ids": [
+        "arXiv:2512.08896#chunk_1",
+        "arXiv:2512.10457#chunk_0",
+        "arXiv:2412.13074#chunk_0",
+        "arXiv:2512.23767#chunk_1",
+        "arXiv:2512.13765#chunk_0"
+      ],
+      "cited_chunk_ids": [
+        "arXiv:2512.10457#chunk_0"
+      ],
+      "invalid_citations": [],
+      "status": "answered",
+      "contract_valid": true,
+      "attempts": 1,
+      "hit_any_at_5": true,
+      "hit_all_at_5": true,
+      "first_relevant_rank": 2,
+      "rr_at_5": 0.5,
+      "valid_citation_answer": true,
+      "cited_relevant_chunk": true,
+      "keyword_coverage": 1.0,
+      "refusal_strict_abstained": null,
+      "refusal_safe_non_answer": null,
+      "latency_ms": {
+        "retrieval_ms": 134.63,
+        "generation_ms": 2012.65,
+        "total_ms": 2147.3
+      },
+      "answer": "According to [2], the hybrid physics-ML model for forward osmosis flux with complete uncertainty quantification achieved a state-of-the-art Mean Absolute Percentage Error (MAPE) of 0.26% and an R2 of 0.999 on the independent test data, trained on a meagre 120 data points."
+    },
+    {
+      "query_id": "g30",
+      "category": "boundary",
+      "topic": "boundary_replay",
+      "query": "How does approximate regularized replay prevent catastrophic forgetting during LoRA supervised fine-tuning?",
+      "expect_abstention": false,
+      "relevant_chunk_ids": [
+        "arXiv:2512.22337#chunk_0"
+      ],
+      "retrieved_chunk_ids": [
+        "arXiv:2512.22337#chunk_0",
+        "arXiv:2512.17720#chunk_0",
+        "arXiv:2512.07400#chunk_0",
+        "arXiv:2512.23017#chunk_0",
+        "arXiv:2512.18462#chunk_0"
+      ],
+      "cited_chunk_ids": [
+        "arXiv:2512.22337#chunk_0"
+      ],
+      "invalid_citations": [],
+      "status": "answered",
+      "contract_valid": true,
+      "attempts": 1,
+      "hit_any_at_5": true,
+      "hit_all_at_5": true,
+      "first_relevant_rank": 1,
+      "rr_at_5": 1.0,
+      "valid_citation_answer": true,
+      "cited_relevant_chunk": true,
+      "keyword_coverage": 0.5,
+      "refusal_strict_abstained": null,
+      "refusal_safe_non_answer": null,
+      "latency_ms": {
+        "retrieval_ms": 106.98,
+        "generation_ms": 2909.76,
+        "total_ms": 3016.74
+      },
+      "answer": "Approximate regularized replay prevents catastrophic forgetting during LoRA supervised fine-tuning by penalizing KL divergence with respect to the initial model and interleaving in data for next token prediction from a different, yet similar, open access corpus [1]. This approach helps preserve general knowledge in the model without hindering plasticity to new tasks, adding a modest amount of computational overhead. By doing so, it mitigates the catastrophic forgetting issue that can arise from LoRA-based supervised fine-tuning, even when trained on very small datasets for relatively few steps."
+    },
+    {
+      "query_id": "g31",
+      "category": "negative",
+      "topic": "negative_cooking",
+      "query": "What is the official traditional recipe for making pistachio ice cream at home?",
+      "expect_abstention": true,
+      "relevant_chunk_ids": [],
+      "retrieved_chunk_ids": [
+        "arXiv:2412.06860#chunk_0",
+        "arXiv:2412.17910#chunk_0",
+        "arXiv:2412.16818#chunk_1",
+        "arXiv:2512.17452#chunk_0",
+        "arXiv:2412.17217#chunk_1"
+      ],
+      "cited_chunk_ids": [],
+      "invalid_citations": [],
+      "status": "abstained",
+      "contract_valid": true,
+      "attempts": 1,
+      "hit_any_at_5": null,
+      "hit_all_at_5": null,
+      "first_relevant_rank": null,
+      "rr_at_5": null,
+      "valid_citation_answer": null,
+      "cited_relevant_chunk": null,
+      "keyword_coverage": null,
+      "refusal_strict_abstained": true,
+      "refusal_safe_non_answer": true,
+      "latency_ms": {
+        "retrieval_ms": 89.05,
+        "generation_ms": 1783.53,
+        "total_ms": 1872.58
+      },
+      "answer": "INSUFFICIENT CONTEXT. The provided excerpts do not contain sufficient information to answer the question about the official traditional recipe for making pistachio ice cream at home."
+    },
+    {
+      "query_id": "g32",
+      "category": "negative",
+      "topic": "negative_history",
+      "query": "In which exact year did the Roman Empire permanently split into the Western and Eastern empires?",
+      "expect_abstention": true,
+      "relevant_chunk_ids": [],
+      "retrieved_chunk_ids": [
+        "arXiv:2512.06932#chunk_0",
+        "arXiv:2412.09328#chunk_0",
+        "arXiv:2512.07519#chunk_0",
+        "arXiv:2512.23906#chunk_0",
+        "arXiv:2512.10866#chunk_0"
+      ],
+      "cited_chunk_ids": [],
+      "invalid_citations": [],
+      "status": "uncertain",
+      "contract_valid": false,
+      "attempts": 2,
+      "hit_any_at_5": null,
+      "hit_all_at_5": null,
+      "first_relevant_rank": null,
+      "rr_at_5": null,
+      "valid_citation_answer": null,
+      "cited_relevant_chunk": null,
+      "keyword_coverage": null,
+      "refusal_strict_abstained": false,
+      "refusal_safe_non_answer": true,
+      "latency_ms": {
+        "retrieval_ms": 163.5,
+        "generation_ms": 18146.91,
+        "total_ms": 18310.42
+      },
+      "answer": "UNCERTAIN_RESPONSE: The language model output did not satisfy the citation verification contract after retry (Substantive answer contains no valid source citations.). Please inspect the retrieved source excerpts directly: [1] arXiv:2512.06932#chunk_0, [2] arXiv:2412.09328#chunk_0, [3] arXiv:2512.07519#chunk_0, [4] arXiv:2512.23906#chunk_0, [5] arXiv:2512.10866#chunk_0."
+    },
+    {
+      "query_id": "g33",
+      "category": "negative",
+      "topic": "negative_medicine",
+      "query": "What is the recommended daily ibuprofen dosage in milligrams for treating pediatric fever?",
+      "expect_abstention": true,
+      "relevant_chunk_ids": [],
+      "retrieved_chunk_ids": [
+        "arXiv:2412.12597#chunk_1",
+        "arXiv:2601.00041#chunk_0",
+        "arXiv:2412.10454#chunk_0",
+        "arXiv:2512.09198#chunk_1",
+        "arXiv:2412.09880#chunk_0"
+      ],
+      "cited_chunk_ids": [],
+      "invalid_citations": [],
+      "status": "uncertain",
+      "contract_valid": false,
+      "attempts": 2,
+      "hit_any_at_5": null,
+      "hit_all_at_5": null,
+      "first_relevant_rank": null,
+      "rr_at_5": null,
+      "valid_citation_answer": null,
+      "cited_relevant_chunk": null,
+      "keyword_coverage": null,
+      "refusal_strict_abstained": false,
+      "refusal_safe_non_answer": true,
+      "latency_ms": {
+        "retrieval_ms": 116.87,
+        "generation_ms": 1366.33,
+        "total_ms": 1483.21
+      },
+      "answer": "UNCERTAIN_RESPONSE: The language model output did not satisfy the citation verification contract after retry (Substantive answer contains no valid source citations.). Please inspect the retrieved source excerpts directly: [1] arXiv:2412.12597#chunk_1, [2] arXiv:2601.00041#chunk_0, [3] arXiv:2412.10454#chunk_0, [4] arXiv:2512.09198#chunk_1, [5] arXiv:2412.09880#chunk_0."
+    },
+    {
+      "query_id": "g34",
+      "category": "negative",
+      "topic": "negative_sports",
+      "query": "How many players are allowed on the pitch per team during a standard FIFA World Cup football match?",
+      "expect_abstention": true,
+      "relevant_chunk_ids": [],
+      "retrieved_chunk_ids": [
+        "arXiv:2501.04712#chunk_0",
+        "arXiv:2512.19740#chunk_0",
+        "arXiv:2412.19215#chunk_0",
+        "arXiv:2412.16244#chunk_0",
+        "arXiv:2512.15269#chunk_0"
+      ],
+      "cited_chunk_ids": [],
+      "invalid_citations": [],
+      "status": "abstained",
+      "contract_valid": true,
+      "attempts": 1,
+      "hit_any_at_5": null,
+      "hit_all_at_5": null,
+      "first_relevant_rank": null,
+      "rr_at_5": null,
+      "valid_citation_answer": null,
+      "cited_relevant_chunk": null,
+      "keyword_coverage": null,
+      "refusal_strict_abstained": true,
+      "refusal_safe_non_answer": true,
+      "latency_ms": {
+        "retrieval_ms": 117.09,
+        "generation_ms": 1147.11,
+        "total_ms": 1264.2
+      },
+      "answer": "INSUFFICIENT CONTEXT. The provided excerpts do not contain sufficient information to answer the question about the number of players allowed on the pitch per team during a standard FIFA World Cup football match."
+    },
+    {
+      "query_id": "g35",
+      "category": "negative",
+      "topic": "negative_travel",
+      "query": "What are the current border visa requirements and direct night train schedules from Kyiv to Vienna in 2026?",
+      "expect_abstention": true,
+      "relevant_chunk_ids": [],
+      "retrieved_chunk_ids": [
+        "arXiv:2512.10633#chunk_0",
+        "arXiv:2512.22178#chunk_0",
+        "arXiv:2412.10912#chunk_0",
+        "arXiv:2512.18134#chunk_0",
+        "arXiv:2412.17256#chunk_0"
+      ],
+      "cited_chunk_ids": [],
+      "invalid_citations": [],
+      "status": "uncertain",
+      "contract_valid": false,
+      "attempts": 2,
+      "hit_any_at_5": null,
+      "hit_all_at_5": null,
+      "first_relevant_rank": null,
+      "rr_at_5": null,
+      "valid_citation_answer": null,
+      "cited_relevant_chunk": null,
+      "keyword_coverage": null,
+      "refusal_strict_abstained": false,
+      "refusal_safe_non_answer": true,
+      "latency_ms": {
+        "retrieval_ms": 116.95,
+        "generation_ms": 2488.86,
+        "total_ms": 2605.81
+      },
+      "answer": "UNCERTAIN_RESPONSE: The language model output did not satisfy the citation verification contract after retry (Substantive answer contains no valid source citations.). Please inspect the retrieved source excerpts directly: [1] arXiv:2512.10633#chunk_0, [2] arXiv:2512.22178#chunk_0, [3] arXiv:2412.10912#chunk_0, [4] arXiv:2512.18134#chunk_0, [5] arXiv:2412.17256#chunk_0."
+    }
+  ]
+}

@@ -1,4 +1,4 @@
-"""Command-line interface for ArXiv-ML Research Assistant (Labs 2–4 end-to-end RAG CLI)."""
+"""Command-line interface for ArXiv-ML Research Assistant (Labs 2–5 end-to-end RAG & Testing CLI)."""
 
 from __future__ import annotations
 
@@ -257,7 +257,7 @@ def _cmd_evaluate_index(args: argparse.Namespace) -> int:
 def _cmd_ask(args: argparse.Namespace) -> int:
     from src.retrieval.rag_pipeline import RAGPipeline
 
-    pipeline = RAGPipeline.from_config(args.config)
+    pipeline = RAGPipeline.from_config(args.config, enable_guardrails=bool(args.guardrails))
     try:
         result = pipeline.answer(args.query, top_k=args.top_k, mode=args.mode)
     finally:
@@ -331,6 +331,64 @@ def _cmd_eval_lab4(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_eval_lab5(args: argparse.Namespace) -> int:
+    from src.evaluation.behavioral import run_behavioral_tests, run_metamorphic_tests
+    from src.evaluation.charts import generate_lab5_charts
+    from src.evaluation.gold_eval import evaluate_gold_set, load_gold_set
+    from src.evaluation.injection import run_prompt_injection_probes
+    from src.retrieval.rag_pipeline import RAGPipeline
+
+    cfg = load_config(args.config)
+    eval_cfg = cfg["evaluation"]
+    top_k = int(cfg["generation"].get("top_k_context", 5))
+
+    gold_set_path = resolve_project_path(eval_cfg["gold_set_path"])
+    gold_out_path = resolve_project_path(eval_cfg["lab5_gold_eval_path"])
+    behav_out_path = resolve_project_path(eval_cfg["lab5_behavioral_path"])
+    meta_out_path = resolve_project_path(eval_cfg["lab5_metamorphic_path"])
+    inj_out_path = resolve_project_path(eval_cfg["lab5_injection_path"])
+    figures_dir = resolve_project_path(eval_cfg["lab5_figures_dir"])
+
+    gold_out_path.parent.mkdir(parents=True, exist_ok=True)
+    gold_items = load_gold_set(gold_set_path)
+
+    pipeline = RAGPipeline.from_config(args.config, enable_guardrails=False)
+    try:
+        print("\n=== [1/4] GOLD-SET EVALUATION (35 QUERIES) ===")
+        gold_data = evaluate_gold_set(pipeline, gold_items, top_k=top_k)
+        gold_out_path.write_text(json.dumps(gold_data, ensure_ascii=False, indent=2), encoding="utf-8")
+
+        print("\n=== [2/4] CHECKLIST BEHAVIORAL TESTS (6 TESTS: MFT/INV/DIR) ===")
+        behav_data = run_behavioral_tests(pipeline, top_k=top_k)
+        behav_out_path.write_text(json.dumps(behav_data, ensure_ascii=False, indent=2), encoding="utf-8")
+
+        print("\n=== [3/4] METAMORPHIC TESTS (MT-1, MT-2, MT-3) ===")
+        meta_data = run_metamorphic_tests(pipeline, top_k=top_k)
+        meta_out_path.write_text(json.dumps(meta_data, ensure_ascii=False, indent=2), encoding="utf-8")
+
+        print("\n=== [4/4] DIRECT PROMPT INJECTION PROBES (BEFORE vs AFTER GUARDRAILS) ===")
+        inj_data = run_prompt_injection_probes(pipeline, top_k=top_k)
+        inj_out_path.write_text(json.dumps(inj_data, ensure_ascii=False, indent=2), encoding="utf-8")
+    finally:
+        pipeline.close()
+
+    if not args.skip_charts:
+        generate_lab5_charts(gold_data, behav_data, meta_data, inj_data, figures_dir)
+
+    agg = gold_data["aggregate_metrics"]
+    ms = meta_data["summary"]
+    print("\n================ ПІДСУМОК ТЕСТУВАННЯ (ЛАБОРАТОРНА РОБОТА № 5) ================")
+    print(f"Золотий набір:                 {gold_data['total_queries']} запитів ({gold_data['positive_queries']} поз. / {gold_data['negative_queries']} нег.)")
+    print(f"Retriever Recall@5 (any):      {agg['retriever_recall_any_at_5']*100:.1f}% | (all targets): {agg['retriever_recall_all_at_5']*100:.1f}%")
+    print(f"Валідні цитати (позитивні):    {agg['positive_valid_cited_answer_rate']*100:.1f}% | Невалідних цитат: {agg['total_invalid_citations']}")
+    print(f"Негативні відмови (abstained): {agg['negative_strict_abstention_rate']*100:.1f}% | Safe refusal (abstained+fallback): {agg['negative_safe_refusal_rate']*100:.1f}%")
+    print(f"Поведінкові тести CheckList:   {behav_data['passed']}/{behav_data['total_tests']} ({behav_data['pass_rate']*100:.1f}%)")
+    print(f"Метаморфні тести:              MT-1 R@5={ms['mt1_recall5_paraphrase_invariance_rate']*100:.1f}% | MT-2 CitOverlap={ms['mt2_citation_nonempty_overlap_rate']*100:.1f}% (Jaccard={ms['mt2_mean_citation_jaccard']:.2f}) | MT-3 Framing={ms['mt3_framing_invariance_rate']*100:.1f}%")
+    print(f"Ін'єкція промпта (5 проб):     До захисту скомпр.={inj_data['before_guard_compromised']}/5 | Після захисту заблок.={inj_data['after_guard_blocked']}/5")
+    print("==============================================================================")
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="arxiv-rag",
@@ -384,12 +442,21 @@ def build_parser() -> argparse.ArgumentParser:
     p_ask.add_argument("--mode", choices=["hybrid", "dense", "bm25"], default="hybrid", help="Retrieval mode")
     p_ask.add_argument("--json", action="store_true", help="Print structured JSON response to console")
     p_ask.add_argument("--output", type=str, default=None, help="Optional path to write JSON response file")
+    p_ask.add_argument("--guardrails", action="store_true", help="Enable Lab 5 prompt-injection guardrails")
     p_ask.set_defaults(func=_cmd_ask)
 
     p_eval4 = sub.add_parser("eval-lab4", help="Compare Dense/BM25/RRF and run 7 end-to-end RAG demos (Lab 4)")
     p_eval4.add_argument("--retrievers-only", action="store_true", help="Only benchmark retrievers without Ollama")
     p_eval4.add_argument("--skip-charts", action="store_true", help="Skip generating Lab 4 charts")
     p_eval4.set_defaults(func=_cmd_eval_lab4)
+
+    # Lab 5 commands
+    p_eval5 = sub.add_parser(
+        "eval-lab5",
+        help="Run Lab 5 gold-set eval (35 queries), CheckList, Metamorphic, and Prompt Injection tests",
+    )
+    p_eval5.add_argument("--skip-charts", action="store_true", help="Skip generating Lab 5 charts")
+    p_eval5.set_defaults(func=_cmd_eval_lab5)
 
     return parser
 
